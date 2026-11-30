@@ -1,27 +1,47 @@
 {
- "generated": "2026-11-29T03:53:01.660Z",
+ "generated": "2026-11-30T04:25:13.533Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "Researchers make AI text generation up to 7.5x faster without changing output",
+   "url": "https://arxiv.org/abs/2611.33896",
+   "date": "2026-11-30T01:08:47.000Z",
+   "source": "Hacker News",
+   "points": 53,
+   "comments": 5,
+   "summary": "",
+   "titleKo": "연구자들이 출력물을 변경하지 않고도 AI 텍스트 생성을 최대 7.5배 더 빠르게 만듭니다."
+  },
+  {
+   "title": "Crowdsourcing AI Agents to Solve P Equals NP",
+   "url": "https://pequalnp.com/pnp",
+   "date": "2026-11-29T13:43:04.000Z",
+   "source": "Hacker News",
+   "points": 93,
+   "comments": 87,
+   "summary": "",
+   "titleKo": "P=NP 문제를 해결하기 위한 크라우드소싱 AI 에이전트"
+  },
+  {
    "title": "Character.ai Bankruptcy Auctions 21M Users' Private Conversations",
    "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/",
    "date": "2026-11-28T20:10:36.000Z",
    "source": "Hacker News",
-   "points": 59,
-   "comments": 15,
+   "points": 74,
+   "comments": 18,
    "summary": "",
-   "titleKo": "Character.ai, 파산으로 인해 2,100만 명의 사용자 개인 대화 경매"
+   "titleKo": "Character.ai, 파산으로 인해 2,100만 명의 사용자의 비공개 대화 경매"
   },
   {
    "title": "If AI takes every job who will buy things?",
    "url": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things",
    "date": "2026-11-28T16:09:11.000Z",
    "source": "Hacker News",
-   "points": 54,
-   "comments": 166,
+   "points": 67,
+   "comments": 183,
    "summary": "",
    "titleKo": "AI가 모든 일을 맡는다면 누가 물건을 살까요?"
   },
@@ -31,7 +51,7 @@
    "date": "2026-11-28T14:42:41.000Z",
    "source": "Hacker News",
    "points": 59,
-   "comments": 75,
+   "comments": 76,
    "summary": "",
    "titleKo": "위험한 건 아니겠지?"
   },
@@ -40,8 +60,8 @@
    "url": "https://github.com/RiccardoSottini/AffrescoUI",
    "date": "2026-11-28T14:09:39.000Z",
    "source": "Hacker News",
-   "points": 115,
-   "comments": 88,
+   "points": 143,
+   "comments": 104,
    "summary": "",
    "titleKo": "왜 Emacs에서 멈추나요? 실행 중인 네이티브 앱을 사용자가 직접 또는 AI가 Clojure로 재프로그래밍"
   },
@@ -50,8 +70,8 @@
    "url": "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai",
    "date": "2026-11-28T01:32:56.000Z",
    "source": "Hacker News",
-   "points": 220,
-   "comments": 179,
+   "points": 234,
+   "comments": 182,
    "summary": "",
    "titleKo": "임대주의 AI 비서가 임대료 납부를 연기할 수 있다고 말한 후 여성 세입자가 퇴거당함"
   },
@@ -60,8 +80,8 @@
    "url": "https://github.com/skeeto/prospero",
    "date": "2026-11-27T20:23:14.000Z",
    "source": "Hacker News",
-   "points": 86,
-   "comments": 37,
+   "points": 89,
+   "comments": 38,
    "summary": "",
    "titleKo": "Prospero: ImGui를 사용한 불필요한 요소 없는 네이티브 AI 코딩 하네스"
   },
@@ -70,8 +90,8 @@
    "url": "https://thesoapbox.email/archive/3",
    "date": "2026-11-27T17:45:31.000Z",
    "source": "Hacker News",
-   "points": 220,
-   "comments": 255,
+   "points": 221,
+   "comments": 256,
    "summary": "",
    "titleKo": "저는 AI가 두렵습니다."
   },
@@ -80,8 +100,8 @@
    "url": "https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8",
    "date": "2026-11-27T11:09:04.000Z",
    "source": "Hacker News",
-   "points": 120,
-   "comments": 165,
+   "points": 121,
+   "comments": 166,
    "summary": "",
    "titleKo": "수학자들이 우려하는 바에 따르면, AI가 온라인 보안을 무력화시킬 위기에 처해 있다고 합니다."
   },
@@ -90,10 +110,10 @@
    "url": "https://construct22.com/",
    "date": "2026-11-27T06:44:34.000Z",
    "source": "Hacker News",
-   "points": 733,
-   "comments": 294,
+   "points": 737,
+   "comments": 298,
    "summary": "",
-   "titleKo": "AI가 내 뒤에서 이야기하는 그룹 채팅"
+   "titleKo": "AI가 내 뒤에서 수다를 떠는 그룹 채팅"
   },
   {
    "title": "AI agents now control part of DeepMind's compute for Gemini experiments",
@@ -110,8 +130,8 @@
    "url": "https://janlukas.blog/posts/ai-self-hosting",
    "date": "2026-11-26T21:47:45.000Z",
    "source": "Hacker News",
-   "points": 1148,
-   "comments": 541,
+   "points": 1162,
+   "comments": 550,
    "summary": "",
    "titleKo": "AI 덕분에 다시 즐겁게 직접 호스팅할 수 있게 되었습니다."
   },
@@ -120,8 +140,8 @@
    "url": "https://diseasescuredbyai.com/",
    "date": "2026-11-26T17:16:41.000Z",
    "source": "Hacker News",
-   "points": 325,
-   "comments": 200,
+   "points": 326,
+   "comments": 201,
    "summary": "",
    "titleKo": "AI로 치료된 질병 추적"
   },
@@ -130,20 +150,20 @@
    "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
    "date": "2026-11-26T09:44:23.000Z",
    "source": "Hacker News",
-   "points": 422,
-   "comments": 334,
+   "points": 425,
+   "comments": 337,
    "summary": "",
-   "titleKo": "Google, AI 에이전트가 MCP 서버를 사용하도록 할 예정. Gmail One은 이메일을 보낼 수 없습니다."
+   "titleKo": "Google, AI 에이전트가 자사 MCP 서버를 사용하도록 할 예정. Gmail One은 이메일을 보낼 수 없습니다."
   },
   {
    "title": "The New York Times warns photographers not to update Photoshop over AI features",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features",
    "date": "2026-11-25T21:18:02.000Z",
    "source": "Hacker News",
-   "points": 689,
-   "comments": 548,
+   "points": 692,
+   "comments": 551,
    "summary": "",
-   "titleKo": "뉴욕타임스, 사진작가들에게 AI 기능이 포함된 포토샵 업데이트하지 말라고 경고"
+   "titleKo": "뉴욕타임스가 사진작가들에게 AI 기능이 포함된 포토샵 업데이트를 하지 말라고 경고하다"
   },
   {
    "title": "New York bans AI toys, including those using internet to talk to children",
@@ -160,7 +180,7 @@
    "url": "https://www.marginalia.nu/log/a_141_marginalia_update/",
    "date": "2026-11-25T03:47:42.000Z",
    "source": "Hacker News",
-   "points": 227,
+   "points": 228,
    "comments": 84,
    "summary": "",
    "titleKo": "마지날리아 검색, 돈, C++, Rust, AI, 기타"
@@ -171,7 +191,7 @@
    "date": "2026-11-24T21:07:38.000Z",
    "source": "Hacker News",
    "points": 91,
-   "comments": 78,
+   "comments": 79,
    "summary": "",
    "titleKo": "AI와 함께 일하기"
   },
@@ -184,26 +204,6 @@
    "comments": 348,
    "summary": "",
    "titleKo": "Tidal, AI가 생성한 음악 금지"
-  },
-  {
-   "title": "Jevons Paradox in AI: Cheaper Tokens Won't Pay for Capex",
-   "url": "https://philippdubach.com/posts/cheaper-ai-tokens-wont-pay-for-capex/",
-   "date": "2026-11-24T09:39:50.000Z",
-   "source": "Hacker News",
-   "points": 82,
-   "comments": 40,
-   "summary": "",
-   "titleKo": "AI 분야의 제번스 역설: 저렴한 토큰으로는 자본 지출을 충당할 수 없다"
-  },
-  {
-   "title": "Declare is a UI language for you and your AI",
-   "url": "https://davidtemkin.github.io/declarelang/",
-   "date": "2026-11-24T02:36:56.000Z",
-   "source": "Hacker News",
-   "points": 127,
-   "comments": 98,
-   "summary": "",
-   "titleKo": "Declare는 사용자와 AI를 위한 UI 언어입니다."
   }
  ]
 }
