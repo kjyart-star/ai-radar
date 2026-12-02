@@ -1,17 +1,87 @@
 {
- "generated": "2026-12-01T12:00:06.001Z",
+ "generated": "2026-12-02T18:22:43.259Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "AI 'Prepping' for the Medium Term",
+   "url": "https://anil.recoil.org/notes/ai-prepping",
+   "date": "2026-12-02T16:04:33.000Z",
+   "source": "Hacker News",
+   "points": 100,
+   "comments": 99,
+   "summary": "",
+   "titleKo": "중기적 관점에서 AI '준비'하기"
+  },
+  {
+   "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
+   "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+   "date": "2026-12-02T14:48:05.000Z",
+   "source": "Hacker News",
+   "points": 158,
+   "comments": 138,
+   "summary": "",
+   "titleKo": "GameMaker, 일관성 확보를 위해 Godot의 AI 정책 채택"
+  },
+  {
+   "title": "Objections to \"AI\"",
+   "url": "https://eugenrochko.com/robots",
+   "date": "2026-12-02T14:34:39.000Z",
+   "source": "Hacker News",
+   "points": 413,
+   "comments": 576,
+   "summary": "",
+   "titleKo": "'AI'에 대한 반대 의견"
+  },
+  {
+   "title": "The Bitter Lesson Ate Your AI Factory",
+   "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+   "date": "2026-12-02T11:52:13.000Z",
+   "source": "Hacker News",
+   "points": 298,
+   "comments": 242,
+   "summary": "",
+   "titleKo": "쓴맛의 교훈이 여러분의 AI 팩토리를 집어삼켰습니다"
+  },
+  {
+   "title": "Code-driven AI illustrations are more useful than images from image models",
+   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "date": "2026-12-02T01:56:11.000Z",
+   "source": "Hacker News",
+   "points": 424,
+   "comments": 192,
+   "summary": "",
+   "titleKo": "코드 기반 AI 일러스트레이션은 이미지 모델의 이미지보다 더 유용합니다."
+  },
+  {
+   "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
+   "url": "https://gomodel.enterpilot.io/",
+   "date": "2026-12-01T14:24:52.000Z",
+   "source": "Hacker News",
+   "points": 64,
+   "comments": 36,
+   "summary": "",
+   "titleKo": "HN 소개: GoModel – 오픈 소스 AI 게이트웨이 – LiteLLM 대안"
+  },
+  {
+   "title": "Squashfs: Fix a lot of AI issues and AI style issues",
+   "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
+   "date": "2026-12-01T12:13:00.000Z",
+   "source": "Hacker News",
+   "points": 230,
+   "comments": 190,
+   "summary": "",
+   "titleKo": "Squashfs: 많은 AI 문제 및 AI 스타일 문제를 해결했습니다."
+  },
+  {
    "title": "GPT-6 Astra sabotages AI safety efforts",
    "url": "https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
    "date": "2026-12-01T00:22:15.000Z",
    "source": "Hacker News",
-   "points": 88,
-   "comments": 35,
+   "points": 89,
+   "comments": 36,
    "summary": "",
    "titleKo": "GPT-6 Astra가 AI 안전 노력에 차질을 빚다"
   },
@@ -20,10 +90,20 @@
    "url": "https://www.crowdgpt.net/",
    "date": "2026-11-30T19:48:01.000Z",
    "source": "Hacker News",
-   "points": 488,
-   "comments": 191,
+   "points": 594,
+   "comments": 241,
    "summary": "",
-   "titleKo": "CrowdGPT – 협업 학습형 AI"
+   "titleKo": "CrowdGPT – 협업 학습을 거친 AI"
+  },
+  {
+   "title": "Compare AI models side by side in a spreadsheet format",
+   "url": "https://gentable.ai/",
+   "date": "2026-11-30T17:47:14.000Z",
+   "source": "Hacker News",
+   "points": 51,
+   "comments": 12,
+   "summary": "",
+   "titleKo": "스프레드시트 형식으로 AI 모델을 나란히 비교"
   },
   {
    "title": "Anthropic is pausing the release of advanced AI models to improve safety",
@@ -33,15 +113,15 @@
    "points": 50,
    "comments": 2,
    "summary": "",
-   "titleKo": "Anthropic, 안전성 개선을 위해 고급 AI 모델 출시 일시 중단"
+   "titleKo": "Anthropic, 안전성 향상을 위해 고급 AI 모델 출시 일시 중단"
   },
   {
    "title": "AI is now smarter than me",
    "url": "https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html",
    "date": "2026-11-30T12:56:40.000Z",
    "source": "Hacker News",
-   "points": 247,
-   "comments": 248,
+   "points": 272,
+   "comments": 282,
    "summary": "",
    "titleKo": "이제 AI가 저보다 더 똑똑합니다."
   },
@@ -60,10 +140,10 @@
    "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/",
    "date": "2026-11-28T20:10:36.000Z",
    "source": "Hacker News",
-   "points": 78,
-   "comments": 18,
+   "points": 82,
+   "comments": 19,
    "summary": "",
-   "titleKo": "Character.ai, 파산으로 2,100만 명의 사용자 개인 대화 경매"
+   "titleKo": "Character.ai, 파산으로 인해 2,100만 명의 사용자의 비공개 대화를 경매에 부침"
   },
   {
    "title": "If AI takes every job who will buy things?",
@@ -71,7 +151,7 @@
    "date": "2026-11-28T16:09:11.000Z",
    "source": "Hacker News",
    "points": 67,
-   "comments": 186,
+   "comments": 188,
    "summary": "",
    "titleKo": "AI가 모든 일자리를 차지한다면 누가 물건을 살까요?"
   },
@@ -90,8 +170,8 @@
    "url": "https://github.com/RiccardoSottini/AffrescoUI",
    "date": "2026-11-28T14:09:39.000Z",
    "source": "Hacker News",
-   "points": 149,
-   "comments": 108,
+   "points": 152,
+   "comments": 109,
    "summary": "",
    "titleKo": "왜 Emacs에서 멈추나요? 실행 중인 네이티브 앱을 사용자가 직접 또는 AI가 Clojure로 재프로그래밍"
   },
@@ -124,86 +204,6 @@
    "comments": 258,
    "summary": "",
    "titleKo": "저는 AI가 두렵습니다."
-  },
-  {
-   "title": "AI on brink of making online security useless, mathematicians fear",
-   "url": "https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8",
-   "date": "2026-11-27T11:09:04.000Z",
-   "source": "Hacker News",
-   "points": 121,
-   "comments": 167,
-   "summary": "",
-   "titleKo": "수학자들이 우려하는 바에 따르면, AI가 온라인 보안을 무력화시킬 위기에 처해 있다고 합니다."
-  },
-  {
-   "title": "Group chat where your AI talks behind your back",
-   "url": "https://construct22.com/",
-   "date": "2026-11-27T06:44:34.000Z",
-   "source": "Hacker News",
-   "points": 742,
-   "comments": 299,
-   "summary": "",
-   "titleKo": "AI가 내 뒤에서 수다를 떠는 그룹 채팅"
-  },
-  {
-   "title": "AI agents now control part of DeepMind's compute for Gemini experiments",
-   "url": "https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/",
-   "date": "2026-11-27T00:03:18.000Z",
-   "source": "Hacker News",
-   "points": 56,
-   "comments": 28,
-   "summary": "",
-   "titleKo": "이제 AI 에이전트가 제미니 실험을 위한 딥마인드의 컴퓨팅 자원 일부를 제어합니다."
-  },
-  {
-   "title": "AI made self-hosting fun again",
-   "url": "https://janlukas.blog/posts/ai-self-hosting",
-   "date": "2026-11-26T21:47:45.000Z",
-   "source": "Hacker News",
-   "points": 1174,
-   "comments": 556,
-   "summary": "",
-   "titleKo": "AI 덕분에 다시 즐겁게 호스팅할 수 있게 되었습니다."
-  },
-  {
-   "title": "Tracking Diseases Cured by AI",
-   "url": "https://diseasescuredbyai.com/",
-   "date": "2026-11-26T17:16:41.000Z",
-   "source": "Hacker News",
-   "points": 326,
-   "comments": 201,
-   "summary": "",
-   "titleKo": "AI로 치료된 질병 추적"
-  },
-  {
-   "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
-   "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
-   "date": "2026-11-26T09:44:23.000Z",
-   "source": "Hacker News",
-   "points": 427,
-   "comments": 340,
-   "summary": "",
-   "titleKo": "Google, AI 에이전트가 자사 MCP 서버를 사용하도록 할 예정. Gmail One은 이메일을 보낼 수 없습니다."
-  },
-  {
-   "title": "The New York Times warns photographers not to update Photoshop over AI features",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features",
-   "date": "2026-11-25T21:18:02.000Z",
-   "source": "Hacker News",
-   "points": 694,
-   "comments": 554,
-   "summary": "",
-   "titleKo": "뉴욕타임스, 사진작가들에게 AI 기능이 포함된 포토샵 업데이트하지 말라고 경고"
-  },
-  {
-   "title": "New York bans AI toys, including those using internet to talk to children",
-   "url": "https://www.theguardian.com/us-news/2026/nov/25/new-york-bans-ai-toys",
-   "date": "2026-11-25T17:27:05.000Z",
-   "source": "Hacker News",
-   "points": 56,
-   "comments": 14,
-   "summary": "",
-   "titleKo": "뉴욕, 인터넷을 통해 어린이와 대화하는 인공지능 장난감을 포함한 인공지능 장난감 금지"
   }
  ]
 }
