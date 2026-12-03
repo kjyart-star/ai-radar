@@ -1,27 +1,97 @@
 {
- "generated": "2026-12-02T18:22:43.259Z",
+ "generated": "2026-12-03T22:13:15.414Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
-   "title": "AI 'Prepping' for the Medium Term",
+   "title": "Redmond WA Police secretly implemented AI mass surveillance",
+   "url": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/",
+   "date": "2026-12-03T20:58:47.000Z",
+   "source": "Hacker News",
+   "points": 80,
+   "comments": 46,
+   "summary": "",
+   "titleKo": "워싱턴주 레드먼드 경찰이 비밀리에 AI 대량 감시를 시행했습니다."
+  },
+  {
+   "title": "Goldman Sachs is seeing the first signs of AI taking American jobs",
+   "url": "https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html",
+   "date": "2026-12-03T17:59:50.000Z",
+   "source": "Hacker News",
+   "points": 92,
+   "comments": 76,
+   "summary": "",
+   "titleKo": "골드만삭스가 AI가 미국 일자리를 빼앗는 첫 징후를 포착했습니다."
+  },
+  {
+   "title": "A fictional, and simplified, account of an AI-enabled attack",
+   "url": "https://ai-killchain.airwars.org",
+   "date": "2026-12-03T08:18:38.000Z",
+   "source": "Hacker News",
+   "points": 526,
+   "comments": 398,
+   "summary": "",
+   "titleKo": "AI 기반 공격에 대한 가상적이고 단순화된 설명"
+  },
+  {
+   "title": "Sanders Declares a National Emergency on AI",
+   "url": "https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-declares-a-national-emergency-on-ai/",
+   "date": "2026-12-03T01:34:12.000Z",
+   "source": "Hacker News",
+   "points": 57,
+   "comments": 45,
+   "summary": "",
+   "titleKo": "샌더스, AI 관련 국가 비상사태 선포"
+  },
+  {
+   "title": "Iran threatens to attack AI data centers; US residents send facility addresses",
+   "url": "https://www.tomshardware.com/tech-industry/data-centers/iran-threatens-to-attack-ai-data-centers-disgruntled-us-residents-send-addresses-to-facilities-to-target-users-pitch-sites-in-texas-arizona-ohio-and-louisiana",
+   "date": "2026-12-03T00:23:12.000Z",
+   "source": "Hacker News",
+   "points": 51,
+   "comments": 22,
+   "summary": "",
+   "titleKo": "이란이 AI 데이터 센터 공격을 위협하자 미국 거주자들이 시설 주소를 보내는 사태 발생"
+  },
+  {
+   "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+   "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+   "date": "2026-12-02T21:26:00.000Z",
+   "source": "Hacker News",
+   "points": 978,
+   "comments": 223,
+   "summary": "",
+   "titleKo": "양자 내성 WireGuard, WireGuard v2, 지속적인 AI 발견 등"
+  },
+  {
+   "title": "AI adoption is an org design problem",
+   "url": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
+   "date": "2026-12-02T18:22:32.000Z",
+   "source": "Hacker News",
+   "points": 187,
+   "comments": 169,
+   "summary": "",
+   "titleKo": "AI 도입은 조직 설계 문제"
+  },
+  {
+   "title": "AI 'prepping' for the medium term",
    "url": "https://anil.recoil.org/notes/ai-prepping",
    "date": "2026-12-02T16:04:33.000Z",
    "source": "Hacker News",
-   "points": 100,
-   "comments": 99,
+   "points": 162,
+   "comments": 185,
    "summary": "",
-   "titleKo": "중기적 관점에서 AI '준비'하기"
+   "titleKo": "중기적 관점에서 AI '준비'"
   },
   {
    "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
    "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
    "date": "2026-12-02T14:48:05.000Z",
    "source": "Hacker News",
-   "points": 158,
-   "comments": 138,
+   "points": 237,
+   "comments": 268,
    "summary": "",
    "titleKo": "GameMaker, 일관성 확보를 위해 Godot의 AI 정책 채택"
   },
@@ -30,28 +100,28 @@
    "url": "https://eugenrochko.com/robots",
    "date": "2026-12-02T14:34:39.000Z",
    "source": "Hacker News",
-   "points": 413,
-   "comments": 576,
+   "points": 489,
+   "comments": 715,
    "summary": "",
    "titleKo": "'AI'에 대한 반대 의견"
   },
   {
-   "title": "The Bitter Lesson Ate Your AI Factory",
+   "title": "The bitter lesson ate your AI factory",
    "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
    "date": "2026-12-02T11:52:13.000Z",
    "source": "Hacker News",
-   "points": 298,
-   "comments": 242,
+   "points": 414,
+   "comments": 297,
    "summary": "",
-   "titleKo": "쓴맛의 교훈이 여러분의 AI 팩토리를 집어삼켰습니다"
+   "titleKo": "쓴맛을 본 AI 팩토리"
   },
   {
    "title": "Code-driven AI illustrations are more useful than images from image models",
    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
    "date": "2026-12-02T01:56:11.000Z",
    "source": "Hacker News",
-   "points": 424,
-   "comments": 192,
+   "points": 460,
+   "comments": 200,
    "summary": "",
    "titleKo": "코드 기반 AI 일러스트레이션은 이미지 모델의 이미지보다 더 유용합니다."
   },
@@ -60,8 +130,8 @@
    "url": "https://gomodel.enterpilot.io/",
    "date": "2026-12-01T14:24:52.000Z",
    "source": "Hacker News",
-   "points": 64,
-   "comments": 36,
+   "points": 66,
+   "comments": 37,
    "summary": "",
    "titleKo": "HN 소개: GoModel – 오픈 소스 AI 게이트웨이 – LiteLLM 대안"
   },
@@ -70,7 +140,7 @@
    "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
    "date": "2026-12-01T12:13:00.000Z",
    "source": "Hacker News",
-   "points": 230,
+   "points": 241,
    "comments": 190,
    "summary": "",
    "titleKo": "Squashfs: 많은 AI 문제 및 AI 스타일 문제를 해결했습니다."
@@ -90,17 +160,17 @@
    "url": "https://www.crowdgpt.net/",
    "date": "2026-11-30T19:48:01.000Z",
    "source": "Hacker News",
-   "points": 594,
+   "points": 597,
    "comments": 241,
    "summary": "",
-   "titleKo": "CrowdGPT – 협업 학습을 거친 AI"
+   "titleKo": "CrowdGPT – 협업 학습형 AI"
   },
   {
    "title": "Compare AI models side by side in a spreadsheet format",
    "url": "https://gentable.ai/",
    "date": "2026-11-30T17:47:14.000Z",
    "source": "Hacker News",
-   "points": 51,
+   "points": 52,
    "comments": 12,
    "summary": "",
    "titleKo": "스프레드시트 형식으로 AI 모델을 나란히 비교"
@@ -120,8 +190,8 @@
    "url": "https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html",
    "date": "2026-11-30T12:56:40.000Z",
    "source": "Hacker News",
-   "points": 272,
-   "comments": 282,
+   "points": 277,
+   "comments": 290,
    "summary": "",
    "titleKo": "이제 AI가 저보다 더 똑똑합니다."
   },
@@ -130,80 +200,10 @@
    "url": "https://pequalnp.com/pnp",
    "date": "2026-11-29T13:43:04.000Z",
    "source": "Hacker News",
-   "points": 94,
+   "points": 95,
    "comments": 88,
    "summary": "",
    "titleKo": "P=NP 문제를 해결하기 위한 크라우드소싱 AI 에이전트"
-  },
-  {
-   "title": "Character.ai Bankruptcy Auctions 21M Users' Private Conversations",
-   "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/",
-   "date": "2026-11-28T20:10:36.000Z",
-   "source": "Hacker News",
-   "points": 82,
-   "comments": 19,
-   "summary": "",
-   "titleKo": "Character.ai, 파산으로 인해 2,100만 명의 사용자의 비공개 대화를 경매에 부침"
-  },
-  {
-   "title": "If AI takes every job who will buy things?",
-   "url": "https://coryalthoff.com/essays/if-ai-takes-every-job-who-will-buy-things",
-   "date": "2026-11-28T16:09:11.000Z",
-   "source": "Hacker News",
-   "points": 67,
-   "comments": 188,
-   "summary": "",
-   "titleKo": "AI가 모든 일자리를 차지한다면 누가 물건을 살까요?"
-  },
-  {
-   "title": "AI Isn't That Dangerous",
-   "url": "https://www.verysane.ai/p/ai-isnt-that-dangerous",
-   "date": "2026-11-28T14:42:41.000Z",
-   "source": "Hacker News",
-   "points": 60,
-   "comments": 78,
-   "summary": "",
-   "titleKo": "위험한 건 아니겠지?"
-  },
-  {
-   "title": "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run",
-   "url": "https://github.com/RiccardoSottini/AffrescoUI",
-   "date": "2026-11-28T14:09:39.000Z",
-   "source": "Hacker News",
-   "points": 152,
-   "comments": 109,
-   "summary": "",
-   "titleKo": "왜 Emacs에서 멈추나요? 실행 중인 네이티브 앱을 사용자가 직접 또는 AI가 Clojure로 재프로그래밍"
-  },
-  {
-   "title": "Woman evicted after landlord's AI assistant told her she could delay rent",
-   "url": "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai",
-   "date": "2026-11-28T01:32:56.000Z",
-   "source": "Hacker News",
-   "points": 235,
-   "comments": 185,
-   "summary": "",
-   "titleKo": "임대주의 AI 비서가 임대료 납부를 연기할 수 있다고 말한 후 여성 세입자가 퇴거당함"
-  },
-  {
-   "title": "Prospero: Bloat-free, native AI coding harness with ImGui",
-   "url": "https://github.com/skeeto/prospero",
-   "date": "2026-11-27T20:23:14.000Z",
-   "source": "Hacker News",
-   "points": 89,
-   "comments": 39,
-   "summary": "",
-   "titleKo": "Prospero: ImGui를 사용한 불필요한 요소 없는 네이티브 AI 코딩 하네스"
-  },
-  {
-   "title": "I'm Scared of AI",
-   "url": "https://thesoapbox.email/archive/3",
-   "date": "2026-11-27T17:45:31.000Z",
-   "source": "Hacker News",
-   "points": 222,
-   "comments": 258,
-   "summary": "",
-   "titleKo": "저는 AI가 두렵습니다."
   }
  ]
 }
