@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T04:36:48.044Z",
+ "generated": "2026-12-06T04:09:52.847Z",
  "source": "arXiv cs.AI · GitHub · Hugging Face",
  "sources": [
   "arXiv cs.AI",
@@ -26,14 +26,14 @@
    "url": "https://arxiv.org/abs/2612.06312v1",
    "date": "2026-12-03T18:59:23.000Z",
    "summary": "Autoregressive video diffusion has emerged as a promising approach for training expressive world models which can simulate complex interactions in dynamic environments. However, existing video diffusion models are typica",
-   "titleKo": "50 GPU 시간 미만으로 처음부터 표현적 비디오 디퓨전 월드 모델 훈련하기"
+   "titleKo": "50 GPU 시간 미만으로 표현적 비디오 디퓨전 월드 모델을 처음부터 학습시키기"
   },
   {
    "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
    "url": "https://arxiv.org/abs/2612.06308v1",
    "date": "2026-12-03T18:59:09.000Z",
    "summary": "Existing approaches for failure prediction in vision-language-action models (VLAs) rely on information derived from policy inputs, outputs, and latent representations. However, the predictive value of relationships among",
-   "titleKo": "시각-언어-행동 모델의 오류 예측을 위한 자기 성찰적 특성"
+   "titleKo": "시각-언어-행동 모델의 실패 예측을 위한 내성적 특성"
   },
   {
    "title": "MINDI: The Missing Instance Dimension in Visual Foundation Models",
@@ -89,7 +89,7 @@
    "url": "https://arxiv.org/abs/2612.06225v1",
    "date": "2026-12-03T18:30:10.000Z",
    "summary": "Identifying heard language from neural activity requires models that align distributed, time-varying brain signals with linguistic representations. We introduce GLANCE (Global-Local Alignment of Neural and Contextual Emb",
-   "titleKo": "GLANCE: 뇌-언어 문장 검색을 위한 신경 및 맥락 임베딩의 글로벌-로컬 정렬"
+   "titleKo": "GLANCE: 뇌-언어 문장 검색을 위한 신경 및 맥락적 임베딩의 글로벌-로컬 정렬"
   },
   {
    "title": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
@@ -110,7 +110,7 @@
    "url": "https://arxiv.org/abs/2612.06192v1",
    "date": "2026-12-03T18:12:36.000Z",
    "summary": "Speech language models encode a few seconds of audio as hundreds of acoustic tokens. Predicting several tokens in one forward pass can shorten synthesis, but inserting extra prediction positions during training leaves le",
-   "titleKo": "빠른 훈련, 더 빠른 추론: 음성 LLM을 위한 마스크 기반 멀티 토큰 예측"
+   "titleKo": "빠른 훈련, 더 빠른 추론: 음성 LLM을 위한 마스크 기반 다중 토큰 예측"
   },
   {
    "title": "A Mixed-Integer Optimization Approach for Finite 2D Tiling Problems",
@@ -124,7 +124,7 @@
    "url": "https://arxiv.org/abs/2612.06172v1",
    "date": "2026-12-03T18:00:42.000Z",
    "summary": "AI coding agents now open millions of pull requests (PRs) on GitHub, and their descriptions often contain emoji. If each agent uses emoji in its own way, emoji could act as a fingerprint that reveals which agent wrote a ",
-   "titleKo": "스타일 또는 서명? 풀 리퀘스트에서 AI 코딩 에이전트의 이모티콘 지문"
+   "titleKo": "스타일 또는 서명? Pull Request에서 AI 코딩 에이전트의 이모티콘 지문"
   },
   {
    "title": "Numerical Replay and Majority Voting in Language-Model Review of Structural Calculation Reports",
@@ -152,79 +152,87 @@
   {
    "title": "morluto/rea",
    "url": "https://github.com/morluto/rea",
-   "stars": 489714,
+   "stars": 490623,
    "language": "TypeScript",
-   "date": "2026-12-05T04:32:19Z",
-   "summary": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/GkcryMnJDM"
+   "date": "2026-12-06T04:06:27Z",
+   "summary": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
   },
   {
    "title": "openclaw/openclaw",
    "url": "https://github.com/openclaw/openclaw",
-   "stars": 395659,
+   "stars": 395708,
    "language": "TypeScript",
-   "date": "2026-12-05T04:38:39Z",
+   "date": "2026-12-06T04:12:27Z",
    "summary": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
   },
   {
    "title": "NousResearch/hermes-agent",
    "url": "https://github.com/NousResearch/hermes-agent",
-   "stars": 268396,
+   "stars": 268580,
    "language": "Python",
-   "date": "2026-12-05T04:38:06Z",
+   "date": "2026-12-06T04:12:17Z",
    "summary": "The agent that grows with you"
   },
   {
    "title": "firecrawl/firecrawl",
    "url": "https://github.com/firecrawl/firecrawl",
-   "stars": 216909,
+   "stars": 217295,
    "language": "TypeScript",
-   "date": "2026-12-05T03:03:06Z",
+   "date": "2026-12-05T19:57:41Z",
    "summary": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else."
   },
   {
    "title": "n8n-io/n8n",
    "url": "https://github.com/n8n-io/n8n",
-   "stars": 213123,
+   "stars": 213218,
    "language": "TypeScript",
-   "date": "2026-12-05T03:15:02Z",
+   "date": "2026-12-06T02:39:40Z",
    "summary": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
   },
   {
    "title": "Significant-Gravitas/AutoGPT",
    "url": "https://github.com/Significant-Gravitas/AutoGPT",
-   "stars": 188279,
+   "stars": 188299,
    "language": "Python",
-   "date": "2026-12-05T04:32:48Z",
+   "date": "2026-12-06T00:39:01Z",
    "summary": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access."
   },
   {
    "title": "f/prompts.chat",
    "url": "https://github.com/f/prompts.chat",
-   "stars": 179285,
+   "stars": 179324,
    "language": "MDX",
-   "date": "2026-12-04T09:49:48Z",
+   "date": "2026-12-05T07:14:18Z",
    "summary": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy."
   },
   {
    "title": "langgenius/dify",
    "url": "https://github.com/langgenius/dify",
-   "stars": 162433,
+   "stars": 162484,
    "language": "Python",
-   "date": "2026-12-05T03:06:58Z",
+   "date": "2026-12-06T03:53:20Z",
    "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without reb"
   },
   {
    "title": "open-webui/open-webui",
    "url": "https://github.com/open-webui/open-webui",
-   "stars": 160253,
+   "stars": 160331,
    "language": "Svelte",
-   "date": "2026-12-05T04:35:45Z",
+   "date": "2026-12-06T04:10:24Z",
    "summary": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)"
+  },
+  {
+   "title": "Snailclimb/JavaGuide",
+   "url": "https://github.com/Snailclimb/JavaGuide",
+   "stars": 159797,
+   "language": "JavaScript",
+   "date": "2026-12-05T07:39:30Z",
+   "summary": "Java 面试 & 后端通用面试指南，覆盖计算机基础、数据库、分布式、高并发、系统设计与 AI 应用开发"
   },
   {
    "title": "github/spec-kit",
    "url": "https://github.com/github/spec-kit",
-   "stars": 153839,
+   "stars": 154013,
    "language": "Python",
    "date": "2026-12-04T19:53:18Z",
    "summary": "💫 Toolkit to help you get started with SDD or any other process!"
@@ -232,63 +240,63 @@
   {
    "title": "langchain-ai/langchain",
    "url": "https://github.com/langchain-ai/langchain",
-   "stars": 150399,
+   "stars": 150438,
    "language": "Python",
-   "date": "2026-12-05T01:34:22Z",
+   "date": "2026-12-05T08:35:12Z",
    "summary": "The agent engineering platform."
   },
   {
    "title": "Comfy-Org/ComfyUI",
    "url": "https://github.com/Comfy-Org/ComfyUI",
-   "stars": 149984,
+   "stars": 150128,
    "language": "Python",
-   "date": "2026-12-05T03:11:47Z",
+   "date": "2026-12-06T03:36:00Z",
    "summary": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world."
   },
   {
    "title": "shadcn-ui/ui",
    "url": "https://github.com/shadcn-ui/ui",
-   "stars": 129990,
+   "stars": 130044,
    "language": "TypeScript",
-   "date": "2026-12-04T18:53:00Z",
+   "date": "2026-12-05T09:29:38Z",
    "summary": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own."
   },
   {
    "title": "JuliusBrussee/caveman",
    "url": "https://github.com/JuliusBrussee/caveman",
-   "stars": 124937,
+   "stars": 125104,
    "language": "Go",
-   "date": "2026-12-05T04:33:57Z",
+   "date": "2026-12-05T04:52:23Z",
    "summary": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable."
   },
   {
    "title": "microsoft/generative-ai-for-beginners",
    "url": "https://github.com/microsoft/generative-ai-for-beginners",
-   "stars": 124873,
+   "stars": 124929,
    "language": "Jupyter Notebook",
-   "date": "2026-12-04T20:16:57Z",
+   "date": "2026-12-05T19:48:11Z",
    "summary": "21 Lessons, Get Started Building with Generative AI "
   },
   {
    "title": "debpalash/VoiceStudio",
    "url": "https://github.com/debpalash/VoiceStudio",
-   "stars": 123027,
+   "stars": 123608,
    "language": "Python",
-   "date": "2026-12-05T04:11:50Z",
+   "date": "2026-12-06T04:12:23Z",
    "summary": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages."
   },
   {
    "title": "pbakaus/impeccable",
    "url": "https://github.com/pbakaus/impeccable",
-   "stars": 122125,
+   "stars": 122598,
    "language": "Rust",
-   "date": "2026-12-05T03:00:08Z",
+   "date": "2026-12-06T03:43:51Z",
    "summary": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships."
   },
   {
    "title": "thedotmack/claude-mem",
    "url": "https://github.com/thedotmack/claude-mem",
-   "stars": 121775,
+   "stars": 121891,
    "language": "TypeScript",
    "date": "2026-12-05T02:00:14Z",
    "summary": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Cla"
@@ -296,180 +304,172 @@
   {
    "title": "supabase/supabase",
    "url": "https://github.com/supabase/supabase",
-   "stars": 115867,
+   "stars": 115898,
    "language": "TypeScript",
-   "date": "2026-12-05T00:11:43Z",
+   "date": "2026-12-06T00:23:51Z",
    "summary": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications."
-  },
-  {
-   "title": "google-gemini/gemini-cli",
-   "url": "https://github.com/google-gemini/gemini-cli",
-   "stars": 109616,
-   "language": "TypeScript",
-   "date": "2026-12-05T01:19:21Z",
-   "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal."
   }
  ],
  "huggingface": [
   {
    "title": "Qwen/Qwen4-35B-A3B",
    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-   "downloads": 33535,
-   "likes": 4430,
+   "downloads": 63617,
+   "likes": 5281,
    "task": "image-text-to-text",
    "date": "2026-12-03T02:45:46.000Z"
   },
   {
    "title": "Amazon-FMR/Ergo",
    "url": "https://huggingface.co/Amazon-FMR/Ergo",
-   "downloads": 17772,
-   "likes": 2261,
+   "downloads": 20274,
+   "likes": 2391,
    "task": "text-generation",
    "date": "2026-11-23T19:59:25.000Z"
   },
   {
-   "title": "baidu/Unlimited-SVG",
-   "url": "https://huggingface.co/baidu/Unlimited-SVG",
-   "downloads": 23118,
-   "likes": 1828,
-   "task": "image-text-to-text",
-   "date": "2026-11-25T03:40:42.000Z"
-  },
-  {
    "title": "unsloth/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-   "downloads": 3578373,
-   "likes": 1485,
+   "downloads": 7423061,
+   "likes": 1856,
    "task": "image-text-to-text",
    "date": "2026-12-03T04:11:31.000Z"
   },
   {
+   "title": "baidu/Unlimited-SVG",
+   "url": "https://huggingface.co/baidu/Unlimited-SVG",
+   "downloads": 24016,
+   "likes": 1954,
+   "task": "image-text-to-text",
+   "date": "2026-11-25T03:40:42.000Z"
+  },
+  {
    "title": "thinkingmachines/Inkling-2-Mini",
    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-   "downloads": 326255,
-   "likes": 3975,
+   "downloads": 335645,
+   "likes": 4013,
    "task": "image-text-to-text",
    "date": "2026-11-17T00:26:57.000Z"
   },
   {
    "title": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
    "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-   "downloads": 1053547,
-   "likes": 1246,
+   "downloads": 1100607,
+   "likes": 1305,
    "task": "text-generation",
    "date": "2026-11-24T16:32:20.000Z"
   },
   {
-   "title": "kandinskylab/Kandinsky-ImageSR-2.0",
-   "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
-   "downloads": 8980,
-   "likes": 724,
-   "task": "image-to-image",
-   "date": "2026-11-24T08:51:19.000Z"
-  },
-  {
    "title": "ibm-granite/granite-docling-v2-2b",
    "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
-   "downloads": 9540,
-   "likes": 508,
+   "downloads": 10472,
+   "likes": 568,
    "task": "image-text-to-text",
    "date": "2026-11-23T14:03:57.000Z"
   },
   {
    "title": "google/cellgemma-e4b",
    "url": "https://huggingface.co/google/cellgemma-e4b",
-   "downloads": 11348,
-   "likes": 522,
+   "downloads": 12619,
+   "likes": 595,
    "task": "text-generation",
    "date": "2026-09-27T03:08:55.000Z"
   },
   {
-   "title": "Qwen/Qwen4-35B-A3B-FP8",
-   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
-   "downloads": 18379,
-   "likes": 451,
-   "task": "image-text-to-text",
-   "date": "2026-12-03T02:46:44.000Z"
-  },
-  {
-   "title": "poseljacob/Inkling-2-Mini-tweet-v5",
-   "url": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
-   "downloads": 0,
-   "likes": 380,
-   "task": "",
-   "date": "2026-11-30T18:02:07.000Z"
-  },
-  {
-   "title": "google/medgemma-2-26B-A4B-it",
-   "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
-   "downloads": 2280,
-   "likes": 284,
-   "task": "image-text-to-text",
-   "date": "2026-12-01T10:30:53.000Z"
-  },
-  {
-   "title": "alesha-pro/Looped-Qwen3.8-Flash-Next",
-   "url": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
-   "downloads": 0,
-   "likes": 307,
-   "task": "",
-   "date": "2026-12-01T15:39:56.000Z"
-  },
-  {
-   "title": "openbmb/MiniCPM5-15B-A2.5B",
-   "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-   "downloads": 3773,
-   "likes": 669,
-   "task": "text-generation",
-   "date": "2026-11-18T12:49:58.000Z"
-  },
-  {
-   "title": "Lightricks/LTX-2.5",
-   "url": "https://huggingface.co/Lightricks/LTX-2.5",
-   "downloads": 3150884,
-   "likes": 14206,
-   "task": "image-to-video",
-   "date": "2026-07-23T07:55:24.000Z"
+   "title": "kandinskylab/Kandinsky-ImageSR-2.0",
+   "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+   "downloads": 9381,
+   "likes": 797,
+   "task": "image-to-image",
+   "date": "2026-11-24T08:51:19.000Z"
   },
   {
    "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
    "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-   "downloads": 63594,
-   "likes": 309,
+   "downloads": 472538,
+   "likes": 754,
    "task": "image-text-to-text",
    "date": "2026-12-04T06:23:33.000Z"
   },
   {
+   "title": "google/medgemma-2-26B-A4B-it",
+   "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+   "downloads": 3509,
+   "likes": 376,
+   "task": "image-text-to-text",
+   "date": "2026-12-01T10:30:53.000Z"
+  },
+  {
+   "title": "openbmb/MiniCPM5-15B-A2.5B",
+   "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+   "downloads": 6248,
+   "likes": 769,
+   "task": "text-generation",
+   "date": "2026-11-18T12:49:58.000Z"
+  },
+  {
    "title": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
    "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-   "downloads": 81066,
-   "likes": 304,
+   "downloads": 188804,
+   "likes": 434,
    "task": "text-generation",
    "date": "2026-12-04T05:56:38.000Z"
   },
   {
-   "title": "mistralai/Mistral-Multimodal-Embed-1B",
-   "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
-   "downloads": 6338,
-   "likes": 508,
-   "task": "feature-extraction",
-   "date": "2026-11-18T10:39:58.000Z"
+   "title": "Lightricks/LTX-2.5",
+   "url": "https://huggingface.co/Lightricks/LTX-2.5",
+   "downloads": 3112413,
+   "likes": 14368,
+   "task": "image-to-video",
+   "date": "2026-07-23T07:55:24.000Z"
+  },
+  {
+   "title": "Qwen/Qwen4-35B-A3B-FP8",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+   "downloads": 36015,
+   "likes": 516,
+   "task": "image-text-to-text",
+   "date": "2026-12-03T02:46:44.000Z"
   },
   {
    "title": "google/medgemma-2-E4B-it",
    "url": "https://huggingface.co/google/medgemma-2-E4B-it",
-   "downloads": 1886,
-   "likes": 185,
+   "downloads": 3193,
+   "likes": 267,
    "task": "any-to-any",
    "date": "2026-12-01T10:29:45.000Z"
   },
   {
-   "title": "LumineResearch/Lumine2",
-   "url": "https://huggingface.co/LumineResearch/Lumine2",
-   "downloads": 2378,
-   "likes": 372,
+   "title": "black-forest-labs/flung-8b",
+   "url": "https://huggingface.co/black-forest-labs/flung-8b",
+   "downloads": 621,
+   "likes": 226,
+   "task": "text-generation",
+   "date": "2026-12-04T09:17:50.000Z"
+  },
+  {
+   "title": "strata-engine/Qwen4-35B-A3B-Strata",
+   "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+   "downloads": 273879,
+   "likes": 222,
+   "task": "text-generation",
+   "date": "2026-12-04T05:44:10.000Z"
+  },
+  {
+   "title": "mistralai/Mistral-Multimodal-Embed-1B",
+   "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+   "downloads": 6779,
+   "likes": 555,
+   "task": "feature-extraction",
+   "date": "2026-11-18T10:39:58.000Z"
+  },
+  {
+   "title": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+   "url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
+   "downloads": 3018,
+   "likes": 311,
    "task": "image-text-to-text",
-   "date": "2026-12-02T00:04:35.000Z"
+   "date": "2026-12-04T03:04:45.000Z"
   }
  ]
 }

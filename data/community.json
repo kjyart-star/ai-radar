@@ -1,17 +1,77 @@
 {
- "generated": "2026-12-05T04:36:48.044Z",
+ "generated": "2026-12-06T04:09:52.847Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "Brazil Sends Google the Bill for YouTube's Fake AI Doctors",
+   "url": "https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/",
+   "date": "2026-12-05T21:20:56.000Z",
+   "source": "Hacker News",
+   "points": 172,
+   "comments": 65,
+   "summary": "",
+   "titleKo": "브라질, 유튜브의 가짜 AI 의사에 대한 청구서 구글에 발송"
+  },
+  {
+   "title": "Google rushed to swap Chrome P-256 key 11 days before NSA AI crypto warning",
+   "url": "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/",
+   "date": "2026-12-05T17:04:27.000Z",
+   "source": "Hacker News",
+   "points": 56,
+   "comments": 5,
+   "summary": "",
+   "titleKo": "Google, NSA AI 암호화 경고 11일 전에 Chrome P-256 키 교체 서둘러"
+  },
+  {
+   "title": "AI Cyberattack on the Government of Canada has left defence vulnerable",
+   "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
+   "date": "2026-12-05T15:34:07.000Z",
+   "source": "Hacker News",
+   "points": 80,
+   "comments": 11,
+   "summary": "",
+   "titleKo": "캐나다 정부에 대한 AI 사이버 공격으로 인해 방어가 취약해졌습니다."
+  },
+  {
+   "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
+   "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442",
+   "date": "2026-12-05T14:23:49.000Z",
+   "source": "Hacker News",
+   "points": 127,
+   "comments": 49,
+   "summary": "",
+   "titleKo": "AI 기반 사기 경제: 설득 지식, 소비자 취약성 극복"
+  },
+  {
+   "title": "Who is accountable for the acts of AI systems?",
+   "url": "https://www.harvardmagazine.com/ai/ai-legal-responsibility",
+   "date": "2026-12-04T19:20:57.000Z",
+   "source": "Hacker News",
+   "points": 56,
+   "comments": 73,
+   "summary": "",
+   "titleKo": "AI 시스템의 행위에 대한 책임은 누구에게 있나요?"
+  },
+  {
+   "title": "Bitcoin drops below $50k on fears AI will crack its encryption",
+   "url": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+   "date": "2026-12-04T18:44:07.000Z",
+   "source": "Hacker News",
+   "points": 52,
+   "comments": 33,
+   "summary": "",
+   "titleKo": "AI가 암호화를 해독할 것이라는 우려로 비트코인이 5만 달러 아래로 하락"
+  },
+  {
    "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
    "url": "https://an.dywa.ng/ecc.html",
    "date": "2026-12-04T16:00:11.000Z",
    "source": "Hacker News",
-   "points": 818,
-   "comments": 577,
+   "points": 984,
+   "comments": 673,
    "summary": "",
    "titleKo": "AI가 2015년부터 NSA가 알고 있던 암호화 공격을 다시 발견한 것일까요?"
   },
@@ -20,28 +80,28 @@
    "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
    "date": "2026-12-04T13:35:38.000Z",
    "source": "Hacker News",
-   "points": 583,
-   "comments": 324,
+   "points": 613,
+   "comments": 349,
    "summary": "",
-   "titleKo": "Google이 저를 추심 기관에 넘겼습니다. GCP의 20분 AI 알림이 10시간 늦게 울렸습니다(청구액 $76,000)."
+   "titleKo": "Google이 저를 추심 기관에 보냈습니다. GCP의 20분 AI 알림이 10시간 늦게 울렸습니다(청구액 $76,000)."
   },
   {
    "title": "Ask HN: What non-AI products are you working on?",
    "url": "https://news.ycombinator.com/item?id=50760079",
    "date": "2026-12-04T12:52:27.000Z",
    "source": "Hacker News",
-   "points": 70,
-   "comments": 91,
+   "points": 85,
+   "comments": 108,
    "summary": "",
-   "titleKo": "HN에 질문하기: 현재 어떤 비-AI 제품을 개발하고 계신가요?"
+   "titleKo": "HN에 질문하기: 현재 어떤 비(非)AI 제품을 개발하고 계신가요?"
   },
   {
    "title": "Intellectual Debt After Generative AI",
    "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
    "date": "2026-12-04T07:24:44.000Z",
    "source": "Hacker News",
-   "points": 518,
-   "comments": 361,
+   "points": 694,
+   "comments": 469,
    "summary": "",
    "titleKo": "생성형 AI 이후의 지적 부채"
   },
@@ -50,8 +110,8 @@
    "url": "https://drawsolve.com/blog/building-with-ai",
    "date": "2026-12-04T00:55:48.000Z",
    "source": "Hacker News",
-   "points": 844,
-   "comments": 462,
+   "points": 871,
+   "comments": 483,
    "summary": "",
    "titleKo": "저는 AI를 활용한 비즈니스를 구축하기 위해 빅테크 기업을 그만뒀습니다."
   },
@@ -60,28 +120,28 @@
    "url": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/",
    "date": "2026-12-03T20:58:47.000Z",
    "source": "Hacker News",
-   "points": 262,
-   "comments": 241,
+   "points": 264,
+   "comments": 242,
    "summary": "",
-   "titleKo": "워싱턴주 레드먼드 경찰이 비밀리에 AI 대량 감시를 시행했습니다."
+   "titleKo": "워싱턴주 레드먼드 경찰이 비밀리에 AI를 활용한 대량 감시를 시행했습니다."
   },
   {
    "title": "Goldman Sachs is seeing the first signs of AI taking American jobs",
    "url": "https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html",
    "date": "2026-12-03T17:59:50.000Z",
    "source": "Hacker News",
-   "points": 116,
-   "comments": 102,
+   "points": 117,
+   "comments": 103,
    "summary": "",
-   "titleKo": "골드만삭스가 AI가 미국인들의 일자리를 빼앗는 첫 징후를 포착했습니다."
+   "titleKo": "골드만삭스가 AI가 미국 일자리를 빼앗는 첫 징후를 포착했습니다."
   },
   {
    "title": "A fictional, and simplified, account of an AI-enabled attack",
    "url": "https://ai-killchain.airwars.org",
    "date": "2026-12-03T08:18:38.000Z",
    "source": "Hacker News",
-   "points": 546,
-   "comments": 455,
+   "points": 547,
+   "comments": 463,
    "summary": "",
    "titleKo": "AI 기반 공격에 대한 가상적이고 단순화된 설명"
   },
@@ -103,15 +163,15 @@
    "points": 55,
    "comments": 24,
    "summary": "",
-   "titleKo": "이란이 AI 데이터 센터 공격을 위협하자 미국 거주자들이 시설 주소를 보내는 상황"
+   "titleKo": "이란이 AI 데이터 센터 공격을 위협하자 미국 거주자들이 시설 주소를 보내는 사태 발생"
   },
   {
    "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
    "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
    "date": "2026-12-02T21:26:00.000Z",
    "source": "Hacker News",
-   "points": 995,
-   "comments": 233,
+   "points": 1001,
+   "comments": 238,
    "summary": "",
    "titleKo": "양자 내성 WireGuard, WireGuard v2, 지속적인 AI 발견 등"
   },
@@ -120,10 +180,10 @@
    "url": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
    "date": "2026-12-02T18:22:32.000Z",
    "source": "Hacker News",
-   "points": 193,
-   "comments": 177,
+   "points": 198,
+   "comments": 180,
    "summary": "",
-   "titleKo": "AI 도입은 조직 설계 문제"
+   "titleKo": "AI 도입은 조직 설계 문제입니다."
   },
   {
    "title": "AI 'prepping' for the medium term",
@@ -141,69 +201,9 @@
    "date": "2026-12-02T14:48:05.000Z",
    "source": "Hacker News",
    "points": 243,
-   "comments": 273,
+   "comments": 274,
    "summary": "",
    "titleKo": "GameMaker, 일관성 확보를 위해 Godot의 AI 정책 채택"
-  },
-  {
-   "title": "Objections to \"AI\"",
-   "url": "https://eugenrochko.com/robots",
-   "date": "2026-12-02T14:34:39.000Z",
-   "source": "Hacker News",
-   "points": 497,
-   "comments": 722,
-   "summary": "",
-   "titleKo": "'AI'에 대한 반대 의견"
-  },
-  {
-   "title": "The bitter lesson ate your AI factory",
-   "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
-   "date": "2026-12-02T11:52:13.000Z",
-   "source": "Hacker News",
-   "points": 444,
-   "comments": 304,
-   "summary": "",
-   "titleKo": "쓴맛을 본 AI 팩토리"
-  },
-  {
-   "title": "Code-driven AI illustrations are more useful than images from image models",
-   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-   "date": "2026-12-02T01:56:11.000Z",
-   "source": "Hacker News",
-   "points": 470,
-   "comments": 201,
-   "summary": "",
-   "titleKo": "코드 기반 AI 일러스트레이션은 이미지 모델의 이미지보다 더 유용합니다."
-  },
-  {
-   "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
-   "url": "https://gomodel.enterpilot.io/",
-   "date": "2026-12-01T14:24:52.000Z",
-   "source": "Hacker News",
-   "points": 68,
-   "comments": 38,
-   "summary": "",
-   "titleKo": "HN 소개: GoModel – 오픈 소스 AI 게이트웨이 – LiteLLM 대안"
-  },
-  {
-   "title": "Squashfs: Fix a lot of AI issues and AI style issues",
-   "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
-   "date": "2026-12-01T12:13:00.000Z",
-   "source": "Hacker News",
-   "points": 245,
-   "comments": 191,
-   "summary": "",
-   "titleKo": "Squashfs: 많은 AI 문제 및 AI 스타일 문제를 해결했습니다."
-  },
-  {
-   "title": "GPT-6 Astra sabotages AI safety efforts",
-   "url": "https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
-   "date": "2026-12-01T00:22:15.000Z",
-   "source": "Hacker News",
-   "points": 89,
-   "comments": 36,
-   "summary": "",
-   "titleKo": "GPT-6 Astra가 AI 안전 노력에 차질을 빚다"
   }
  ]
 }
