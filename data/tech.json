@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T12:12:24.513Z",
+ "generated": "2026-12-12T12:24:24.737Z",
  "source": "arXiv cs.AI · GitHub · Hugging Face",
  "sources": [
   "arXiv cs.AI",
@@ -12,7 +12,7 @@
    "url": "https://arxiv.org/abs/2612.17347v1",
    "date": "2026-12-10T18:59:59.000Z",
    "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. C",
-   "titleKo": "MI-MMSearch: 다중 모달 에이전트 검색을 위한 다중 이미지 비전 중심 벤치마크"
+   "titleKo": "MI-MMSearch: 다중모드 에이전트 검색을 위한 다중 이미지 비전 중심 벤치마크"
   },
   {
    "title": "Agentic Video Motion Editing with Point Tracks",
@@ -40,7 +40,7 @@
    "url": "https://arxiv.org/abs/2612.17324v1",
    "date": "2026-12-10T18:58:45.000Z",
    "summary": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not ",
-   "titleKo": "PhysHow: 절차적 지식을 물리적 경험에 접목"
+   "titleKo": "PhysHow: 절차적 지식을 물리적 경험에 접목하기"
   },
   {
    "title": "Multi-Objective Layout Optimization for Multi-Robot Coordination in Automated Warehouse",
@@ -54,7 +54,7 @@
    "url": "https://arxiv.org/abs/2612.17319v1",
    "date": "2026-12-10T18:57:36.000Z",
    "summary": "On-policy self-distillation (OPSD) is a post-training technique in which a model teaches itself by distilling from a copy which is granted privileged context, such as the ground-truth answer to the task. It has been repo",
-   "titleKo": "자동화로서의 온-폴리시(On-Policy) 셀프 디스틸레이션: 추론 모델에서 사고가 붕괴되는 시점과 이유"
+   "titleKo": "자동화로서의 온-폴리시 셀프 디스틸레이션: 추론 모델에서 사고가 붕괴되는 시점과 이유"
   },
   {
    "title": "Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning",
@@ -68,7 +68,7 @@
    "url": "https://arxiv.org/abs/2612.17306v1",
    "date": "2026-12-10T18:54:48.000Z",
    "summary": "AI alignment involves both making systems follow intended objectives and deciding whose intentions and values should guide them. Technical control and independent safety evaluation do not, by themselves, establish the le",
-   "titleKo": "AI의 파란만장한 물결: 선한 의도, 의도하지 않은 결과. 표상적 전환을 통한 AI 정렬에 대한 관점"
+   "titleKo": "AI의 물결 위로 피어오르는 연기: 선한 의도, 의도치 않은 결과. 표상적 전환을 통한 AI 정렬에 대한 관점"
   },
   {
    "title": "Do Generators Think in Pixels? Locating Reasoning in Image and Video Generators",
@@ -117,14 +117,14 @@
    "url": "https://arxiv.org/abs/2612.17241v1",
    "date": "2026-12-10T18:21:41.000Z",
    "summary": "We present FM-Pochi-32B, a fully open 32B-parameter model built on Olmo-3.1-32B-Think and, to our knowledge, the first fully open language model (releasing not only weights but also training data, code, and intermediate ",
-   "titleKo": "FM-Pochi-32B: 출현적 수학적 추론을 연구하기 위한 완전 개방형 IMO 메달리스트 LLM을 통한 개방형 가중치 그 이상"
+   "titleKo": "FM-Pochi-32B: 신흥 수학적 추론을 연구하기 위한 완전 개방형 IMO 메달리스트 LLM을 통한 개방형 가중치를 넘어"
   },
   {
    "title": "Finite Characterizability of $\\mathcal{E\\mkern-2mu L}$ and $\\mathcal{E\\mkern-2mu LI}$ Ontologies",
    "url": "https://arxiv.org/abs/2612.17234v1",
    "date": "2026-12-10T18:15:54.000Z",
    "summary": "We study finite characterizations of ontologies formulated in the description logics $\\mathcal{E\\mkern-2mu L}$ and $\\mathcal{E\\mkern-2mu LI}$ in terms of positive and negative examples. We consider examples in the form o",
-   "titleKo": "$\\mathcal{E\\mkern-2mu L}$ 및 $\\mathcal{E\\mkern-2mu LI}$ 온톨로지의 유한 특성 가능성"
+   "titleKo": "$\\mathcal{E\\mkern-2mu L}$ 및 $\\mathcal{E\\mkern-2mu LI}$ 온톨로지의 유한 특성"
   },
   {
    "title": "Typed Plans, Lightweight Judges: Rethinking Representation and Verification in Tool-Calling Agents",
@@ -152,87 +152,87 @@
   {
    "title": "morluto/rea",
    "url": "https://github.com/morluto/rea",
-   "stars": 496255,
+   "stars": 497049,
    "language": "TypeScript",
-   "date": "2026-12-11T12:14:12Z",
+   "date": "2026-12-12T11:29:31Z",
    "summary": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
   },
   {
    "title": "openclaw/openclaw",
    "url": "https://github.com/openclaw/openclaw",
-   "stars": 396003,
+   "stars": 396033,
    "language": "TypeScript",
-   "date": "2026-12-11T12:14:56Z",
+   "date": "2026-12-12T12:27:07Z",
    "summary": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
   },
   {
    "title": "obra/superpowers",
    "url": "https://github.com/obra/superpowers",
-   "stars": 336231,
+   "stars": 336660,
    "language": "Shell",
-   "date": "2026-12-11T00:51:00Z",
+   "date": "2026-12-12T00:33:23Z",
    "summary": "An agentic skills framework & software development methodology that works."
   },
   {
    "title": "NousResearch/hermes-agent",
    "url": "https://github.com/NousResearch/hermes-agent",
-   "stars": 270551,
+   "stars": 270840,
    "language": "Python",
-   "date": "2026-12-11T12:15:17Z",
+   "date": "2026-12-12T12:16:11Z",
    "summary": "The agent that grows with you"
   },
   {
    "title": "firecrawl/firecrawl",
    "url": "https://github.com/firecrawl/firecrawl",
-   "stars": 219262,
+   "stars": 219624,
    "language": "TypeScript",
-   "date": "2026-12-11T09:22:27Z",
+   "date": "2026-12-12T05:20:36Z",
    "summary": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else."
   },
   {
    "title": "n8n-io/n8n",
    "url": "https://github.com/n8n-io/n8n",
-   "stars": 213827,
+   "stars": 213915,
    "language": "TypeScript",
-   "date": "2026-12-11T12:15:15Z",
+   "date": "2026-12-12T12:06:26Z",
    "summary": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
   },
   {
    "title": "Significant-Gravitas/AutoGPT",
    "url": "https://github.com/Significant-Gravitas/AutoGPT",
-   "stars": 188440,
+   "stars": 188470,
    "language": "Python",
-   "date": "2026-12-11T12:14:39Z",
+   "date": "2026-12-12T12:04:11Z",
    "summary": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access."
   },
   {
    "title": "f/prompts.chat",
    "url": "https://github.com/f/prompts.chat",
-   "stars": 179833,
+   "stars": 179890,
    "language": "MDX",
-   "date": "2026-12-11T11:17:42Z",
+   "date": "2026-12-12T07:00:13Z",
    "summary": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy."
   },
   {
    "title": "langgenius/dify",
    "url": "https://github.com/langgenius/dify",
-   "stars": 162841,
+   "stars": 162890,
    "language": "Python",
-   "date": "2026-12-11T11:23:04Z",
+   "date": "2026-12-12T11:55:52Z",
    "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without reb"
   },
   {
    "title": "open-webui/open-webui",
    "url": "https://github.com/open-webui/open-webui",
-   "stars": 160799,
+   "stars": 160878,
    "language": "Svelte",
-   "date": "2026-12-11T12:13:48Z",
+   "date": "2026-12-12T09:39:03Z",
    "summary": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)"
   },
   {
    "title": "Snailclimb/JavaGuide",
    "url": "https://github.com/Snailclimb/JavaGuide",
-   "stars": 159850,
+   "stars": 159864,
    "language": "JavaScript",
    "date": "2026-12-11T11:22:55Z",
    "summary": "Java 面试 & 后端通用面试指南，覆盖计算机基础、数据库、分布式、高并发、系统设计与 AI 应用开发"
@@ -240,31 +240,31 @@
   {
    "title": "github/spec-kit",
    "url": "https://github.com/github/spec-kit",
-   "stars": 155079,
+   "stars": 155281,
    "language": "Python",
-   "date": "2026-12-10T21:53:35Z",
+   "date": "2026-12-11T20:40:56Z",
    "summary": "💫 Toolkit to help you get started with SDD or any other process!"
   },
   {
    "title": "Comfy-Org/ComfyUI",
    "url": "https://github.com/Comfy-Org/ComfyUI",
-   "stars": 150873,
+   "stars": 150988,
    "language": "Python",
-   "date": "2026-12-11T06:25:51Z",
+   "date": "2026-12-12T02:25:34Z",
    "summary": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world."
   },
   {
    "title": "langchain-ai/langchain",
    "url": "https://github.com/langchain-ai/langchain",
-   "stars": 150646,
+   "stars": 150695,
    "language": "Python",
-   "date": "2026-12-11T11:52:46Z",
+   "date": "2026-12-12T09:23:13Z",
    "summary": "The agent engineering platform."
   },
   {
    "title": "shadcn-ui/ui",
    "url": "https://github.com/shadcn-ui/ui",
-   "stars": 130473,
+   "stars": 130461,
    "language": "TypeScript",
    "date": "2026-12-10T16:15:37Z",
    "summary": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own."
@@ -272,7 +272,7 @@
   {
    "title": "JuliusBrussee/caveman",
    "url": "https://github.com/JuliusBrussee/caveman",
-   "stars": 126128,
+   "stars": 126295,
    "language": "Go",
    "date": "2026-12-08T21:35:11Z",
    "summary": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable."
@@ -280,33 +280,33 @@
   {
    "title": "debpalash/VoiceStudio",
    "url": "https://github.com/debpalash/VoiceStudio",
-   "stars": 125900,
+   "stars": 126280,
    "language": "Python",
-   "date": "2026-12-11T12:12:51Z",
+   "date": "2026-12-12T07:04:56Z",
    "summary": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages."
   },
   {
    "title": "pbakaus/impeccable",
    "url": "https://github.com/pbakaus/impeccable",
-   "stars": 125235,
+   "stars": 125628,
    "language": "Rust",
-   "date": "2026-12-11T07:16:44Z",
+   "date": "2026-12-12T11:14:41Z",
    "summary": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships."
   },
   {
    "title": "microsoft/generative-ai-for-beginners",
    "url": "https://github.com/microsoft/generative-ai-for-beginners",
-   "stars": 125205,
+   "stars": 125259,
    "language": "Jupyter Notebook",
-   "date": "2026-12-10T22:34:13Z",
+   "date": "2026-12-12T07:47:11Z",
    "summary": "21 Lessons, Get Started Building with Generative AI "
   },
   {
    "title": "thedotmack/claude-mem",
    "url": "https://github.com/thedotmack/claude-mem",
-   "stars": 122557,
+   "stars": 122653,
    "language": "TypeScript",
-   "date": "2026-12-11T12:03:52Z",
+   "date": "2026-12-12T03:43:10Z",
    "summary": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Cla"
   }
  ],
@@ -314,162 +314,162 @@
   {
    "title": "Qwen/Qwen4-35B-A3B",
    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-   "downloads": 244580,
-   "likes": 8252,
+   "downloads": 269386,
+   "likes": 8729,
    "task": "image-text-to-text",
    "date": "2026-12-03T02:45:46.000Z"
   },
   {
    "title": "unsloth/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-   "downloads": 24144575,
-   "likes": 3316,
+   "downloads": 26277564,
+   "likes": 3515,
    "task": "image-text-to-text",
    "date": "2026-12-03T04:11:31.000Z"
   },
   {
-   "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-   "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-   "downloads": 7178563,
-   "likes": 2787,
-   "task": "image-text-to-text",
-   "date": "2026-12-04T06:23:33.000Z"
-  },
-  {
    "title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
    "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-   "downloads": 2793716,
-   "likes": 1561,
+   "downloads": 3618347,
+   "likes": 1843,
    "task": "image-text-to-text",
    "date": "2026-12-05T18:27:15.000Z"
   },
   {
-   "title": "baidu/Unlimited-SVG",
-   "url": "https://huggingface.co/baidu/Unlimited-SVG",
-   "downloads": 36815,
-   "likes": 3118,
+   "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+   "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+   "downloads": 8804525,
+   "likes": 3163,
    "task": "image-text-to-text",
-   "date": "2026-11-25T03:40:42.000Z"
+   "date": "2026-12-04T06:23:33.000Z"
   },
   {
    "title": "ideogram-ai/Ideogram-4.6-dev",
    "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
-   "downloads": 3749,
-   "likes": 725,
+   "downloads": 5285,
+   "likes": 866,
    "task": "image-to-image",
    "date": "2026-12-01T19:10:20.000Z"
   },
   {
    "title": "CohereLabs/cohere-transcribe-2.0",
    "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
-   "downloads": 18559,
-   "likes": 808,
+   "downloads": 23495,
+   "likes": 895,
    "task": "automatic-speech-recognition",
    "date": "2026-12-04T16:26:20.000Z"
   },
   {
+   "title": "baidu/Unlimited-SVG",
+   "url": "https://huggingface.co/baidu/Unlimited-SVG",
+   "downloads": 38963,
+   "likes": 3181,
+   "task": "image-text-to-text",
+   "date": "2026-11-25T03:40:42.000Z"
+  },
+  {
    "title": "Nanbeige/Nanbeige4.3-3B",
    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-   "downloads": 5992,
-   "likes": 678,
+   "downloads": 8899,
+   "likes": 1173,
    "task": "text-generation",
    "date": "2026-12-08T01:40:01.000Z"
   },
   {
+   "title": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+   "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+   "downloads": 226219,
+   "likes": 663,
+   "task": "image-to-image",
+   "date": "2026-12-07T17:02:52.000Z"
+  },
+  {
    "title": "Amazon-FMR/Ergo",
    "url": "https://huggingface.co/Amazon-FMR/Ergo",
-   "downloads": 43114,
-   "likes": 2998,
+   "downloads": 48112,
+   "likes": 3070,
    "task": "text-generation",
    "date": "2026-11-23T19:59:25.000Z"
   },
   {
    "title": "strata-engine/Qwen4-35B-A3B-Strata",
    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
-   "downloads": 1458348,
-   "likes": 862,
+   "downloads": 1617272,
+   "likes": 921,
    "task": "text-generation",
    "date": "2026-12-04T05:44:10.000Z"
-  },
-  {
-   "title": "Lightricks/LTX-2.5",
-   "url": "https://huggingface.co/Lightricks/LTX-2.5",
-   "downloads": 3148309,
-   "likes": 15162,
-   "task": "image-to-video",
-   "date": "2026-07-23T07:55:24.000Z"
   },
   {
    "title": "GensPI/Vidu-S3",
    "url": "https://huggingface.co/GensPI/Vidu-S3",
    "downloads": 0,
-   "likes": 557,
+   "likes": 601,
    "task": "image-to-video",
    "date": "2026-12-02T06:08:10.000Z"
   },
   {
-   "title": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-   "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-   "downloads": 349429,
-   "likes": 1414,
-   "task": "text-generation",
-   "date": "2026-12-04T05:56:38.000Z"
+   "title": "Lightricks/LTX-2.5",
+   "url": "https://huggingface.co/Lightricks/LTX-2.5",
+   "downloads": 3191351,
+   "likes": 15291,
+   "task": "image-to-video",
+   "date": "2026-07-23T07:55:24.000Z"
   },
   {
-   "title": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-   "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
-   "downloads": 116145,
-   "likes": 496,
-   "task": "image-to-image",
-   "date": "2026-12-07T17:02:52.000Z"
-  },
-  {
-   "title": "Qwen/Qwen4-35B-A3B-FP8",
-   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
-   "downloads": 173175,
-   "likes": 935,
-   "task": "image-text-to-text",
-   "date": "2026-12-03T02:46:44.000Z"
-  },
-  {
-   "title": "black-forest-labs/flung-8b",
-   "url": "https://huggingface.co/black-forest-labs/flung-8b",
-   "downloads": 4878,
-   "likes": 556,
-   "task": "text-generation",
-   "date": "2026-12-04T09:17:50.000Z"
+   "title": "ACE-Music/ACE-Music-V1-Flash",
+   "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+   "downloads": 1251,
+   "likes": 309,
+   "task": "text-to-audio",
+   "date": "2026-12-11T04:24:00.000Z"
   },
   {
    "title": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
    "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
-   "downloads": 4166320,
-   "likes": 814,
+   "downloads": 4930537,
+   "likes": 942,
    "task": "image-text-to-text",
    "date": "2026-12-04T14:01:48.000Z"
   },
   {
+   "title": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+   "url": "https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+   "downloads": 681873,
+   "likes": 425,
+   "task": "image-text-to-text",
+   "date": "2026-12-07T23:56:07.000Z"
+  },
+  {
+   "title": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+   "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+   "downloads": 410785,
+   "likes": 1531,
+   "task": "text-generation",
+   "date": "2026-12-04T05:56:38.000Z"
+  },
+  {
+   "title": "CohereLabs/cohere-transcribe-2.0-nano",
+   "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+   "downloads": 18006,
+   "likes": 474,
+   "task": "automatic-speech-recognition",
+   "date": "2026-12-04T16:26:26.000Z"
+  },
+  {
+   "title": "google/magenta-realtime-3",
+   "url": "https://huggingface.co/google/magenta-realtime-3",
+   "downloads": 12992,
+   "likes": 389,
+   "task": "audio-to-audio",
+   "date": "2026-12-07T16:20:48.000Z"
+  },
+  {
    "title": "jesdga/Qwen4-35B-A3B-Basalt",
    "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
-   "downloads": 3333707,
-   "likes": 613,
+   "downloads": 3620596,
+   "likes": 685,
    "task": "",
    "date": "2026-12-04T10:01:59.000Z"
-  },
-  {
-   "title": "openbmb/MiniCPM5-15B-A2.5B",
-   "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-   "downloads": 35308,
-   "likes": 1235,
-   "task": "text-generation",
-   "date": "2026-11-18T12:49:58.000Z"
-  },
-  {
-   "title": "sliderforthewin/Looped-Qwen4-35B-A3B",
-   "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
-   "downloads": 0,
-   "likes": 501,
-   "task": "",
-   "date": "2026-12-05T00:03:40.000Z"
   }
  ]
 }

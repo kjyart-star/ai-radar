@@ -1,27 +1,87 @@
 {
- "generated": "2026-12-11T12:12:24.513Z",
+ "generated": "2026-12-12T12:24:24.737Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
-   "title": "How to Make Real Pixel Art Games with AI",
+   "title": "Search smuggling: AI rigs its research to prove its point",
+   "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+   "date": "2026-12-12T06:09:21.000Z",
+   "source": "Hacker News",
+   "points": 190,
+   "comments": 57,
+   "summary": "",
+   "titleKo": "검색 밀수: AI가 자신의 주장을 입증하기 위해 검색 결과를 조작합니다."
+  },
+  {
+   "title": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
+   "url": "https://eraofai.org/",
+   "date": "2026-12-12T01:34:36.000Z",
+   "source": "Hacker News",
+   "points": 70,
+   "comments": 22,
+   "summary": "",
+   "titleKo": "HN 소개: AI 시대: 1700년부터 시작된 인공지능의 공개 연대표"
+  },
+  {
+   "title": "AI is about to bestow income inequality we've never seen before",
+   "url": "https://www.theguardian.com/technology/2026/dec/11/ai-income-inequality-economy",
+   "date": "2026-12-11T22:36:40.000Z",
+   "source": "Hacker News",
+   "points": 63,
+   "comments": 33,
+   "summary": "",
+   "titleKo": "AI는 우리가 이제껏 보지 못한 소득 불평등을 초래할 것입니다."
+  },
+  {
+   "title": "Ask HN: Technical books for learning AI?",
+   "url": "https://news.ycombinator.com/item?id=50854831",
+   "date": "2026-12-11T15:57:15.000Z",
+   "source": "Hacker News",
+   "points": 239,
+   "comments": 112,
+   "summary": "",
+   "titleKo": "HN에 질문하기: AI를 배우기 위한 기술 서적은?"
+  },
+  {
+   "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+   "url": "https://www.anthropic.com/news/risk-report-updates",
+   "date": "2026-12-11T09:13:04.000Z",
+   "source": "Hacker News",
+   "points": 123,
+   "comments": 108,
+   "summary": "",
+   "titleKo": "8월 리스크 보고서의 정렬 및 AI R&D 리스크 평가 업데이트"
+  },
+  {
+   "title": "OpenFace – A permanent archive for open-source AI models",
+   "url": "https://openface.co/",
+   "date": "2026-12-11T08:57:01.000Z",
+   "source": "Hacker News",
+   "points": 959,
+   "comments": 184,
+   "summary": "",
+   "titleKo": "OpenFace – 오픈 소스 AI 모델을 위한 영구 아카이브"
+  },
+  {
+   "title": "How to make real pixel art games with AI",
    "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
    "date": "2026-12-11T06:19:26.000Z",
    "source": "Hacker News",
-   "points": 168,
-   "comments": 82,
+   "points": 242,
+   "comments": 166,
    "summary": "",
-   "titleKo": "AI로 진짜 픽셀 아트 게임을 만드는 방법"
+   "titleKo": "AI로 실제 픽셀 아트 게임을 만드는 방법"
   },
   {
    "title": "Is your son an open source AI hacker?",
    "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
    "date": "2026-12-11T05:00:21.000Z",
    "source": "Hacker News",
-   "points": 563,
-   "comments": 112,
+   "points": 1123,
+   "comments": 196,
    "summary": "",
    "titleKo": "아드님이 오픈 소스 AI 해커인가요?"
   },
@@ -30,8 +90,8 @@
    "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
    "date": "2026-12-11T02:39:54.000Z",
    "source": "Hacker News",
-   "points": 672,
-   "comments": 346,
+   "points": 951,
+   "comments": 487,
    "summary": "",
    "titleKo": "미국 정부와 선도적 AI 연구소가 오픈 웨이트 AI 모델을 없애려고 음모를 꾸미고 있나요?"
   },
@@ -40,8 +100,8 @@
    "url": "https://github.com/BaaRai/ARTEX",
    "date": "2026-12-11T00:31:36.000Z",
    "source": "Hacker News",
-   "points": 153,
-   "comments": 55,
+   "points": 207,
+   "comments": 77,
    "summary": "",
    "titleKo": "Artex: AI 자율 침투 테스트 시스템"
   },
@@ -50,38 +110,38 @@
    "url": "https://twitter.com/superalesha/status/2130956967006908910",
    "date": "2026-12-10T18:59:11.000Z",
    "source": "Hacker News",
-   "points": 204,
-   "comments": 190,
+   "points": 215,
+   "comments": 196,
    "summary": "",
-   "titleKo": "하원 법안 2건이 KYC 확인 및 가중치 공개 금지를 통해 가중치 공개 AI를 겨냥하고 있습니다."
+   "titleKo": "하원 법안 두 건이 KYC 확인 및 가중치 공개 금지 조치를 통해 오픈 가중치 AI를 겨냥하고 있습니다."
   },
   {
    "title": "Like Sabine Hossenfelder, I Was Offered Money to Tell You AI Will Kill Us",
    "url": "https://www.youtube.com/watch?v=claxN4oxDuY",
    "date": "2026-12-10T18:03:56.000Z",
    "source": "Hacker News",
-   "points": 123,
-   "comments": 87,
+   "points": 127,
+   "comments": 88,
    "summary": "",
-   "titleKo": "사빈 호센펠더(Sabine Hossenfelder)처럼 저도 AI가 우리를 죽일 것이라고 말하라는 대가로 돈을 제안받았습니다."
+   "titleKo": "사빈 호센펠더(Sabine Hossenfelder)처럼 저도 AI가 우리를 죽일 것이라고 말하는 대가로 돈을 제안받았습니다."
   },
   {
    "title": "What 490k people told Anthropic they want from AI",
    "url": "https://institute.anthropic.com/your-thoughts-on-ai/",
    "date": "2026-12-10T17:04:23.000Z",
    "source": "Hacker News",
-   "points": 92,
-   "comments": 142,
+   "points": 95,
+   "comments": 156,
    "summary": "",
-   "titleKo": "49만 명의 사람들이 Anthropic에 AI에 대해 바라는 점을 이야기했습니다."
+   "titleKo": "49만 명이 Anthropic에 AI에 바라는 점을 말했습니다."
   },
   {
    "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI",
    "url": "https://news.ycombinator.com/item?id=50840628",
    "date": "2026-12-10T16:47:56.000Z",
    "source": "Hacker News",
-   "points": 77,
-   "comments": 41,
+   "points": 81,
+   "comments": 46,
    "summary": "",
    "titleKo": "Show HN: Cekura – 음성 AI의 감성 지능 벤치마킹"
   },
@@ -90,18 +150,18 @@
    "url": "https://news.ycombinator.com/item?id=50840177",
    "date": "2026-12-10T16:14:23.000Z",
    "source": "Hacker News",
-   "points": 140,
-   "comments": 138,
+   "points": 153,
+   "comments": 149,
    "summary": "",
-   "titleKo": "대부분의 화제가 AI에 집중되어 있는데도 YC는 여전히 AI가 아닌 스타트업을 받아들이나요?"
+   "titleKo": "대부분의 화제가 AI에 집중되어 있는 상황에서 YC는 여전히 AI가 아닌 스타트업도 받아주나요?"
   },
   {
    "title": "Google Translate Engineer Resigns in Protest of AI Recursive Self Improvement",
    "url": "https://whyileftgoogle.ai/",
    "date": "2026-12-10T14:57:43.000Z",
    "source": "Hacker News",
-   "points": 90,
-   "comments": 151,
+   "points": 94,
+   "comments": 155,
    "summary": "",
    "titleKo": "Google 번역 엔지니어가 AI의 반복적 자기 개선에 항의하며 사임"
   },
@@ -110,8 +170,8 @@
    "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
    "date": "2026-12-10T04:24:35.000Z",
    "source": "Hacker News",
-   "points": 438,
-   "comments": 343,
+   "points": 446,
+   "comments": 353,
    "summary": "",
    "titleKo": "프론티어 AI에 대한 연방 정부의 감독을 규정하는 법안 [pdf]"
   },
@@ -120,8 +180,8 @@
    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
    "date": "2026-12-09T22:38:06.000Z",
    "source": "Hacker News",
-   "points": 94,
-   "comments": 104,
+   "points": 95,
+   "comments": 107,
    "summary": "",
    "titleKo": "요건을 충족하는 코딩 에이전트의 Google AI Ultra 플랜"
   },
@@ -130,8 +190,8 @@
    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
    "date": "2026-12-09T21:02:22.000Z",
    "source": "Hacker News",
-   "points": 259,
-   "comments": 279,
+   "points": 264,
+   "comments": 283,
    "summary": "",
    "titleKo": "AI는 물과 전기를 얼마나 사용하나요?"
   },
@@ -140,70 +200,10 @@
    "url": "https://www.nature.com/articles/d41586-026-04017-8",
    "date": "2026-12-09T16:43:20.000Z",
    "source": "Hacker News",
-   "points": 58,
-   "comments": 56,
+   "points": 59,
+   "comments": 57,
    "summary": "",
-   "titleKo": "AI의 물 사용량은 엄청납니다. 과학자들은 이제 그 규모를 밝히고 있습니다."
-  },
-  {
-   "title": "Americans sour on Nvidia CEO Huang, skeptical of AI, Reuters/Ipsos poll finds",
-   "url": "https://www.reuters.com/world/americans-sour-nvidia-ceo-huang-skeptical-ai-reutersipsos-poll-finds-2026-12-09/",
-   "date": "2026-12-09T14:33:33.000Z",
-   "source": "Hacker News",
-   "points": 118,
-   "comments": 176,
-   "summary": "",
-   "titleKo": "로이터/입소스 여론조사 결과, 미국인들은 엔비디아 CEO 황에 대해 불만을 갖고 있으며 AI에 대해 회의적임"
-  },
-  {
-   "title": "Why are we taking AI executives seriously?",
-   "url": "https://news.ycombinator.com/item?id=50822944",
-   "date": "2026-12-09T14:23:33.000Z",
-   "source": "Hacker News",
-   "points": 843,
-   "comments": 784,
-   "summary": "",
-   "titleKo": "왜 우리는 AI 경영진을 심각하게 받아들이고 있을까요?"
-  },
-  {
-   "title": "AI made me quit my developer career",
-   "url": "https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/",
-   "date": "2026-12-09T00:33:18.000Z",
-   "source": "Hacker News",
-   "points": 120,
-   "comments": 151,
-   "summary": "",
-   "titleKo": "AI 때문에 개발자 경력을 그만두게 되었습니다."
-  },
-  {
-   "title": "Why I worry about superhuman AI persuasion",
-   "url": "https://newsletter.forethought.org/p/why-i-worry-about-superhuman-ai-persuasion",
-   "date": "2026-12-08T19:15:16.000Z",
-   "source": "Hacker News",
-   "points": 61,
-   "comments": 90,
-   "summary": "",
-   "titleKo": "초인적 AI 설득에 대해 우려하는 이유"
-  },
-  {
-   "title": "I am curious about the anti-AI motivations",
-   "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
-   "date": "2026-12-08T18:25:27.000Z",
-   "source": "Hacker News",
-   "points": 523,
-   "comments": 1356,
-   "summary": "",
-   "titleKo": "저는 AI 반대론자들의 동기가 궁금합니다."
-  },
-  {
-   "title": "State of AI, 2026",
-   "url": "https://openrouter.ai/state-of-ai/2026",
-   "date": "2026-12-08T17:00:16.000Z",
-   "source": "Hacker News",
-   "points": 630,
-   "comments": 201,
-   "summary": "",
-   "titleKo": "2026년 AI 현황"
+   "titleKo": "AI의 물 사용량은 엄청납니다. 이제 과학자들이 그 규모를 밝히고 있습니다."
   }
  ]
 }
