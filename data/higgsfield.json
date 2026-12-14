@@ -1,28 +1,46 @@
 {
- "generated": "2026-12-07T04:31:07.873Z",
+ "generated": "2026-12-14T11:04:27.762Z",
  "source": "Higgsfield (higgsfield.ai/contests)",
  "page": "https://higgsfield.ai/contests",
  "items": [
   {
-   "title": "$1,000,000 TALENT CONTEST WINNERS ANNOUNCED",
+   "title": "PROMPT BATTLE $500,000 PRIZE POOL",
+   "url": "https://higgsfield.ai/contests/arena",
+   "prize": "$500,000",
+   "status": "",
+   "dates": "",
+   "desc": "Write a prompt and watch two video AIs bring it to life. Players vote blind, and the best prompts win one of 93 prizes.",
+   "thumbnail": "https://higgsfield.ai/cdn-cgi/image/fit=scale-down,format=webp,onerror=redirect,width=1920,quality=85/https://static.higgsfield.ai/arena/contest/banner/backdrop.webp"
+  },
+  {
+   "title": "RUN:TIME HACKATHON $500,000 PRIZE POOL",
+   "url": "https://higgsfield.ai/contests/runtime-contest",
+   "prize": "$500,000",
+   "status": "",
+   "dates": "",
+   "desc": "Explore the entries and stay tuned for the winners.",
+   "thumbnail": "https://higgsfield.ai/cdn-cgi/image/fit=scale-down,format=webp,onerror=redirect,width=1920,quality=85/https://static.higgsfield.ai/runtime-contest/landing-banner-v2-20261207-poster.webp"
+  },
+  {
+   "title": "WCC#8: CLOSE ENOUGH",
+   "url": "https://higgsfield.ai/contests/wcc-close-enough",
+   "prize": "",
+   "status": "",
+   "dates": "",
+   "desc": "One theme, one week, one video. See this week’s brief and send in your take before it closes.",
+   "thumbnail": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd2ol7oe51mr4n9.cloudfront.net%2Fcontent_user_id%2F396d337b-6045-4129-bd63-984e38e72e00.png&w=1920&q=85"
+  },
+  {
+   "title": "Talent Contest",
    "url": "https://higgsfield.ai/contests/talent-contest",
    "prize": "$1,000,000",
-   "status": "WINNERS ANNOUNCED",
-   "dates": "",
-   "desc": "The results are in. Meet the films that took the prize.",
-   "thumbnail": "https://higgsfield.ai/cdn-cgi/image/fit=scale-down,format=webp,onerror=redirect,width=1920,quality=85/https://static.higgsfield.ai/community-contest/winners-hero-loop-20261203-poster.webp"
-  },
-  {
-   "title": "Higgsfield Festival",
-   "url": "https://higgsfield.ai/contests/higgsfield-global-film-festival",
-   "prize": "$1,000,000",
    "status": "Winners announced",
-   "dates": "Jul 16 – Oct 31",
+   "dates": "Nov 12 – Nov 26",
    "desc": "Finished View details",
-   "thumbnail": "https://higgsfield.ai/cdn-cgi/image/fit=scale-down,format=webp,onerror=redirect,width=1920,quality=85/https://static.higgsfield.ai/contest/festival-hero/higgs_6_fix_v2-poster.webp"
+   "thumbnail": "https://higgsfield.ai/cdn-cgi/image/fit=scale-down,format=webp,onerror=redirect,width=1920,quality=85/https://static.higgsfield.ai/community-contest/banner/bg-v2-poster.webp"
   },
   {
-   "title": "WCC#7: Before They Meet Open until Dec 09",
+   "title": "WCC#7: Before They Meet Finished Dec 09",
    "url": "https://higgsfield.ai/contests/wcc-before-they-meet",
    "prize": "",
    "status": "",
