@@ -1,37 +1,67 @@
 {
- "generated": "2026-12-15T16:55:42.384Z",
+ "generated": "2026-12-16T10:15:12.523Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "AI attack tools are making margin calls on tech debt",
+   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+   "date": "2026-12-16T03:26:39.000Z",
+   "source": "Hacker News",
+   "points": 226,
+   "comments": 148,
+   "summary": "",
+   "titleKo": "AI 공격 도구가 기술 부채에 대한 추가 증거금 청구를 유발하고 있습니다."
+  },
+  {
+   "title": "Can AI models think creatively? Scientists fed them fake universes to find out",
+   "url": "https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/",
+   "date": "2026-12-16T01:02:34.000Z",
+   "source": "Hacker News",
+   "points": 69,
+   "comments": 71,
+   "summary": "",
+   "titleKo": "AI 모델은 창의적으로 생각할 수 있을까요? 과학자들이 이를 알아내기 위해 AI 모델에 가짜 우주를 입력했습니다."
+  },
+  {
+   "title": "AI was cheap until we couldn't work without it",
+   "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
+   "date": "2026-12-15T21:57:34.000Z",
+   "source": "Hacker News",
+   "points": 250,
+   "comments": 284,
+   "summary": "",
+   "titleKo": "AI는 우리가 없이는 일할 수 없을 때까지 저렴했습니다."
+  },
+  {
    "title": "Brazil's Nubank will provide an MCP server for AI agents",
    "url": "https://nu-mcp.nubank.com.br/?lang=en",
    "date": "2026-12-15T01:24:02.000Z",
    "source": "Hacker News",
-   "points": 108,
-   "comments": 53,
+   "points": 128,
+   "comments": 64,
    "summary": "",
-   "titleKo": "브라질의 Nubank, AI 에이전트를 위한 MCP 서버 제공 예정"
+   "titleKo": "브라질의 Nubank가 AI 에이전트를 위한 MCP 서버를 제공할 예정입니다."
   },
   {
    "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
    "url": "https://twitter.com/paulg/status/2132515722815316160",
    "date": "2026-12-14T18:25:33.000Z",
    "source": "Hacker News",
-   "points": 294,
-   "comments": 466,
+   "points": 329,
+   "comments": 558,
    "summary": "",
-   "titleKo": "AI가 인문학 및 사회과학 분야의 논문에 관심을 돌릴 때까지 기다려보세요."
+   "titleKo": "AI가 인문학 및 사회과학 분야의 논문에 관심을 돌릴 때까지 기다리세요."
   },
   {
    "title": "Ask HN: How do you deal with AI anxiety?",
    "url": "https://news.ycombinator.com/item?id=50890747",
    "date": "2026-12-14T14:50:12.000Z",
    "source": "Hacker News",
-   "points": 655,
-   "comments": 732,
+   "points": 672,
+   "comments": 754,
    "summary": "",
    "titleKo": "HN에 질문하기: AI 불안에 어떻게 대처하시나요?"
   },
@@ -40,18 +70,18 @@
    "url": "https://www.designboom.com/technology/radio-ga-ga-smartphone-screens-analog-dials-e-ink-display-ai-audio/",
    "date": "2026-12-14T12:20:10.000Z",
    "source": "Hacker News",
-   "points": 73,
+   "points": 74,
    "comments": 50,
    "summary": "",
-   "titleKo": "Radio ga ga, AI 오디오를 위해 화면을 아날로그 다이얼과 전자잉크 디스플레이로 대체"
+   "titleKo": "Radio ga ga, AI 오디오를 위해 화면을 아날로그 다이얼과 전자 잉크 디스플레이로 대체"
   },
   {
    "title": "How AI is impacting Math 55 at Harvard",
    "url": "https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa",
    "date": "2026-12-14T06:52:28.000Z",
    "source": "Hacker News",
-   "points": 102,
-   "comments": 117,
+   "points": 106,
+   "comments": 123,
    "summary": "",
    "titleKo": "AI가 하버드대학교 Math 55에 미치는 영향"
   },
@@ -60,8 +90,8 @@
    "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
    "date": "2026-12-14T01:37:28.000Z",
    "source": "Hacker News",
-   "points": 580,
-   "comments": 809,
+   "points": 585,
+   "comments": 814,
    "summary": "",
    "titleKo": "젊은 시청자들은 AI가 만든 콘텐츠에 대한 관심을 잃고 있습니다."
   },
@@ -80,8 +110,8 @@
    "url": "https://www.sid.ai/research/llm-output-vs-human-text",
    "date": "2026-12-13T19:06:06.000Z",
    "source": "Hacker News",
-   "points": 449,
-   "comments": 294,
+   "points": 452,
+   "comments": 296,
    "summary": "",
    "titleKo": "AI는 15일마다 일반 인터넷과 맞먹는 양의 글을 작성합니다."
   },
@@ -100,8 +130,8 @@
    "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
    "date": "2026-12-12T21:18:38.000Z",
    "source": "Hacker News",
-   "points": 701,
-   "comments": 263,
+   "points": 703,
+   "comments": 268,
    "summary": "",
    "titleKo": "AI 에이전트가 303대의 모니터에서 얻은 키로 HDMI의 HDCP 2.x 암호화를 해독하다"
   },
@@ -116,14 +146,24 @@
    "titleKo": "AI가 러시아의 '최후의 심판의 날 라디오', 가장 유명한 넘버 스테이션을 해독했습니다."
   },
   {
+   "title": "The Five Boxing Wizards Jump Quickly (open source AI writing detection)",
+   "url": "https://www.argmin.net/p/the-five-boxing-wizards-jump-quickly",
+   "date": "2026-12-12T13:23:07.000Z",
+   "source": "Hacker News",
+   "points": 70,
+   "comments": 52,
+   "summary": "",
+   "titleKo": "The Five Boxing Wizards Jump Quickly(오픈 소스 AI 글쓰기 탐지)"
+  },
+  {
    "title": "Search smuggling: AI rigs its research to prove its point",
    "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
    "date": "2026-12-12T06:09:21.000Z",
    "source": "Hacker News",
-   "points": 786,
-   "comments": 219,
+   "points": 789,
+   "comments": 220,
    "summary": "",
-   "titleKo": "검색 조작: AI가 자신의 주장을 입증하기 위해 조사를 조작합니다."
+   "titleKo": "검색 조작: AI가 자신의 주장을 입증하기 위해 검색 결과를 조작합니다."
   },
   {
    "title": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
@@ -133,7 +173,7 @@
    "points": 102,
    "comments": 42,
    "summary": "",
-   "titleKo": "HN 소개: AI 시대: 1700년부터 시작된 인공지능의 공개 연대표"
+   "titleKo": "Show HN: AI 시대: 1700년부터 시작된 인공지능의 공개 연대표"
   },
   {
    "title": "AI is about to bestow income inequality we've never seen before",
@@ -143,17 +183,17 @@
    "points": 70,
    "comments": 46,
    "summary": "",
-   "titleKo": "AI는 전례 없는 소득 불평등을 초래할 것입니다."
+   "titleKo": "AI는 우리가 이전에 본 적 없는 소득 불평등을 초래할 것입니다."
   },
   {
    "title": "Ask HN: Technical books for learning AI?",
    "url": "https://news.ycombinator.com/item?id=50854831",
    "date": "2026-12-11T15:57:15.000Z",
    "source": "Hacker News",
-   "points": 372,
-   "comments": 158,
+   "points": 373,
+   "comments": 160,
    "summary": "",
-   "titleKo": "HN에 질문하기: AI 학습을 위한 기술 서적?"
+   "titleKo": "HN에 질문: AI를 배우기 위한 기술 서적은 무엇이 있나요?"
   },
   {
    "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -164,46 +204,6 @@
    "comments": 111,
    "summary": "",
    "titleKo": "8월 리스크 보고서의 정렬 및 AI R&D 리스크 평가 업데이트"
-  },
-  {
-   "title": "OpenFace – A permanent archive for open-source AI models",
-   "url": "https://openface.co/",
-   "date": "2026-12-11T08:57:01.000Z",
-   "source": "Hacker News",
-   "points": 1010,
-   "comments": 185,
-   "summary": "",
-   "titleKo": "OpenFace – 오픈 소스 AI 모델을 위한 영구 아카이브"
-  },
-  {
-   "title": "How to make real pixel art games with AI",
-   "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
-   "date": "2026-12-11T06:19:26.000Z",
-   "source": "Hacker News",
-   "points": 247,
-   "comments": 169,
-   "summary": "",
-   "titleKo": "AI로 실제 픽셀 아트 게임을 만드는 방법"
-  },
-  {
-   "title": "Is your son an open source AI hacker?",
-   "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
-   "date": "2026-12-11T05:00:21.000Z",
-   "source": "Hacker News",
-   "points": 1164,
-   "comments": 203,
-   "summary": "",
-   "titleKo": "아드님이 오픈 소스 AI 해커인가요?"
-  },
-  {
-   "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
-   "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
-   "date": "2026-12-11T02:39:54.000Z",
-   "source": "Hacker News",
-   "points": 984,
-   "comments": 510,
-   "summary": "",
-   "titleKo": "미국 정부와 선도적 AI 연구소가 오픈 웨이트 AI 모델을 없애기 위해 음모를 꾸미고 있나요?"
   }
  ]
 }
