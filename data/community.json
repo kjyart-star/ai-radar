@@ -1,17 +1,87 @@
 {
- "generated": "2026-12-16T10:15:12.523Z",
+ "generated": "2026-12-17T03:25:02.511Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+   "url": "https://wisdomtable.ai/",
+   "date": "2026-12-16T23:02:25.000Z",
+   "source": "Hacker News",
+   "points": 148,
+   "comments": 33,
+   "summary": "",
+   "titleKo": "HN 소개: 저는 80세이며 AI를 활용한 지혜 놀이터를 만들었습니다."
+  },
+  {
+   "title": "Ask HN: Why is there such glee for AI subsuming humanity?",
+   "url": "https://news.ycombinator.com/item?id=50922488",
+   "date": "2026-12-16T17:10:35.000Z",
+   "source": "Hacker News",
+   "points": 138,
+   "comments": 228,
+   "summary": "",
+   "titleKo": "HN에 질문하기: 왜 AI가 인류를 대체하는 것에 대해 이토록 기뻐하는 걸까요?"
+  },
+  {
+   "title": "$799-a-month water heater uses two RTX 4090s to heat your shower and run AI",
+   "url": "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html",
+   "date": "2026-12-16T16:24:50.000Z",
+   "source": "Hacker News",
+   "points": 198,
+   "comments": 191,
+   "summary": "",
+   "titleKo": "월 799달러짜리 온수기는 RTX 4090 두 개를 사용하여 샤워 온수를 데우고 AI를 실행합니다."
+  },
+  {
+   "title": "AI undermines decades of research on effective problem solving",
+   "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+   "date": "2026-12-16T16:23:17.000Z",
+   "source": "Hacker News",
+   "points": 396,
+   "comments": 177,
+   "summary": "",
+   "titleKo": "AI는 효과적인 문제 해결에 대한 수십 년간의 연구를 훼손합니다."
+  },
+  {
+   "title": "Allstate has been attacked almost continuously by AI tools",
+   "url": "https://www.allstate.com/serviceupdate",
+   "date": "2026-12-16T16:22:03.000Z",
+   "source": "Hacker News",
+   "points": 437,
+   "comments": 336,
+   "summary": "",
+   "titleKo": "올스테이트는 AI 도구에 의해 거의 지속적으로 공격을 받아 왔습니다."
+  },
+  {
+   "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+   "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+   "date": "2026-12-16T15:54:59.000Z",
+   "source": "Hacker News",
+   "points": 568,
+   "comments": 226,
+   "summary": "",
+   "titleKo": "구글, FTC 합의에 따라 10억 달러를 지불하고 학교가 AI 모드를 거부할 수 있도록 허용"
+  },
+  {
+   "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+   "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+   "date": "2026-12-16T11:02:32.000Z",
+   "source": "Hacker News",
+   "points": 560,
+   "comments": 339,
+   "summary": "",
+   "titleKo": "'방사선 전문의 교육 중단' 10년 후, AI는 전체 CT 판독 결과의 81~93%에서 오류를 범합니다."
+  },
+  {
    "title": "AI attack tools are making margin calls on tech debt",
    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
    "date": "2026-12-16T03:26:39.000Z",
    "source": "Hacker News",
-   "points": 226,
-   "comments": 148,
+   "points": 502,
+   "comments": 288,
    "summary": "",
    "titleKo": "AI 공격 도구가 기술 부채에 대한 추가 증거금 청구를 유발하고 있습니다."
   },
@@ -20,8 +90,8 @@
    "url": "https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/",
    "date": "2026-12-16T01:02:34.000Z",
    "source": "Hacker News",
-   "points": 69,
-   "comments": 71,
+   "points": 97,
+   "comments": 136,
    "summary": "",
    "titleKo": "AI 모델은 창의적으로 생각할 수 있을까요? 과학자들이 이를 알아내기 위해 AI 모델에 가짜 우주를 입력했습니다."
   },
@@ -30,8 +100,8 @@
    "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
    "date": "2026-12-15T21:57:34.000Z",
    "source": "Hacker News",
-   "points": 250,
-   "comments": 284,
+   "points": 388,
+   "comments": 439,
    "summary": "",
    "titleKo": "AI는 우리가 없이는 일할 수 없을 때까지 저렴했습니다."
   },
@@ -40,7 +110,7 @@
    "url": "https://nu-mcp.nubank.com.br/?lang=en",
    "date": "2026-12-15T01:24:02.000Z",
    "source": "Hacker News",
-   "points": 128,
+   "points": 132,
    "comments": 64,
    "summary": "",
    "titleKo": "브라질의 Nubank가 AI 에이전트를 위한 MCP 서버를 제공할 예정입니다."
@@ -50,20 +120,20 @@
    "url": "https://twitter.com/paulg/status/2132515722815316160",
    "date": "2026-12-14T18:25:33.000Z",
    "source": "Hacker News",
-   "points": 329,
-   "comments": 558,
+   "points": 336,
+   "comments": 585,
    "summary": "",
-   "titleKo": "AI가 인문학 및 사회과학 분야의 논문에 관심을 돌릴 때까지 기다리세요."
+   "titleKo": "AI가 인문학 및 사회과학 분야의 논문에 관심을 돌릴 때까지 기다려보세요."
   },
   {
    "title": "Ask HN: How do you deal with AI anxiety?",
    "url": "https://news.ycombinator.com/item?id=50890747",
    "date": "2026-12-14T14:50:12.000Z",
    "source": "Hacker News",
-   "points": 672,
-   "comments": 754,
+   "points": 679,
+   "comments": 767,
    "summary": "",
-   "titleKo": "HN에 질문하기: AI 불안에 어떻게 대처하시나요?"
+   "titleKo": "HN에 질문하기: AI 불안을 어떻게 극복하시나요?"
   },
   {
    "title": "Radio ga ga replaces screens with analog dials and e-ink display for AI audio",
@@ -73,15 +143,25 @@
    "points": 74,
    "comments": 50,
    "summary": "",
-   "titleKo": "Radio ga ga, AI 오디오를 위해 화면을 아날로그 다이얼과 전자 잉크 디스플레이로 대체"
+   "titleKo": "Radio ga ga, AI 오디오를 위해 화면을 아날로그 다이얼과 전자잉크 디스플레이로 대체"
+  },
+  {
+   "title": "Ugh, Fine, Let's Talk About AI",
+   "url": "https://buttondown.com/edyong209/archive/the-eds-up-ugh-fine-let-s-talk-about-ai/",
+   "date": "2026-12-14T11:40:43.000Z",
+   "source": "Hacker News",
+   "points": 51,
+   "comments": 26,
+   "summary": "",
+   "titleKo": "아, 알겠습니다. 그럼 AI에 대해 이야기해 봅시다."
   },
   {
    "title": "How AI is impacting Math 55 at Harvard",
    "url": "https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa",
    "date": "2026-12-14T06:52:28.000Z",
    "source": "Hacker News",
-   "points": 106,
-   "comments": 123,
+   "points": 107,
+   "comments": 124,
    "summary": "",
    "titleKo": "AI가 하버드대학교 Math 55에 미치는 영향"
   },
@@ -90,7 +170,7 @@
    "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
    "date": "2026-12-14T01:37:28.000Z",
    "source": "Hacker News",
-   "points": 585,
+   "points": 587,
    "comments": 814,
    "summary": "",
    "titleKo": "젊은 시청자들은 AI가 만든 콘텐츠에 대한 관심을 잃고 있습니다."
@@ -111,9 +191,9 @@
    "date": "2026-12-13T19:06:06.000Z",
    "source": "Hacker News",
    "points": 452,
-   "comments": 296,
+   "comments": 297,
    "summary": "",
-   "titleKo": "AI는 15일마다 일반 인터넷과 맞먹는 양의 글을 작성합니다."
+   "titleKo": "AI는 15일마다 일반 인터넷과 동등한 양의 글을 작성합니다."
   },
   {
    "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
@@ -121,89 +201,9 @@
    "date": "2026-12-13T18:47:49.000Z",
    "source": "Hacker News",
    "points": 108,
-   "comments": 75,
+   "comments": 76,
    "summary": "",
    "titleKo": "AI Hulud: AI 에이전트를 겨냥한 악성 캠페인이 실시간으로 확산 중"
-  },
-  {
-   "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
-   "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
-   "date": "2026-12-12T21:18:38.000Z",
-   "source": "Hacker News",
-   "points": 703,
-   "comments": 268,
-   "summary": "",
-   "titleKo": "AI 에이전트가 303대의 모니터에서 얻은 키로 HDMI의 HDCP 2.x 암호화를 해독하다"
-  },
-  {
-   "title": "AI has cracked Russia's doomsday radio, the most famous numbers station",
-   "url": "https://100toolkit.com/blog/uvb-76/",
-   "date": "2026-12-12T21:12:56.000Z",
-   "source": "Hacker News",
-   "points": 63,
-   "comments": 21,
-   "summary": "",
-   "titleKo": "AI가 러시아의 '최후의 심판의 날 라디오', 가장 유명한 넘버 스테이션을 해독했습니다."
-  },
-  {
-   "title": "The Five Boxing Wizards Jump Quickly (open source AI writing detection)",
-   "url": "https://www.argmin.net/p/the-five-boxing-wizards-jump-quickly",
-   "date": "2026-12-12T13:23:07.000Z",
-   "source": "Hacker News",
-   "points": 70,
-   "comments": 52,
-   "summary": "",
-   "titleKo": "The Five Boxing Wizards Jump Quickly(오픈 소스 AI 글쓰기 탐지)"
-  },
-  {
-   "title": "Search smuggling: AI rigs its research to prove its point",
-   "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
-   "date": "2026-12-12T06:09:21.000Z",
-   "source": "Hacker News",
-   "points": 789,
-   "comments": 220,
-   "summary": "",
-   "titleKo": "검색 조작: AI가 자신의 주장을 입증하기 위해 검색 결과를 조작합니다."
-  },
-  {
-   "title": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
-   "url": "https://eraofai.org/",
-   "date": "2026-12-12T01:34:36.000Z",
-   "source": "Hacker News",
-   "points": 102,
-   "comments": 42,
-   "summary": "",
-   "titleKo": "Show HN: AI 시대: 1700년부터 시작된 인공지능의 공개 연대표"
-  },
-  {
-   "title": "AI is about to bestow income inequality we've never seen before",
-   "url": "https://www.theguardian.com/technology/2026/dec/11/ai-income-inequality-economy",
-   "date": "2026-12-11T22:36:40.000Z",
-   "source": "Hacker News",
-   "points": 70,
-   "comments": 46,
-   "summary": "",
-   "titleKo": "AI는 우리가 이전에 본 적 없는 소득 불평등을 초래할 것입니다."
-  },
-  {
-   "title": "Ask HN: Technical books for learning AI?",
-   "url": "https://news.ycombinator.com/item?id=50854831",
-   "date": "2026-12-11T15:57:15.000Z",
-   "source": "Hacker News",
-   "points": 373,
-   "comments": 160,
-   "summary": "",
-   "titleKo": "HN에 질문: AI를 배우기 위한 기술 서적은 무엇이 있나요?"
-  },
-  {
-   "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
-   "url": "https://www.anthropic.com/news/risk-report-updates",
-   "date": "2026-12-11T09:13:04.000Z",
-   "source": "Hacker News",
-   "points": 127,
-   "comments": 111,
-   "summary": "",
-   "titleKo": "8월 리스크 보고서의 정렬 및 AI R&D 리스크 평가 업데이트"
   }
  ]
 }
