@@ -1,37 +1,67 @@
 {
- "generated": "2026-12-17T03:25:02.511Z",
+ "generated": "2026-12-18T02:35:46.046Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "AI companies said the quiet part out loud",
+   "url": "https://coryalthoff.com/essays/ai-companies-finally-said-the-quiet-part-out-loud",
+   "date": "2026-12-17T21:33:07.000Z",
+   "source": "Hacker News",
+   "points": 127,
+   "comments": 168,
+   "summary": "",
+   "titleKo": "AI 기업들이 속으로만 생각하던 것을 입 밖으로 내뱉었습니다."
+  },
+  {
+   "title": "If AI takes all the jobs, what will people do all day?",
+   "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
+   "date": "2026-12-17T13:40:46.000Z",
+   "source": "Hacker News",
+   "points": 112,
+   "comments": 306,
+   "summary": "",
+   "titleKo": "AI가 모든 일자리를 차지한다면 사람들은 하루 종일 무엇을 할까요?"
+  },
+  {
    "title": "Show HN: I'm 80 and built a wisdom playground with AI",
    "url": "https://wisdomtable.ai/",
    "date": "2026-12-16T23:02:25.000Z",
    "source": "Hacker News",
-   "points": 148,
-   "comments": 33,
+   "points": 480,
+   "comments": 141,
    "summary": "",
    "titleKo": "HN 소개: 저는 80세이며 AI를 활용한 지혜 놀이터를 만들었습니다."
+  },
+  {
+   "title": "You have to be disagreeable to use AI well",
+   "url": "https://www.seangoedecke.com/you-have-to-be-disagreeable-to-use-ai-well/",
+   "date": "2026-12-16T20:28:57.000Z",
+   "source": "Hacker News",
+   "points": 54,
+   "comments": 13,
+   "summary": "",
+   "titleKo": "AI를 잘 활용하려면 불쾌감을 감수해야 합니다."
   },
   {
    "title": "Ask HN: Why is there such glee for AI subsuming humanity?",
    "url": "https://news.ycombinator.com/item?id=50922488",
    "date": "2026-12-16T17:10:35.000Z",
    "source": "Hacker News",
-   "points": 138,
-   "comments": 228,
+   "points": 167,
+   "comments": 273,
    "summary": "",
-   "titleKo": "HN에 질문하기: 왜 AI가 인류를 대체하는 것에 대해 이토록 기뻐하는 걸까요?"
+   "titleKo": "HN에 질문하기: 인공지능이 인류를 대체하는 것에 대해 왜 이렇게 기뻐하는 걸까요?"
   },
   {
    "title": "$799-a-month water heater uses two RTX 4090s to heat your shower and run AI",
    "url": "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html",
    "date": "2026-12-16T16:24:50.000Z",
    "source": "Hacker News",
-   "points": 198,
-   "comments": 191,
+   "points": 219,
+   "comments": 227,
    "summary": "",
    "titleKo": "월 799달러짜리 온수기는 RTX 4090 두 개를 사용하여 샤워 온수를 데우고 AI를 실행합니다."
   },
@@ -40,8 +70,8 @@
    "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
    "date": "2026-12-16T16:23:17.000Z",
    "source": "Hacker News",
-   "points": 396,
-   "comments": 177,
+   "points": 614,
+   "comments": 260,
    "summary": "",
    "titleKo": "AI는 효과적인 문제 해결에 대한 수십 년간의 연구를 훼손합니다."
   },
@@ -50,38 +80,38 @@
    "url": "https://www.allstate.com/serviceupdate",
    "date": "2026-12-16T16:22:03.000Z",
    "source": "Hacker News",
-   "points": 437,
-   "comments": 336,
+   "points": 550,
+   "comments": 403,
    "summary": "",
-   "titleKo": "올스테이트는 AI 도구에 의해 거의 지속적으로 공격을 받아 왔습니다."
+   "titleKo": "올스테이트는 AI 도구에 의해 거의 지속적으로 공격을 받아왔습니다."
   },
   {
    "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
    "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
    "date": "2026-12-16T15:54:59.000Z",
    "source": "Hacker News",
-   "points": 568,
-   "comments": 226,
+   "points": 618,
+   "comments": 260,
    "summary": "",
    "titleKo": "구글, FTC 합의에 따라 10억 달러를 지불하고 학교가 AI 모드를 거부할 수 있도록 허용"
   },
   {
-   "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+   "title": "Are radiologists out of a job? I tested 8 AI models to find out",
    "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
    "date": "2026-12-16T11:02:32.000Z",
    "source": "Hacker News",
-   "points": 560,
-   "comments": 339,
+   "points": 576,
+   "comments": 347,
    "summary": "",
-   "titleKo": "'방사선 전문의 교육 중단' 10년 후, AI는 전체 CT 판독 결과의 81~93%에서 오류를 범합니다."
+   "titleKo": "방사선과 의사들이 실직하게 될까요? 이를 알아보기 위해 8가지 AI 모델을 테스트했습니다."
   },
   {
    "title": "AI attack tools are making margin calls on tech debt",
    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
    "date": "2026-12-16T03:26:39.000Z",
    "source": "Hacker News",
-   "points": 502,
-   "comments": 288,
+   "points": 518,
+   "comments": 296,
    "summary": "",
    "titleKo": "AI 공격 도구가 기술 부채에 대한 추가 증거금 청구를 유발하고 있습니다."
   },
@@ -91,17 +121,17 @@
    "date": "2026-12-16T01:02:34.000Z",
    "source": "Hacker News",
    "points": 97,
-   "comments": 136,
+   "comments": 145,
    "summary": "",
-   "titleKo": "AI 모델은 창의적으로 생각할 수 있을까요? 과학자들이 이를 알아내기 위해 AI 모델에 가짜 우주를 입력했습니다."
+   "titleKo": "AI 모델은 창의적으로 생각할 수 있을까요? 과학자들은 이를 알아내기 위해 AI 모델에 가짜 우주를 입력했습니다."
   },
   {
    "title": "AI was cheap until we couldn't work without it",
    "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
    "date": "2026-12-15T21:57:34.000Z",
    "source": "Hacker News",
-   "points": 388,
-   "comments": 439,
+   "points": 403,
+   "comments": 456,
    "summary": "",
    "titleKo": "AI는 우리가 없이는 일할 수 없을 때까지 저렴했습니다."
   },
@@ -110,30 +140,30 @@
    "url": "https://nu-mcp.nubank.com.br/?lang=en",
    "date": "2026-12-15T01:24:02.000Z",
    "source": "Hacker News",
-   "points": 132,
+   "points": 133,
    "comments": 64,
    "summary": "",
-   "titleKo": "브라질의 Nubank가 AI 에이전트를 위한 MCP 서버를 제공할 예정입니다."
+   "titleKo": "브라질의 Nubank, AI 에이전트를 위한 MCP 서버 제공 예정"
   },
   {
    "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
    "url": "https://twitter.com/paulg/status/2132515722815316160",
    "date": "2026-12-14T18:25:33.000Z",
    "source": "Hacker News",
-   "points": 336,
-   "comments": 585,
+   "points": 337,
+   "comments": 595,
    "summary": "",
-   "titleKo": "AI가 인문학 및 사회과학 분야의 논문에 관심을 돌릴 때까지 기다려보세요."
+   "titleKo": "AI가 인문학 및 사회과학 분야의 논문에 관심을 돌릴 때까지 기다리세요."
   },
   {
    "title": "Ask HN: How do you deal with AI anxiety?",
    "url": "https://news.ycombinator.com/item?id=50890747",
    "date": "2026-12-14T14:50:12.000Z",
    "source": "Hacker News",
-   "points": 679,
-   "comments": 767,
+   "points": 682,
+   "comments": 769,
    "summary": "",
-   "titleKo": "HN에 질문하기: AI 불안을 어떻게 극복하시나요?"
+   "titleKo": "HN에 질문하기: AI 불안에 어떻게 대처하시나요?"
   },
   {
    "title": "Radio ga ga replaces screens with analog dials and e-ink display for AI audio",
@@ -143,7 +173,7 @@
    "points": 74,
    "comments": 50,
    "summary": "",
-   "titleKo": "Radio ga ga, AI 오디오를 위해 화면을 아날로그 다이얼과 전자잉크 디스플레이로 대체"
+   "titleKo": "Radio ga ga, AI 오디오를 위해 화면을 아날로그 다이얼과 전자 잉크 디스플레이로 대체"
   },
   {
    "title": "Ugh, Fine, Let's Talk About AI",
@@ -151,9 +181,9 @@
    "date": "2026-12-14T11:40:43.000Z",
    "source": "Hacker News",
    "points": 51,
-   "comments": 26,
+   "comments": 27,
    "summary": "",
-   "titleKo": "아, 알겠습니다. 그럼 AI에 대해 이야기해 봅시다."
+   "titleKo": "아, 알겠어요. 그럼 AI에 대해 이야기해 볼게요."
   },
   {
    "title": "How AI is impacting Math 55 at Harvard",
@@ -161,7 +191,7 @@
    "date": "2026-12-14T06:52:28.000Z",
    "source": "Hacker News",
    "points": 107,
-   "comments": 124,
+   "comments": 125,
    "summary": "",
    "titleKo": "AI가 하버드대학교 Math 55에 미치는 영향"
   },
@@ -171,39 +201,9 @@
    "date": "2026-12-14T01:37:28.000Z",
    "source": "Hacker News",
    "points": 587,
-   "comments": 814,
+   "comments": 817,
    "summary": "",
    "titleKo": "젊은 시청자들은 AI가 만든 콘텐츠에 대한 관심을 잃고 있습니다."
-  },
-  {
-   "title": "Kaiser nurses set to strike over AI",
-   "url": "https://fox40.com/news/california-connection/kaiser-permanente-nurses-strike-ai/",
-   "date": "2026-12-13T22:58:35.000Z",
-   "source": "Hacker News",
-   "points": 51,
-   "comments": 31,
-   "summary": "",
-   "titleKo": "카이저 간호사들, AI 도입에 반발해 파업 예정"
-  },
-  {
-   "title": "AI is writing the equivalent of the public internet every 15 days",
-   "url": "https://www.sid.ai/research/llm-output-vs-human-text",
-   "date": "2026-12-13T19:06:06.000Z",
-   "source": "Hacker News",
-   "points": 452,
-   "comments": 297,
-   "summary": "",
-   "titleKo": "AI는 15일마다 일반 인터넷과 동등한 양의 글을 작성합니다."
-  },
-  {
-   "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
-   "url": "https://www.air.security/blog-posts/ai-hulud",
-   "date": "2026-12-13T18:47:49.000Z",
-   "source": "Hacker News",
-   "points": 108,
-   "comments": 76,
-   "summary": "",
-   "titleKo": "AI Hulud: AI 에이전트를 겨냥한 악성 캠페인이 실시간으로 확산 중"
   }
  ]
 }
