@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T02:35:46.046Z",
+ "generated": "2026-12-19T02:27:24.871Z",
  "source": "arXiv cs.AI · GitHub · Hugging Face",
  "sources": [
   "arXiv cs.AI",
@@ -8,231 +8,231 @@
  ],
  "arxiv": [
   {
-   "title": "Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis",
-   "url": "https://arxiv.org/abs/2612.27231v1",
-   "date": "2026-12-16T18:59:56.000Z",
-   "summary": "The variational autoencoder (VAE), a core component of latent diffusion models, is widely believed to suffer from a reconstruction-diffusability dilemma. Recent work has shown that aligning its clean latents with pretrai",
-   "titleKo": "노이지 잠재 의미의 중요성: 다중 모드 합성(Multimodal Synthesis)을 위한 VAE의 재구성-확산성 한계 확장"
+   "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
+   "url": "https://arxiv.org/abs/2612.29444v1",
+   "date": "2026-12-17T18:59:57.000Z",
+   "summary": "Video world models require many expensive neural evaluations along their sampling trajectories. Caching skips some of them, but each approximate output alters the subsequent trajectory, and its error is unobservable prec",
+   "titleKo": "결함 적응형 재앵커링을 통한 엣지에서의 비디오 월드 모델 가속화"
   },
   {
-   "title": "Sampling a Language Model by Perturbing Its Weights",
-   "url": "https://arxiv.org/abs/2612.27227v1",
-   "date": "2026-12-16T18:59:34.000Z",
-   "summary": "Language models do not have to be sampled in token space alone. They can also be sampled in weight space. Sampling from a language model usually means drawing tokens from its output distribution while the weights stay fi",
-   "titleKo": "가중치를 변동시켜 언어 모델 샘플링하기"
+   "title": "Joint Discrete Diffusion",
+   "url": "https://arxiv.org/abs/2612.29437v1",
+   "date": "2026-12-17T18:59:35.000Z",
+   "summary": "Discrete diffusion language models can generate many tokens in parallel, but typically sample each token independently within a step. Quality breaks down drastically at low step counts, motivating tractable models of the",
+   "titleKo": "공동 이산 확산"
   },
   {
-   "title": "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
-   "url": "https://arxiv.org/abs/2612.27226v1",
-   "date": "2026-12-16T18:59:31.000Z",
-   "summary": "Humans often experience daily events without knowing which details a later request will need. Motivated by this, we formulate late-bound manipulation, where a robot collects experience before receiving its task instructi",
-   "titleKo": "MOSAIC: 늦은 바인딩 로봇 조작 벤치마킹"
+   "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+   "url": "https://arxiv.org/abs/2612.29424v1",
+   "date": "2026-12-17T18:58:00.000Z",
+   "summary": "Real-world video production requires an agent to close the entire loop: comprehend raw multimodal footage, plan cuts, invoke code or editing tools, and render a finished video. Existing benchmarks, however, isolate visua",
+   "titleKo": "FrontierCutBench: 전문가 수준의 동영상 편집 및 제작을 위한 AI 에이전트 벤치마킹"
   },
   {
-   "title": "Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development",
-   "url": "https://arxiv.org/abs/2612.27214v1",
-   "date": "2026-12-16T18:58:06.000Z",
-   "summary": "Frontier AI companies are increasingly using AIs to build AIs, a process known as recursive self-improvement (RSI). RSI is widely viewed as a risky process that could rapidly slip out of control, with catastrophic conseq",
-   "titleKo": "무모한 자기 개선: AI가 AI 개발을 맡을 수 있는지 평가하기"
+   "title": "Tokens Where it Matters: Surprise-Driven Adaptive Tokenization for 3D Masked Autoencoding",
+   "url": "https://arxiv.org/abs/2612.29421v1",
+   "date": "2026-12-17T18:57:40.000Z",
+   "summary": "Most 3D point cloud encoders split a point cloud into tokens with fixed geometric priors, such as voxel grids or farthest point sampling, so the number of tokens in a region depends on its size rather than the complexity",
+   "titleKo": "중요한 곳에 배치된 토큰: 3D 마스킹된 오토인코딩을 위한 놀라움 기반 적응형 토큰화"
   },
   {
-   "title": "Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design",
-   "url": "https://arxiv.org/abs/2612.27211v1",
-   "date": "2026-12-16T18:56:23.000Z",
-   "summary": "AI agents can design circuit boards, but they have no unit tests to check their own edits. Design-rule checks cover only the fabricator's geometry rules, not the limits in each part's datasheet, so violations of those li",
-   "titleKo": "회로 기판에 대한 단위 테스트: AI 하드웨어 설계의 피드백 루프 종료"
+   "title": "Executable annotations of SAE features",
+   "url": "https://arxiv.org/abs/2612.29416v1",
+   "date": "2026-12-17T18:56:59.000Z",
+   "summary": "Sparse autoencoder (SAE) features are used in practice through their descriptions. While features fire at a prevalence of $10^{-4}$, LLM descriptions are evaluated on balanced accuracy. Rescored at natural prevalence, de",
+   "titleKo": "SAE 기능의 실행 가능한 주석"
   },
   {
-   "title": "Conformal Prediction Under Calibration Data Leakage in Language Models",
-   "url": "https://arxiv.org/abs/2612.27189v1",
-   "date": "2026-12-16T18:51:33.000Z",
-   "summary": "Conformal prediction is increasingly used to quantify uncertainty in language models. Its reliability, however, can be compromised when examples used for calibration have already been encountered during fine-tuning. The ",
-   "titleKo": "언어 모델에서 보정 데이터 유출 시 컨포멀 예측"
+   "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
+   "url": "https://arxiv.org/abs/2612.29411v1",
+   "date": "2026-12-17T18:56:28.000Z",
+   "summary": "Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in r",
+   "titleKo": "정책에서 확인할 수 없는 사항: 관측 가능성 추정을 통한 로봇 데이터 큐레이션"
   },
   {
-   "title": "Prior Beliefs about Causal Structure: On the Consequences of Assuming Exchangeability",
-   "url": "https://arxiv.org/abs/2612.27143v1",
-   "date": "2026-12-16T18:31:25.000Z",
-   "summary": "In Bayesian nonparametric inference, an agent may choose a prior over causal graphs on the grounds of symmetry and full support without having considered what probabilities she wishes to assign to particular causal claim",
-   "titleKo": "인과 구조에 대한 사전 신념: 교환 가능성을 가정할 때의 결과"
+   "title": "Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation",
+   "url": "https://arxiv.org/abs/2612.29410v1",
+   "date": "2026-12-17T18:55:38.000Z",
+   "summary": "Current LLM-based question answering systems provide cited evidence for their claims. However, determining whether each claim within the generated responses is fully supported by its cited evidence is still an ongoing re",
+   "titleKo": "두 번 묻기: 충실도 평가를 위한 양방향 교차 인코더 스코어링"
   },
   {
-   "title": "Mind and Hand: Unifying Visual Imagination and Tool Use for Visual Reasoning",
-   "url": "https://arxiv.org/abs/2612.27115v1",
-   "date": "2026-12-16T18:20:35.000Z",
-   "summary": "Visual reasoning often benefits from intermediate visual steps. Multimodal models can obtain them through one of two routes: generating images themselves (visual imagination) or calling external programs that return imag",
-   "titleKo": "마음과 손: 시각적 추론을 위한 시각적 상상력과 도구 사용의 통합"
+   "title": "Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion",
+   "url": "https://arxiv.org/abs/2612.29405v1",
+   "date": "2026-12-17T18:54:10.000Z",
+   "summary": "Front-door adjustment identifies causal effects from observational data even when the treatment and the outcome share unobserved confounders. Pearl's front-door criterion gives sufficient, but not necessary, graphical co",
+   "titleKo": "최소 프런트 도어 조정 세트: 일반화된 완전 기준을 위한 빠른 알고리즘"
   },
   {
-   "title": "CARI: Chain-Aware Recursive Induction Towards Coherent Multi-Step Visual Reasoning",
-   "url": "https://arxiv.org/abs/2612.27114v1",
-   "date": "2026-12-16T18:20:30.000Z",
-   "summary": "Prevailing Abstract Visual Reasoning (AVR) benchmarks rely on single-step dependencies, often reducing to superficial pattern matching. To address this, we introduce Chain-of-Abstract Visual Reasoning (CAVR), a new bench",
-   "titleKo": "CARI: 일관성 있는 다단계 시각적 추론을 위한 체인 인식 재귀 유도"
+   "title": "Curse of Corpus: Do Models Reason Beyond Counting and Composition?",
+   "url": "https://arxiv.org/abs/2612.29403v1",
+   "date": "2026-12-17T18:53:52.000Z",
+   "summary": "Process reward models are often evaluated with step-level AUROC, computed per corpus or averaged over corpora. Under the absorbing-label convention, which marks the first incorrect step and every later step as incorrect,",
+   "titleKo": "코퍼스의 저주: 모델은 계산과 구성 그 이상으로 추론할 수 있는가?"
   },
   {
-   "title": "Fast 4D Image Registration with Time-Conditioned Implicit Neural Representations",
-   "url": "https://arxiv.org/abs/2612.27099v1",
-   "date": "2026-12-16T18:10:43.000Z",
-   "summary": "Registration with implicit neural representations (INRs) has been extended from image pairs to image sequences; one such extension, Temporal-IDIR, conditions a single displacement-field network on time. However, its netw",
-   "titleKo": "시간 조건부 암묵적 신경망 표현을 이용한 빠른 4D 이미지 정합"
+   "title": "CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness",
+   "url": "https://arxiv.org/abs/2612.29399v1",
+   "date": "2026-12-17T18:52:22.000Z",
+   "summary": "Intervention-based measures assess chain-of-thought faithfulness by supplying a modified reasoning chain to a model and recording the answer change. The answer change is interpretable only where a teacher-forced replay o",
+   "titleKo": "CRISP: 개입 기반 사슬 연결(Chain-of-Thought) 충실도에 대한 타당성 기준"
   },
   {
-   "title": "CyberMaze: Automatically Crafting Multi-Host CTF Scenarios for AI Agents",
-   "url": "https://arxiv.org/abs/2612.27096v1",
-   "date": "2026-12-16T18:10:16.000Z",
-   "summary": "Single-target benchmarks offer limited insight into how LLM-based penetration testing agents combine exploration and exploitation across hosts. We present CyberMaze, a framework that automatically converts existing vulne",
-   "titleKo": "CyberMaze: AI 에이전트를 위한 멀티 호스트 CTF 시나리오 자동 생성"
+   "title": "Teaming Without Capitulation: Measuring How Human-AI Teams Co-Adapt",
+   "url": "https://arxiv.org/abs/2612.29398v1",
+   "date": "2026-12-17T18:52:19.000Z",
+   "summary": "A long-standing goal of human--machine teaming is a team that performs better than its best member. Yet, a meta-analysis of 106 experiments found that human--AI teams, on average, outperform the human alone (Hedges' g = ",
+   "titleKo": "굴복하지 않는 팀워크: 인간-AI 팀의 상호 적응 방식 측정"
   },
   {
-   "title": "When Encryption Falls: Information-Theoretic Containment of Self-Replicating AI",
-   "url": "https://arxiv.org/abs/2612.27093v1",
-   "date": "2026-12-16T18:08:02.000Z",
-   "summary": "Every descendant of self-replicating artificial intelligence can inherit a successful method of defeating a defense. Reports of an AI-discovered weakness in elliptic-curve cryptography illustrate this risk, although the ",
-   "titleKo": "암호화가 실패할 때: 자기 복제 AI의 정보 이론적 억제"
+   "title": "Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility",
+   "url": "https://arxiv.org/abs/2612.29395v1",
+   "date": "2026-12-17T18:51:12.000Z",
+   "summary": "Agentic AI acts autonomously in the world on behalf of users, and thus raises principal-agent problems, which the legal system addresses through duties of loyalty and care. Corresponding proposals to govern agentic AI wo",
+   "titleKo": "측정만으로는 충분하지 않음: 주체적 AI 책임의 인과적 검증"
   },
   {
-   "title": "Exploring Natural Language Interfaces for Storage Systems",
-   "url": "https://arxiv.org/abs/2612.27088v1",
-   "date": "2026-12-16T18:05:59.000Z",
-   "summary": "Storage systems traditionally expose structured APIs with explicitly defined operation semantics. As generative AI (GenAI) increasingly mediates user interactions, users implicitly rely on natural language requests to st",
-   "titleKo": "스토리지 시스템을 위한 자연어 인터페이스 탐색"
+   "title": "Benchmarking Embodied Fluid Intelligence",
+   "url": "https://arxiv.org/abs/2612.29393v1",
+   "date": "2026-12-17T18:51:00.000Z",
+   "summary": "We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We pres",
+   "titleKo": "신체화된 유동적 지능(Embodied Fluid Intelligence) 벤치마킹"
   },
   {
-   "title": "BrainTRACE v2: Benchmarking Vision-Language Models and Tool-Using Agents on Multi-Disease, Longitudinal Brain MRI",
-   "url": "https://arxiv.org/abs/2612.27086v1",
-   "date": "2026-12-16T18:05:17.000Z",
-   "summary": "Radiologists read brain MRIs through a sequence of visual judgments across patient visits and synthesize their findings into a written report. However, existing vision-language model (VLM) benchmarks only ask isolated qu",
-   "titleKo": "BrainTRACE v2: 다질환, 종단적 뇌 MRI에 대한 시각-언어 모델 및 도구 사용 에이전트 벤치마킹"
+   "title": "Training Thermodynamic Language Models for Code by Semantic Mutational Learning",
+   "url": "https://arxiv.org/abs/2612.29391v1",
+   "date": "2026-12-17T18:50:48.000Z",
+   "summary": "Code large language models (LLMs) learn single-sequence (one-body) distributions of syntactic plausibility, yet token likelihood cannot separate specification-satisfying programs from fluent hallucinations, just as prote",
+   "titleKo": "의미적 돌연변이 학습을 통한 코드용 열역학 언어 모델 훈련"
   },
   {
-   "title": "Do Language Models Cite What They Say? Evidence from ViOMuRe, a Vietnamese Benchmark for Citation-Grounded Question Answering",
-   "url": "https://arxiv.org/abs/2612.27085v1",
-   "date": "2026-12-16T18:04:13.000Z",
-   "summary": "Question answering systems increasingly cite the passages they read, yet few resources can check whether each statement is supported by the sentences it cites, and none exists for Vietnamese. We present ViOMuRe, to the b",
-   "titleKo": "언어 모델은 자신이 말하는 내용을 인용하나요? 출처 기반 질의응답을 위한 베트남 벤치마크인 ViOMuRe에서 얻은 증거"
+   "title": "Understanding Deep One-Class Classification: A Training-Dynamics Viewpoint",
+   "url": "https://arxiv.org/abs/2612.29385v1",
+   "date": "2026-12-17T18:50:02.000Z",
+   "summary": "Deep one-class classification (DOCC) maps normal samples toward a fixed center, yet at test time it must distinguish unseen normal and anomalous inputs. How DOCC training shapes representations of inputs that never appea",
+   "titleKo": "딥 원-클래스 분류 이해하기: 훈련 동력학적 관점"
   },
   {
-   "title": "Act to See: Evolving Articulated Memory for Vision-Language Manipulation",
-   "url": "https://arxiv.org/abs/2612.27082v1",
-   "date": "2026-12-16T18:03:34.000Z",
-   "summary": "An articulated object's appearance does not fully specify how a robot should interact with it. A short interaction can reveal part of the object's kinematics, but planning subsequent actions requires retaining and updati",
-   "titleKo": "행동으로 보는 것: 시각-언어 조작을 위한 명확한 기억의 발전"
+   "title": "Self-Induced Livelock in LLM Agent Harnesses",
+   "url": "https://arxiv.org/abs/2612.29384v1",
+   "date": "2026-12-17T18:49:50.000Z",
+   "summary": "A coding agent can read the right files yet never see them together. Its harness calls the language model and runs its tools. To shorten the conversation, the harness replaces older messages with a summary. This compacti",
+   "titleKo": "LLM 에이전트 하네스의 자발적 라이브록"
   },
   {
-   "title": "From Actions to Agents: Constructing canonical percept-action loops from causal models",
-   "url": "https://arxiv.org/abs/2612.27078v1",
-   "date": "2026-12-16T18:00:57.000Z",
-   "summary": "Characterizing natural and artificial systems in terms of their agential properties is an interdisciplinary challenge. Part of the difficulty is that, even for the same observable process, what we regard as the agent can",
-   "titleKo": "행동에서 에이전트로: 인과 모델을 기반으로 한 정형적 지각-행동 루프 구성"
+   "title": "WAMology: What Matters in World Action Modeling",
+   "url": "https://arxiv.org/abs/2612.29375v1",
+   "date": "2026-12-17T18:47:30.000Z",
+   "summary": "World action models (WAMs) jointly predict future video and actions, typically building on pretrained language-conditioned video models to yield generalist robot policies. Because WAMs are expensive to train, their numer",
+   "titleKo": "WAMology: 세계 행동 모델링에서 중요한 것"
   },
   {
-   "title": "Are we aligned yet?",
-   "url": "https://arxiv.org/abs/2612.27075v1",
-   "date": "2026-12-16T18:00:29.000Z",
-   "summary": "Large language models (LLMs) are the first artifacts capable of producing open-ended, human-like language. A growing body of research suggests that their activation patterns can predict human neural responses. These find",
-   "titleKo": "아직 서로의 의견이 일치하지 않나요?"
+   "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+   "url": "https://arxiv.org/abs/2612.29367v1",
+   "date": "2026-12-17T18:44:06.000Z",
+   "summary": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased toward",
+   "titleKo": "더 안전한 정책을 위한 DangerWorld: 더 안전한 자율주행 정책을 위한 안전 핵심 세계 모델 학습"
   },
   {
-   "title": "Lyncia-o1: Learning Multi-Session Counseling through Interactive Reinforcement Learning",
-   "url": "https://arxiv.org/abs/2612.27068v1",
-   "date": "2026-12-16T17:55:25.000Z",
-   "summary": "In multi-session counseling, an intervention can shape what a client discloses in later sessions. Supervised fine-tuning (SFT) on recorded dialogues teaches a model to imitate individual replies but gives it no opportuni",
-   "titleKo": "Lyncia-o1: 대화형 강화 학습을 통한 다회기 상담 학습"
+   "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+   "url": "https://arxiv.org/abs/2612.29342v1",
+   "date": "2026-12-17T18:34:37.000Z",
+   "summary": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained v",
+   "titleKo": "SwiftWAM: 실시간 조작을 위한 스크래치 기반 롤링 다중 지평 잠재 세계-행동 모델"
   },
   {
-   "title": "MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning",
-   "url": "https://arxiv.org/abs/2612.27067v1",
-   "date": "2026-12-16T17:54:57.000Z",
-   "summary": "Web agents automate complex online workflows by directly operating a web browser. The strongest agents today are built on proprietary models behind closed APIs, and the few open alternatives do not release the full detai",
-   "titleKo": "MolmoWeb2: 강화 학습을 통한 개방형 시각 웹 에이전트 발전"
+   "title": "To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges",
+   "url": "https://arxiv.org/abs/2612.29341v1",
+   "date": "2026-12-17T18:34:13.000Z",
+   "summary": "Language models are commonly trained with reinforcement learning (RL) using reward signals that can unintentionally incentivize undesirable behaviors. We investigate whether chain-of-thought (CoT) monitoring and white-bo",
+   "titleKo": "판사를 속이면 자신을 속이는 것: CoT 및 화이트박스 모니터는 LLM 판사를 통해 학습한 편향을 놓칠 수 있습니다."
   }
  ],
  "github": [
   {
    "title": "morluto/rea",
    "url": "https://github.com/morluto/rea",
-   "stars": 503012,
+   "stars": 504027,
    "language": "TypeScript",
-   "date": "2026-12-18T00:34:19Z",
+   "date": "2026-12-19T02:28:53Z",
    "summary": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
   },
   {
    "title": "openclaw/openclaw",
    "url": "https://github.com/openclaw/openclaw",
-   "stars": 396375,
+   "stars": 396412,
    "language": "TypeScript",
-   "date": "2026-12-18T02:37:34Z",
+   "date": "2026-12-19T02:27:40Z",
    "summary": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
   },
   {
    "title": "obra/superpowers",
    "url": "https://github.com/obra/superpowers",
-   "stars": 339843,
+   "stars": 340478,
    "language": "Shell",
-   "date": "2026-12-18T01:26:20Z",
+   "date": "2026-12-18T17:52:18Z",
    "summary": "An agentic skills framework & software development methodology that works."
   },
   {
    "title": "NousResearch/hermes-agent",
    "url": "https://github.com/NousResearch/hermes-agent",
-   "stars": 273957,
+   "stars": 274291,
    "language": "Python",
-   "date": "2026-12-18T02:36:55Z",
+   "date": "2026-12-19T02:29:10Z",
    "summary": "The agent that grows with you"
   },
   {
    "title": "firecrawl/firecrawl",
    "url": "https://github.com/firecrawl/firecrawl",
-   "stars": 221444,
+   "stars": 221743,
    "language": "TypeScript",
-   "date": "2026-12-17T21:55:43Z",
+   "date": "2026-12-18T23:07:23Z",
    "summary": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else."
   },
   {
    "title": "n8n-io/n8n",
    "url": "https://github.com/n8n-io/n8n",
-   "stars": 214489,
+   "stars": 214609,
    "language": "TypeScript",
-   "date": "2026-12-18T02:20:01Z",
+   "date": "2026-12-19T02:15:43Z",
    "summary": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
   },
   {
    "title": "Significant-Gravitas/AutoGPT",
    "url": "https://github.com/Significant-Gravitas/AutoGPT",
-   "stars": 188584,
+   "stars": 188606,
    "language": "Python",
-   "date": "2026-12-18T02:37:38Z",
+   "date": "2026-12-19T02:27:08Z",
    "summary": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access."
   },
   {
    "title": "f/prompts.chat",
    "url": "https://github.com/f/prompts.chat",
-   "stars": 180239,
+   "stars": 180334,
    "language": "MDX",
-   "date": "2026-12-16T08:24:02Z",
+   "date": "2026-12-18T07:15:03Z",
    "summary": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy."
   },
   {
    "title": "langgenius/dify",
    "url": "https://github.com/langgenius/dify",
-   "stars": 163251,
+   "stars": 163305,
    "language": "Python",
-   "date": "2026-12-18T02:37:01Z",
+   "date": "2026-12-19T00:44:52Z",
    "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without reb"
   },
   {
    "title": "open-webui/open-webui",
    "url": "https://github.com/open-webui/open-webui",
-   "stars": 161382,
+   "stars": 161457,
    "language": "Svelte",
-   "date": "2026-12-18T01:23:38Z",
+   "date": "2026-12-19T01:53:53Z",
    "summary": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)"
   },
   {
    "title": "Snailclimb/JavaGuide",
    "url": "https://github.com/Snailclimb/JavaGuide",
-   "stars": 159909,
+   "stars": 159918,
    "language": "JavaScript",
    "date": "2026-12-17T05:20:03Z",
    "summary": "Java 面试 & 后端通用面试指南，覆盖计算机基础、数据库、分布式、高并发、系统设计与 AI 应用开发"
@@ -240,7 +240,7 @@
   {
    "title": "github/spec-kit",
    "url": "https://github.com/github/spec-kit",
-   "stars": 156070,
+   "stars": 156209,
    "language": "Python",
    "date": "2026-12-17T21:53:24Z",
    "summary": "💫 Toolkit to help you get started with SDD or any other process!"
@@ -248,47 +248,47 @@
   {
    "title": "Comfy-Org/ComfyUI",
    "url": "https://github.com/Comfy-Org/ComfyUI",
-   "stars": 151784,
+   "stars": 151938,
    "language": "Python",
-   "date": "2026-12-18T02:24:43Z",
+   "date": "2026-12-19T02:20:44Z",
    "summary": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world."
   },
   {
    "title": "langchain-ai/langchain",
    "url": "https://github.com/langchain-ai/langchain",
-   "stars": 150925,
+   "stars": 150931,
    "language": "Python",
-   "date": "2026-12-17T23:52:07Z",
+   "date": "2026-12-18T14:50:39Z",
    "summary": "The agent engineering platform."
   },
   {
    "title": "shadcn-ui/ui",
    "url": "https://github.com/shadcn-ui/ui",
-   "stars": 130913,
+   "stars": 130982,
    "language": "TypeScript",
-   "date": "2026-12-17T16:51:15Z",
+   "date": "2026-12-18T17:48:09Z",
    "summary": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own."
   },
   {
    "title": "debpalash/VoiceStudio",
    "url": "https://github.com/debpalash/VoiceStudio",
-   "stars": 129525,
+   "stars": 129880,
    "language": "Python",
-   "date": "2026-12-18T00:46:22Z",
+   "date": "2026-12-19T02:00:04Z",
    "summary": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages."
   },
   {
    "title": "pbakaus/impeccable",
    "url": "https://github.com/pbakaus/impeccable",
-   "stars": 127807,
+   "stars": 128174,
    "language": "Rust",
-   "date": "2026-12-18T02:08:35Z",
+   "date": "2026-12-19T02:26:18Z",
    "summary": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships."
   },
   {
    "title": "JuliusBrussee/caveman",
    "url": "https://github.com/JuliusBrussee/caveman",
-   "stars": 127306,
+   "stars": 127514,
    "language": "Go",
    "date": "2026-12-16T05:14:27Z",
    "summary": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable."
@@ -296,17 +296,17 @@
   {
    "title": "microsoft/generative-ai-for-beginners",
    "url": "https://github.com/microsoft/generative-ai-for-beginners",
-   "stars": 125598,
+   "stars": 125640,
    "language": "Jupyter Notebook",
-   "date": "2026-12-17T03:46:37Z",
+   "date": "2026-12-19T01:14:48Z",
    "summary": "21 Lessons, Get Started Building with Generative AI "
   },
   {
    "title": "thedotmack/claude-mem",
    "url": "https://github.com/thedotmack/claude-mem",
-   "stars": 123253,
+   "stars": 123359,
    "language": "TypeScript",
-   "date": "2026-12-18T02:17:21Z",
+   "date": "2026-12-19T01:32:34Z",
    "summary": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Cla"
   }
  ],
@@ -314,162 +314,162 @@
   {
    "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-   "downloads": 66827,
-   "likes": 3622,
+   "downloads": 90338,
+   "likes": 3841,
    "task": "image-text-to-text",
    "date": "2026-12-12T15:40:56.000Z"
   },
   {
+   "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "downloads": 6081,
+   "likes": 1486,
+   "task": "image-text-to-text",
+   "date": "2026-12-16T13:29:19.000Z"
+  },
+  {
    "title": "Qwen/Qwen4-35B-A3B",
    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-   "downloads": 378565,
-   "likes": 10450,
+   "downloads": 403520,
+   "likes": 10603,
    "task": "image-text-to-text",
    "date": "2026-12-03T02:45:46.000Z"
   },
   {
    "title": "ACE-Music/ACE-Music-V1-Flash",
    "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
-   "downloads": 9008,
-   "likes": 1096,
+   "downloads": 9944,
+   "likes": 1152,
    "task": "text-to-audio",
    "date": "2026-12-11T04:24:00.000Z"
   },
   {
-   "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-   "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-   "downloads": 0,
-   "likes": 859,
-   "task": "",
-   "date": "2026-12-16T13:29:19.000Z"
-  },
-  {
-   "title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-   "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-   "downloads": 5480647,
-   "likes": 2470,
-   "task": "image-text-to-text",
-   "date": "2026-12-05T18:27:15.000Z"
-  },
-  {
    "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
    "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-   "downloads": 13846172,
-   "likes": 4222,
+   "downloads": 14535156,
+   "likes": 4274,
    "task": "image-text-to-text",
    "date": "2026-12-04T06:23:33.000Z"
   },
   {
    "title": "unsloth/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-   "downloads": 34959868,
-   "likes": 4284,
+   "downloads": 36286946,
+   "likes": 4331,
    "task": "image-text-to-text",
    "date": "2026-12-03T04:11:31.000Z"
   },
   {
-   "title": "ukisai/Swift-Qwen4-35B-A3B",
-   "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
-   "downloads": 5602,
-   "likes": 696,
+   "title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+   "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+   "downloads": 5775642,
+   "likes": 2487,
    "task": "image-text-to-text",
-   "date": "2026-12-07T18:55:29.000Z"
-  },
-  {
-   "title": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-   "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
-   "downloads": 431816,
-   "likes": 1257,
-   "task": "image-to-image",
-   "date": "2026-12-07T17:02:52.000Z"
-  },
-  {
-   "title": "ideogram-ai/Ideogram-4.6-dev",
-   "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
-   "downloads": 9175,
-   "likes": 1362,
-   "task": "image-to-image",
-   "date": "2026-12-01T19:10:20.000Z"
-  },
-  {
-   "title": "thinkingmachines/Inkling-2-Mini-Base",
-   "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
-   "downloads": 8236,
-   "likes": 543,
-   "task": "image-text-to-text",
-   "date": "2026-12-09T21:59:57.000Z"
-  },
-  {
-   "title": "SteelmanLabs/Dexter-1-0.8B",
-   "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
-   "downloads": 3645,
-   "likes": 637,
-   "task": "robotics",
-   "date": "2026-12-10T13:37:26.000Z"
-  },
-  {
-   "title": "Lightricks/LTX-2.5",
-   "url": "https://huggingface.co/Lightricks/LTX-2.5",
-   "downloads": 3390345,
-   "likes": 16142,
-   "task": "image-to-video",
-   "date": "2026-07-23T07:55:24.000Z"
-  },
-  {
-   "title": "LoyalAI/loyal-6gb",
-   "url": "https://huggingface.co/LoyalAI/loyal-6gb",
-   "downloads": 90204,
-   "likes": 425,
-   "task": "text-generation",
-   "date": "2026-12-16T02:51:33.000Z"
-  },
-  {
-   "title": "Cloudflare/clef-2",
-   "url": "https://huggingface.co/Cloudflare/clef-2",
-   "downloads": 3436,
-   "likes": 520,
-   "task": "image-text-to-text",
-   "date": "2026-12-08T22:06:42.000Z"
+   "date": "2026-12-05T18:27:15.000Z"
   },
   {
    "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
    "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
-   "downloads": 0,
-   "likes": 330,
-   "task": "",
+   "downloads": 1840,
+   "likes": 557,
+   "task": "image-text-to-text",
    "date": "2026-12-16T13:27:53.000Z"
+  },
+  {
+   "title": "LoyalAI/loyal-6gb",
+   "url": "https://huggingface.co/LoyalAI/loyal-6gb",
+   "downloads": 147378,
+   "likes": 501,
+   "task": "text-generation",
+   "date": "2026-12-16T02:51:33.000Z"
+  },
+  {
+   "title": "ukisai/Swift-Qwen4-35B-A3B",
+   "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+   "downloads": 6181,
+   "likes": 721,
+   "task": "image-text-to-text",
+   "date": "2026-12-07T18:55:29.000Z"
+  },
+  {
+   "title": "apple/FLiTo",
+   "url": "https://huggingface.co/apple/FLiTo",
+   "downloads": 0,
+   "likes": 435,
+   "task": "image-to-3d",
+   "date": "2026-12-14T20:22:01.000Z"
+  },
+  {
+   "title": "Lightricks/LTX-2.5",
+   "url": "https://huggingface.co/Lightricks/LTX-2.5",
+   "downloads": 3367235,
+   "likes": 16232,
+   "task": "image-to-video",
+   "date": "2026-07-23T07:55:24.000Z"
+  },
+  {
+   "title": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+   "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+   "downloads": 451787,
+   "likes": 1308,
+   "task": "image-to-image",
+   "date": "2026-12-07T17:02:52.000Z"
+  },
+  {
+   "title": "thinkingmachines/Inkling-2-Mini-Base",
+   "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+   "downloads": 10130,
+   "likes": 560,
+   "task": "image-text-to-text",
+   "date": "2026-12-09T21:59:57.000Z"
   },
   {
    "title": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
    "url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
-   "downloads": 1021422,
-   "likes": 402,
+   "downloads": 1274213,
+   "likes": 442,
    "task": "image-text-to-text",
    "date": "2026-12-14T13:00:05.000Z"
   },
   {
-   "title": "BILGEM-AI/Bilge-9B-base",
-   "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
-   "downloads": 7510,
-   "likes": 664,
-   "task": "text-generation",
-   "date": "2026-07-17T13:46:01.000Z"
+   "title": "Cloudflare/clef-2",
+   "url": "https://huggingface.co/Cloudflare/clef-2",
+   "downloads": 3886,
+   "likes": 533,
+   "task": "image-text-to-text",
+   "date": "2026-12-08T22:06:42.000Z"
   },
   {
-   "title": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-   "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-   "downloads": 5347,
-   "likes": 570,
-   "task": "image-text-to-text",
-   "date": "2026-12-14T12:56:12.000Z"
+   "title": "ideogram-ai/Ideogram-4.6-dev",
+   "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+   "downloads": 9515,
+   "likes": 1375,
+   "task": "image-to-image",
+   "date": "2026-12-01T19:10:20.000Z"
   },
   {
    "title": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
    "url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-   "downloads": 285698,
-   "likes": 442,
+   "downloads": 378110,
+   "likes": 479,
    "task": "text-generation",
    "date": "2026-12-08T09:53:44.000Z"
+  },
+  {
+   "title": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+   "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+   "downloads": 6131,
+   "likes": 616,
+   "task": "image-text-to-text",
+   "date": "2026-12-14T12:56:12.000Z"
+  },
+  {
+   "title": "SteelmanLabs/Dexter-1-0.8B",
+   "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+   "downloads": 4101,
+   "likes": 640,
+   "task": "robotics",
+   "date": "2026-12-10T13:37:26.000Z"
   }
  ]
 }
