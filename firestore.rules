@@ -371,6 +371,21 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    /* ---------------- 나만의 대시보드 ----------------
+       대시보드 앱(별도 저장소)의 화면 상태. 사람마다 문서 1개.
+       본인만 읽고 쓰며, 삭제는 막습니다. state 는 JSON 문자열(20만 자 이하). */
+    match /dashboards/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['state', 'formatVersion', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['state', 'formatVersion', 'updatedAt'])
+        && request.resource.data.state is string
+        && request.resource.data.state.size() <= 200000
+        && request.resource.data.formatVersion is int
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
     /* 그 밖의 모든 경로는 막습니다. */
     match /{document=**} {
       allow read, write: if false;
