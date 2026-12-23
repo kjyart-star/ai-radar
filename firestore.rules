@@ -38,7 +38,9 @@ service cloud.firestore {
                     && request.resource.data.tags is list
                     && request.resource.data.tags.size() <= 3
                     && request.resource.data.replyCount == 0
-                    && request.resource.data.likeCount == 0;
+                    && request.resource.data.likeCount == 0
+                    && (!('reportCount' in request.resource.data)
+                        || request.resource.data.reportCount == 0);
 
       /* 세 가지 경우만 허용합니다.
          1) 글쓴이 본인 — 본문·태그 수정
@@ -47,16 +49,34 @@ service cloud.firestore {
          2·3 이 필요한 이유: 좋아요와 답글은 남의 글에 다는 것이라
          본인만 수정 가능하게 두면 카운터를 올릴 방법이 없습니다.
          두 카운터를 한 번의 update 에 같이 담으면 거부됩니다 — 코드도 따로 씁니다. */
+      /* 4) 다른 사람의 신고   — reportCount 만, 정확히 +1. 같은 요청(batch)에서 reports/{글id}_{내uid}
+            문서가 새로 만들어질 때만 허용합니다(existsAfter 있고 exists 없음). 신고 문서가 없는 +1,
+            같은 사람의 두 번째 신고(문서가 이미 있음)는 거부됩니다.
+         1 의 글쓴이는 reportCount 를 바꿀 수 없습니다 — 신고 수를 0 으로 되돌려 가림을 풀지 못하게.
+            (기존 글에는 필드가 없을 수 있어 get 으로 0 을 기본값으로 둡니다.)
+         5) 관리자 — reportCount 를 0 으로만(숨김 해제). */
       allow update: if request.auth != null && (
-           resource.data.uid == request.auth.uid
+           (resource.data.uid == request.auth.uid
+            && request.resource.data.get('reportCount', 0) == resource.data.get('reportCount', 0))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
             && (request.resource.data.likeCount == resource.data.likeCount + 1
              || request.resource.data.likeCount == resource.data.likeCount - 1))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount'])
             && request.resource.data.replyCount == resource.data.replyCount + 1)
+        || (resource.data.uid != request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reportCount'])
+            && request.resource.data.reportCount == resource.data.get('reportCount', 0) + 1
+            && existsAfter(/databases/$(database)/documents/reports/$(id + '_' + request.auth.uid))
+            && !exists(/databases/$(database)/documents/reports/$(id + '_' + request.auth.uid)))
+        || (request.auth.token.email == 'kjyart@gmail.com'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reportCount'])
+            && request.resource.data.reportCount == 0)
       );
 
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      /* 삭제는 글쓴이 본인, 그리고 신고로 가려진 글을 지우는 관리자 */
+      allow delete: if request.auth != null
+                    && (resource.data.uid == request.auth.uid
+                        || request.auth.token.email == 'kjyart@gmail.com');
 
       /* 좋아요는 사람당 문서 하나. 문서 ID 가 곧 uid 라
          남의 좋아요를 대신 누르거나 지울 수 없습니다. */
@@ -64,6 +84,55 @@ service cloud.firestore {
         allow read: if true;
         allow create, delete: if request.auth != null && request.auth.uid == uid;
       }
+    }
+
+    /* ---------------- 글 신고 ----------------
+       문서 ID 는 글id + "_" + 신고자 uid 입니다. 한 사람이 같은 글을 두 번 신고하면
+       같은 문서에 다시 쓰는 update 가 되어 막힙니다. posts 의 reportCount +1 은
+       이 문서가 같은 요청에서 새로 생길 때만 허용됩니다(posts update 규칙 4).
+       읽기·삭제는 관리자만 — 누가 누구를 신고했는지는 공개하지 않습니다. */
+    match /reports/{rid} {
+      allow read, delete: if request.auth != null
+                    && request.auth.token.email == 'kjyart@gmail.com';
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(['postId','uid','reason','note','createdAt'])
+                    && request.resource.data.keys().hasAll(['postId','uid','reason','note','createdAt'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.postId is string
+                    && request.resource.data.postId.size() > 0
+                    && request.resource.data.postId.size() <= 100
+                    && rid == request.resource.data.postId + '_' + request.auth.uid
+                    && request.resource.data.reason in ['광고·도배','욕설·비방','개인정보 노출','기타']
+                    && request.resource.data.note is string
+                    && request.resource.data.note.size() <= 200
+                    && request.resource.data.createdAt == request.time;
+      allow update: if false;
+    }
+
+    /* ---------------- 개선 요청(비공개 접수) ----------------
+       게시판에 공개되지 않고 운영자만 봅니다. 쓰기는 로그인한 본인(도배 방지),
+       읽기·삭제는 관리자만, 수정은 없습니다. ref 는 「정보가 달라요」에서 넘어온 항목입니다. */
+    match /feedback/{id} {
+      allow read, delete: if request.auth != null
+                    && request.auth.token.email == 'kjyart@gmail.com';
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(['uid','area','body','ref','createdAt'])
+                    && request.resource.data.keys().hasAll(['uid','area','body','createdAt'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.area is string
+                    && request.resource.data.area.size() <= 20
+                    && request.resource.data.body is string
+                    && request.resource.data.body.size() > 0
+                    && request.resource.data.body.size() <= 1000
+                    && (!('ref' in request.resource.data)
+                        || (request.resource.data.ref is map
+                            && request.resource.data.ref.keys().hasOnly(['title','url'])
+                            && request.resource.data.ref.title is string
+                            && request.resource.data.ref.title.size() <= 300
+                            && request.resource.data.ref.url is string
+                            && request.resource.data.ref.url.size() <= 300))
+                    && request.resource.data.createdAt == request.time;
+      allow update: if false;
     }
 
     /* ---------------- 태그 ----------------

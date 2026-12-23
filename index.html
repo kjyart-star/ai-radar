@@ -937,6 +937,52 @@
              padding:11px 18px; background:var(--ink); color:var(--paper); font-size:13px;
              font-weight:500; opacity:0; pointer-events:none; transition:opacity .2s ease; }
   .bd-toast.on{ opacity:1; }
+  .bd-hid{ padding:12px 0; font-size:14px; color:var(--muted-dark); }
+  .bd-admnote{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:8px 0 0; padding:8px 12px;
+               border-radius:var(--r-sm); background:var(--fill); font-size:12.5px; color:var(--muted-dark); }
+  .bd-cols > .bd-main{ min-width:0; }
+  .bl-tabrow{ display:flex; gap:8px; align-items:flex-start; margin:0 0 14px; }
+  .bl-tabrow .bl-tabs{ margin:0; min-width:0; }
+  .bl-fb{ flex:none; margin-left:auto; min-height:50px; padding:0 16px; border-radius:999px; background:var(--fill);
+          color:var(--muted-dark); font-size:13px; font-weight:500; white-space:nowrap; }
+  .bl-fb:hover{ color:#fff; }
+  .bd-adm:not(:empty){ display:flex; gap:14px; margin:0 0 10px; }
+  .bd-adm button{ min-height:32px; font-size:12px; color:var(--muted-dark); text-decoration:underline; text-underline-offset:3px; }
+  .bd-adm button:hover{ color:#fff; }
+  .fb-ov{ position:fixed; inset:0; z-index:115; display:flex; align-items:center; justify-content:center;
+          padding:16px; background:rgba(0,0,0,.6); }
+  .fb-box{ width:min(520px,100%); max-height:calc(100vh - 32px); overflow-y:auto; padding:22px;
+           border-radius:var(--r-lg); background:#232323; color:#fff; }
+  .fb-hd{ display:flex; align-items:center; justify-content:space-between; margin:0 0 10px; }
+  .fb-hd h3{ margin:0; font-size:17px; font-weight:600; }
+  .fb-x{ width:40px; height:40px; border-radius:50%; font-size:22px; color:var(--muted-dark); }
+  .fb-sub{ margin:0 0 12px; font-size:13px; line-height:1.7; color:var(--muted-dark); word-break:keep-all; }
+  .fb-lb{ display:block; margin:12px 0 6px; font-size:12.5px; color:var(--muted-dark); }
+  .fb-ref{ margin:0 0 4px; padding:10px 12px; border-radius:var(--r-sm); background:var(--fill); font-size:13px;
+           overflow-wrap:anywhere; }
+  .fb-ref b{ display:block; font-weight:600; }
+  .fb-ref span{ display:block; margin-top:2px; font-size:12px; color:var(--muted-dark); }
+  .fb-chips{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+  .fb-box .chip{ min-height:40px; font-size:13px; letter-spacing:0; text-transform:none; color:#fff;
+                 border-color:rgba(255,255,255,.18); background:transparent; }
+  .fb-box .chip:hover{ background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.18); }
+  .fb-box .chip.on,.fb-box .chip.on:hover{ background:#fff; color:#1a1a1a; border-color:#fff; }
+  .fb-box .bd-in{ color:#fff; border-radius:var(--r-sm); background:var(--fill); border-color:rgba(255,255,255,.14); }
+  .fb-box .fb-sel option{ color:#1a1a1a; }
+  .fb-acts{ display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
+  .fb-box .btn{ min-height:44px; padding:0 20px; border-radius:999px; background:transparent; color:#fff;
+                border-color:rgba(255,255,255,.3); }
+  .fb-box .btn:hover{ background:rgba(255,255,255,.1); }
+  .fb-box .btn.solid{ background:#fff; color:#1a1a1a; border-color:#fff; }
+  .fb-box .btn:disabled{ opacity:.4; cursor:default; }
+  .fb-list{ list-style:none; margin:0; padding:0; }
+  .fb-list li{ display:flex; flex-direction:column; gap:3px; padding:11px 0; border-top:1px solid var(--line-light);
+               overflow-wrap:anywhere; }
+  .fb-list li:first-child{ border-top:0; }
+  .fb-meta{ font-size:12px; color:var(--muted-dark); }
+  .fb-txt{ font-size:14px; line-height:1.6; white-space:pre-wrap; }
+  .fb-box a{ text-decoration:underline; text-underline-offset:3px; }
+  .fb-box .note{ color:var(--muted-dark); font-size:13px; }
 
   /* ---------- 프로필 · 작품 ----------
      새로 만든 것은 아래 여섯 줄뿐이다. 나머지(카드·칩·버튼·액션 줄)는
@@ -2314,6 +2360,9 @@
     .bl-tabs{ width:100%; overflow-x:auto; flex-wrap:nowrap; border-radius:var(--r-md); scrollbar-width:none; }
     .bl-tabs::-webkit-scrollbar{ display:none; }
     .bl-tab{ flex:1 0 auto; padding:0 14px; }
+    .bl-tabrow{ min-width:0; }
+    .bl-tabrow .bl-tabs{ width:auto; flex:1 1 0; }
+    .bl-fb{ padding:0 14px; }
     .bl-bar{ gap:8px; }
     .bl-write{ padding:0 16px; }
     .bl-hd{ display:none; }
@@ -6758,6 +6807,193 @@ function bdLogout(){
   try { fbAuth.signOut()["catch"](function(){}); } catch(e){}
 }
 
+/* ---- 글 신고 · 개선 요청 ----
+   신고: reports/{글id}_{uid} 문서 + posts.reportCount +1 을 한 batch 로 쓴다(규칙이 둘을 묶어 확인).
+   3건 이상이면 비관리자에게는 본문 대신 안내가 뜬다. 개선 요청: feedback 컬렉션, 운영자만 읽는다. */
+var BD_HIDE_AT = 3;
+var BD_HIDE_TEXT = "신고가 접수되어 가려진 글입니다";
+var BD_REASONS = ["광고·도배", "욕설·비방", "개인정보 노출", "기타"];
+var FB_AREAS = ["홈", "뉴스리포트", "공모전·지원사업", "AI 도구", "내 구독", "커뮤니티", "기타"];
+var FB_FAIL = "지금은 보낼 수 없어요. 잠시 후 다시 시도해 주세요.";
+function bdAdmin(){ return !!(bdUser && bdUser.email === "kjyart@gmail.com"); }
+function bdHidden(p){ return !!p && Number(p.reportCount || 0) >= BD_HIDE_AT && !bdAdmin(); }
+/* 내가 신고한 글 — 신고 문서는 관리자만 읽을 수 있어 이 기기에 기억해 둔다(진짜 중복 방지는 규칙) */
+function bdRepKey(){ return "air_rep_" + (bdUser ? bdUser.uid : ""); }
+function bdRepMap(){
+  var m = null;
+  try { m = JSON.parse(localStorage.getItem(bdRepKey()) || "{}"); } catch(e){}
+  return m || {};
+}
+function bdRepHas(id){ return !!(bdUser && bdRepMap()[id]); }
+function bdRepSet(id){
+  var m = bdRepMap(); m[id] = 1;
+  try { localStorage.setItem(bdRepKey(), JSON.stringify(m)); } catch(e){}
+}
+var fbReturn = null;
+function fbClose(){
+  var o = document.getElementById("fbOv");
+  if (o && o.parentNode) o.parentNode.removeChild(o);
+  if (fbReturn && fbReturn.focus){ try { fbReturn.focus(); } catch(e){} }
+  fbReturn = null;
+}
+function fbShell(title, inner){
+  var o = document.getElementById("fbOv");
+  if (o && o.parentNode) o.parentNode.removeChild(o);
+  if (!fbReturn) fbReturn = document.activeElement;
+  o = document.createElement("div");
+  o.id = "fbOv"; o.className = "fb-ov";
+  o.innerHTML = "<div class='fb-box' role='dialog' aria-modal='true' aria-label='" + esc(title) + "'>" +
+    "<div class='fb-hd'><h3>" + esc(title) + "</h3>" +
+    "<button type='button' class='fb-x' data-fbclose aria-label='닫기'>×</button></div>" + inner + "</div>";
+  o.addEventListener("click", function(e){
+    var t = e.target;
+    if (t === o || (t.closest && (t.closest("[data-fbclose]") || t.closest("a[href]")))) fbClose();
+    else if (t.closest && t.closest("[data-fblogin]")){ fbClose(); bdLogin(); }
+  });
+  document.body.appendChild(o);
+  return o.querySelector(".fb-box");
+}
+/* ---- 신고 ---- */
+function bdReport(el){
+  var id = el.getAttribute("data-report");
+  if (!bdUser){ bdToast("로그인하면 신고할 수 있습니다."); return; }
+  if (!fbDb || bdRepHas(id)) return;
+  fbReturn = el;
+  var box = fbShell("글 신고",
+    "<p class='fb-sub'>어떤 문제인가요? 운영자가 확인합니다.</p>" +
+    "<div class='fb-chips' role='radiogroup' aria-label='신고 사유'>" + BD_REASONS.map(function(r, i){
+      return "<button type='button' class='chip' role='radio' aria-checked='false' data-fbr='" + i + "'>" + esc(r) + "</button>";
+    }).join("") + "</div>" +
+    "<textarea class='bd-in' maxlength='200' rows='3' data-fbnote placeholder='자세한 내용 (선택, 200자)' aria-label='자세한 내용'></textarea>" +
+    "<div class='fb-acts'><button type='button' class='btn' data-fbclose>취소</button>" +
+    "<button type='button' class='btn solid' data-fbsend disabled>신고하기</button></div>");
+  var reason = "", busy = false;
+  var send = box.querySelector("[data-fbsend]"), note = box.querySelector("[data-fbnote]");
+  box.querySelectorAll("[data-fbr]").forEach(function(b){
+    b.onclick = function(){
+      reason = BD_REASONS[Number(b.getAttribute("data-fbr"))];
+      box.querySelectorAll("[data-fbr]").forEach(function(x){
+        var on = x === b;
+        x.classList.toggle("on", on); x.setAttribute("aria-checked", String(on));
+      });
+      send.disabled = busy;
+    };
+  });
+  send.onclick = function(){
+    if (!reason || busy) return;
+    busy = true; send.disabled = true;
+    var ts = firebase.firestore.FieldValue.serverTimestamp();
+    var batch = fbDb.batch();
+    batch.set(fbDb.collection("reports").doc(id + "_" + bdUser.uid), {
+      postId: id, uid: bdUser.uid, reason: reason,
+      note: String(note.value || "").trim().slice(0, 200), createdAt: ts
+    });
+    batch.update(fbDb.collection("posts").doc(id), { reportCount: firebase.firestore.FieldValue.increment(1) });
+    batch.commit().then(function(){
+      bdRepSet(id);
+      fbClose();
+      if (el && el.parentNode){ el.textContent = "신고했어요"; el.disabled = true; el.removeAttribute("data-report"); }
+      bdToast("신고가 접수되었어요");
+    }, function(){
+      busy = false; send.disabled = false;
+      bdToast(FB_FAIL);
+    });
+  };
+}
+function bdUnhide(el){
+  if (!fbDb || !bdAdmin()) return;
+  var id = el.getAttribute("data-unhide");
+  el.disabled = true;
+  fbDb.collection("posts").doc(id).update({ reportCount: 0 }).then(function(){
+    bdReset(); render(); bdToast("숨김을 풀었어요");
+  }, function(){ el.disabled = false; bdToast("바꾸지 못했습니다."); });
+}
+/* ---- 개선 요청 ---- */
+function fbOpenFeedback(pre, from){
+  if (from) fbReturn = from;
+  if (!bdUser || !fbDb){
+    fbShell("개선 요청",
+      "<p class='fb-sub'>로그인하면 개선 요청을 보낼 수 있어요. 도배를 막기 위해 로그인한 분만 받고 있어요.</p>" +
+      "<div class='fb-acts'><button type='button' class='btn' data-fbclose>닫기</button>" +
+      "<button type='button' class='btn solid' data-fblogin>로그인</button></div>");
+    return;
+  }
+  var refHtml = (pre && (pre.title || pre.url))
+    ? "<p class='fb-ref'><b>" + esc(String(pre.title || "").slice(0, 120)) + "</b>" +
+      (pre.url ? "<span>" + esc(String(pre.url).slice(0, 120)) + "</span>" : "") + "</p>" : "";
+  var box = fbShell("개선 요청",
+    "<p class='fb-sub'>게시판에 공개되지 않고 운영자만 봅니다.</p>" + refHtml +
+    "<label class='fb-lb' for='fbArea'>어느 화면인가요? (선택)</label>" +
+    "<select class='bd-in fb-sel' id='fbArea' data-fbarea><option value=''>선택 안 함</option>" +
+    FB_AREAS.map(function(a){ return "<option value='" + esc(a) + "'>" + esc(a) + "</option>"; }).join("") + "</select>" +
+    "<label class='fb-lb' for='fbBody'>내용</label>" +
+    "<textarea class='bd-in' id='fbBody' maxlength='1000' rows='5' data-fbbody placeholder='고치면 좋을 점을 적어 주세요 (1000자)'></textarea>" +
+    "<div class='fb-acts'><button type='button' class='btn' data-fbclose>취소</button>" +
+    "<button type='button' class='btn solid' data-fbsend disabled>보내기</button></div>");
+  var send = box.querySelector("[data-fbsend]"), body = box.querySelector("[data-fbbody]");
+  var busy = false;
+  body.oninput = function(){ send.disabled = busy || !String(body.value || "").trim(); };
+  try { body.focus(); } catch(e){}
+  send.onclick = function(){
+    var text = String(body.value || "").trim().slice(0, 1000);
+    if (!text || busy) return;
+    busy = true; send.disabled = true;
+    var doc = { uid: bdUser.uid, area: box.querySelector("[data-fbarea]").value,
+                body: text, createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+    if (pre && (pre.title || pre.url)){
+      doc.ref = { title: String(pre.title || "").slice(0, 300), url: String(pre.url || "").slice(0, 300) };
+    }
+    fbDb.collection("feedback").add(doc).then(function(){
+      fbClose(); bdToast("개선 요청을 보냈어요. 고맙습니다");
+    }, function(){
+      busy = false; send.disabled = false;
+      bdToast(FB_FAIL);
+    });
+  };
+}
+/* ---- 관리자 목록(최근 50건) ---- */
+function fbAdminList(kind, from){
+  if (!bdAdmin() || !fbDb) return;
+  fbReturn = from || null;
+  var isRep = kind === "reports";
+  var box = fbShell(isRep ? "신고 목록" : "개선 요청 목록", "<div data-fbl>" + emptyNote("불러오는 중입니다.") + "</div>");
+  var host = box.querySelector("[data-fbl]");
+  fbDb.collection(kind).orderBy("createdAt", "desc").limit(50).get().then(function(sn){
+    var rows = [];
+    sn.forEach(function(d){ var o = d.data() || {}; o.id = d.id; rows.push(o); });
+    if (!rows.length){ host.innerHTML = emptyNote("아직 없습니다."); return; }
+    if (!isRep){
+      host.innerHTML = "<ul class='fb-list'>" + rows.map(function(r){
+        var u = r.ref && r.ref.url ? ctSafeUrl(r.ref.url) : "";
+        return "<li><span class='fb-meta'>" + esc(bdWhen(r.createdAt)) + (r.area ? " · " + esc(r.area) : "") + "</span>" +
+          "<span class='fb-txt'>" + esc(r.body || "") + "</span>" +
+          (r.ref && (r.ref.title || u) ? "<span class='fb-meta'>" + (u
+            ? "<a href='" + esc(u) + "' target='_blank' rel='noopener noreferrer nofollow'>" + esc(r.ref.title || u) + "</a>"
+            : esc(r.ref.title)) + "</span>" : "") + "</li>";
+      }).join("") + "</ul>";
+      return;
+    }
+    var ids = {}, uniq = [];
+    rows.forEach(function(r){ if (r.postId && !ids[r.postId]){ ids[r.postId] = 1; uniq.push(r.postId); } });
+    var posts = {};
+    Promise.all(uniq.map(function(pid){
+      return fbDb.collection("posts").doc(pid).get().then(function(d){
+        if (d.exists){ var o = d.data() || {}; o.id = d.id; posts[pid] = o; }
+      }, function(){});
+    })).then(function(){
+      host.innerHTML = "<ul class='fb-list'>" + rows.map(function(r){
+        var p = posts[r.postId];
+        var t = p ? bdTitle(p) : "(지워진 글)";
+        var link = p ? "<a href='" + esc(boardUrl(p.rootId || p.id)) + "'>" + esc(t) + "</a>" : esc(t);
+        return "<li><span class='fb-meta'>" + esc(bdWhen(r.createdAt)) + " · " + esc(r.reason || "") +
+          (p ? " · 신고 " + nfmt(p.reportCount || 0) + "건" : "") + "</span>" +
+          "<span class='fb-txt'>" + link + "</span>" +
+          (r.note ? "<span class='fb-meta'>" + esc(r.note) + "</span>" : "") + "</li>";
+      }).join("") + "</ul>";
+    });
+  }, function(){ host.innerHTML = emptyNote("불러오지 못했어요."); });
+}
+
 /* ---- 카드 ----
    피드와 스레드가 같은 카드를 쓴다. 같은 글이 자리마다 달라 보이면 어디서 본
    글인지 매번 다시 읽게 된다. opt.depth 는 답글 들여쓰기(0·1·2)다. */
@@ -6767,7 +7003,8 @@ function bdCard(p, opt){
   bdBodyCache[p.id] = body;
   bdTagCache[p.id] = (p.tags||[]).slice();
   bdImgCache[p.id] = p.image || null;
-  var folded = !opt.full && (body.length > BD_FOLD || body.split(/\r?\n/).length > 6);
+  var hid = bdHidden(p), adm = bdAdmin(), rcnt = Number(p.reportCount || 0);
+  var folded = !hid && !opt.full && (body.length > BD_FOLD || body.split(/\r?\n/).length > 6);
   var ph = ctSafeUrl(p.photo||"");
   var mine = !!(bdUser && p.uid && p.uid === bdUser.uid);
   var refUrl = (p.ref && p.ref.url) ? ctSafeUrl(p.ref.url) : "";
@@ -6788,7 +7025,7 @@ function bdCard(p, opt){
           uid 로 찾아 나중에 이름만 링크로 바꾼다(wpLinkNames) — 없으면 그대로 둔다 */
        "<b class='bd-name' data-pu='"+esc(p.uid||"")+"'>"+esc(p.author||"익명")+"</b>"+
        "<span class='bd-time'>"+esc(bdWhen(p.createdAt))+"</span></div>";
-  if (p.ref && (p.ref.title || refUrl)){
+  if (!hid && p.ref && (p.ref.title || refUrl)){
     var rTid = bdToolId(p.ref);
     h += "<div class='bd-ref'><span class='bd-ref-k'>"+esc(rTid ? "도구" : (p.ref.type||"링크"))+"</span>"+
       (rTid ? tlLogoBox(rTid, p.ref.title||"", 20) : "")+
@@ -6797,8 +7034,13 @@ function bdCard(p, opt){
           esc(p.ref.title||refUrl)+"</a>"
         : "<span>"+esc(p.ref.title||"")+"</span>")+"</div>";
   }
-  h += "<div class='bd-text"+(folded?" fold":"")+"' data-text>"+bdText(body)+"</div>";
-  if (p.image){
+  if (adm && rcnt > 0){
+    h += "<div class='bd-admnote'><span>신고 "+nfmt(rcnt)+"건"+(rcnt >= BD_HIDE_AT ? " · 일반 회원에게는 가려져 있어요" : "")+"</span>"+
+         (rcnt >= BD_HIDE_AT ? "<button type='button' class='bd-act' data-unhide='"+esc(p.id)+"'>숨김 해제</button>" : "")+"</div>";
+  }
+  if (hid) h += "<div class='bd-hid' data-text>"+esc(BD_HIDE_TEXT)+"</div>";
+  else h += "<div class='bd-text"+(folded?" fold":"")+"' data-text>"+bdText(body)+"</div>";
+  if (p.image && !hid){
     var imgUrl = ctSafeUrl(p.image) || (String(p.image).indexOf("data:image/") === 0 ? p.image : "");
     if (imgUrl){
       h += "<div class='bd-img-wrap'><img class='bd-img' src='"+esc(imgUrl)+
@@ -6808,11 +7050,16 @@ function bdCard(p, opt){
   }
   if (folded) h += "<button type='button' class='bd-unfold' data-unfold>더 보기</button>";
   var freeTags = (p.tags||[]).filter(function(t){ return !bdHeadByKey(t); });
-  if (freeTags.length && !p.parentId){
+  if (!hid && freeTags.length && !p.parentId){
     h += "<div class='bd-tags'>"+freeTags.map(function(t){
       return "<span class='tag'>"+esc(t)+"</span>"; }).join("")+"</div>";
   }
   h += "<div class='bd-acts'>";
+  if (hid){
+    if (mine) h += "<button type='button' class='bd-act' data-del='"+esc(p.id)+"'>삭제</button>";
+    h += "</div></article>";
+    return h;
+  }
   /* 피드에서도 누른 자리에서 바로 답글을 쓴다. 예전에는 글 화면으로 넘어갔고,
      넘어가면서 맨 위로 올라가 읽던 자리를 잃었다(대표 지적 2026-08-15).
      답글을 "읽으러" 가는 길은 아래 인라인 상자 안에 둔다. */
@@ -6828,6 +7075,12 @@ function bdCard(p, opt){
          " data-solved='"+(p.solved === true ? "1" : "0")+"'>"+(p.solved === true ? "해결 표시 풀기" : "해결됨으로 표시")+"</button>";
   }
   if (bdCanShare() && !p.parentId) h += "<button type='button' class='bd-act' data-share='"+esc(p.id)+"'>공유</button>";
+  if (!mine && p.uid){
+    h += bdRepHas(p.id)
+      ? "<button type='button' class='bd-act' disabled>신고했어요</button>"
+      : "<button type='button' class='bd-act' data-report='"+esc(p.id)+"'>신고</button>";
+    if (adm) h += "<button type='button' class='bd-act' data-del='"+esc(p.id)+"'>삭제</button>";
+  }
   if (mine){
     h += "<button type='button' class='bd-act' data-edit='"+esc(p.id)+"'>수정</button>";
     h += "<button type='button' class='bd-act' data-del='"+esc(p.id)+"'>삭제</button>";
@@ -7295,6 +7548,7 @@ function bdHeadByKey(k){
 function bdHeadOf(p){ return bdHeadByKey((p && p.tags && p.tags[0]) || ""); }
 /* 옛 글은 제목이 없다 — 본문 첫 줄 45자를 제목으로 쓴다 */
 function bdTitle(p){
+  if (bdHidden(p)) return BD_HIDE_TEXT;
   var t = String(p.title || "").replace(/\s+/g, " ").trim();
   if (t) return t;
   var first = String(p.body || "").split(/\r?\n/)[0].replace(/\s+/g, " ").trim();
@@ -7563,7 +7817,9 @@ function bdFeedView(el){
   el.innerHTML =
     "<div class='bd-cols'>" +
       "<div class='bd-main'>" +
-        "<div class='bl-tabs' role='tablist' aria-label='말머리' data-tabs></div>" +
+        "<div class='bl-tabrow'><div class='bl-tabs' role='tablist' aria-label='말머리' data-tabs></div>" +
+          "<button type='button' class='bl-fb' data-fbopen>개선 요청</button></div>" +
+        "<div class='bd-adm' data-adm></div>" +
         "<div class='bl-bar'><input class='bd-in bl-q' type='search' data-q placeholder='제목·내용 검색' aria-label='제목·내용 검색' autocomplete='off'>" +
           "<button type='button' class='btn solid bl-write' data-write></button></div>" +
         "<div class='bl-sub' data-sub></div>" +
@@ -7577,6 +7833,13 @@ function bdFeedView(el){
   var wBtn = el.querySelector("[data-write]"), subEl = el.querySelector("[data-sub]");
   var wHost = el.querySelector("[data-writer]"), rowsEl = el.querySelector("[data-rows]");
   var moreEl = el.querySelector("[data-more]");
+  var fbBtn = el.querySelector("[data-fbopen]"), admEl = el.querySelector("[data-adm]");
+  fbBtn.onclick = function(){ fbOpenFeedback(null, fbBtn); };
+  if (bdAdmin()){
+    admEl.innerHTML = "<button type='button' data-admrep>신고 목록</button><button type='button' data-admfb>개선 요청 목록</button>";
+    admEl.querySelector("[data-admrep]").onclick = function(){ fbAdminList("reports", this); };
+    admEl.querySelector("[data-admfb]").onclick = function(){ fbAdminList("feedback", this); };
+  }
   var sentIo = null, hasIo = ("IntersectionObserver" in window);
 
   function drawTabs(){
@@ -7631,7 +7894,7 @@ function bdFeedView(el){
       if (bdTab === "질문" && bdSolvedF === "open" && p.solved === true) return false;
       if (bdTab === "질문" && bdSolvedF === "done" && p.solved !== true) return false;
       if (!q) return true;
-      return (bdTitle(p) + " " + String(p.body || "")).toLowerCase().indexOf(q) >= 0;
+      return (bdTitle(p) + " " + (bdHidden(p) ? "" : String(p.body || ""))).toLowerCase().indexOf(q) >= 0;
     });
   }
   var exItems = [];
@@ -7857,6 +8120,14 @@ C.addEventListener("click", function(e){
     var hv = anc.getAttribute("href");
     if (!hv || hv === "#") e.preventDefault();
   }
+  /* 로그인했으면 메일 대신 개선 요청 패널을 항목 정보와 함께 연다. 비로그인은 기존 mailto 그대로 */
+  if ((el = t.closest("[data-fix]")) && bdUser && fbDb){
+    e.preventDefault();
+    fbOpenFeedback({ title: el.getAttribute("data-fixt") || "", url: el.getAttribute("data-fixu") || "" }, el);
+    return;
+  }
+  if ((el = t.closest("[data-report]"))){ bdReport(el); return; }
+  if ((el = t.closest("[data-unhide]"))){ bdUnhide(el); return; }
   if ((el = t.closest("[data-talk]"))){ e.preventDefault(); bdTalk(el); return; }
   if ((el = t.closest("[data-unfold]"))){
     var card = el.closest(".bd-card");
@@ -7889,6 +8160,7 @@ C.addEventListener("click", function(e){
 });
 window.addEventListener("keydown", function(e){
   if (e.key === "Escape"){
+    if (document.getElementById("fbOv")){ fbClose(); return; }
     bdCloseImg();
     if (bdWriteOpen && bdCloseWriter && curRoute() === "board") bdCloseWriter();
     if (intOpen && curRoute() === "home"){ intOpen = false; homePrefDraw(); }
@@ -10681,7 +10953,8 @@ function fixHref(kind, name, url, shown){
 }
 var FIX_KIND = { contest:"공모전", festival:"영화제", gov:"지원사업", funding:"지원사업" };
 function fixLink(kind, name, url, shown, cls){
-  return "<a class='" + cls + "' href='" + esc(fixHref(kind, name, url, shown)) + "'>정보가 달라요</a>";
+  return "<a class='" + cls + "' href='" + esc(fixHref(kind, name, url, shown)) + "' data-fix" +
+    " data-fixt='" + esc((kind + ": " + String(name || "")).slice(0, 300)) + "' data-fixu='" + esc(String(url || "").slice(0, 300)) + "'>정보가 달라요</a>";
 }
 
 /* ---- 홈 화면에 추가 ---- */
