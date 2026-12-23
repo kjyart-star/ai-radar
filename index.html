@@ -3557,7 +3557,8 @@ function row(o){
   var tags = (o.tags||[]).filter(Boolean).map(function(t){
     return "<span class='tag'>"+esc(t)+"</span>"; }).join("");
   var inner = dd + "<div class='r-main'>"+
-    "<div class='r-title'>"+esc(o.title)+tags+"</div>"+
+    "<div class='r-title'>"+esc(o.title)+
+      (o.save && lvFsNew(o.save.key || svKey(o.save.kind, o.save.title, o.save.org)) ? lvFsDot() : "")+tags+"</div>"+
     /* titleEn 은 번역문을 제목 자리에 올렸을 때만 채워진다 (수집기의 titleKo).
        원문을 지우지 않는 이유는 CSS 주석(.r-title-en)에 적어 뒀다. */
     (o.titleEn ? "<div class='r-title-en'>"+esc(o.titleEn)+"</div>" : "")+
@@ -10492,8 +10493,9 @@ function renderHome(){
    화면별 마지막 방문 시각을 "air_lv_화면" 에 둔다. 화면을 그릴 때 이전 값을 붙잡아 두고
    (이번 방문 동안 점이 유지된다) 지금 시각으로 바꿔 둔다. 첫 방문(이전 값 없음)에는 아무것도 보이지 않는다.
    비교는 날짜(KST) 단위다 — 뉴스 브리핑 날짜·도구 변경 날짜가 그 단위여서다.
-   공모전·지원사업·영화제에는 처음 수집한 날 필드가 없다(확인 시각·접수 시작일뿐) — 없는 값으로 세지 않고 뺀다. */
-var lvPrev = {}, lvChanges = null, lvChLoading = false;
+   공모전·지원사업·영화제는 원본에 처음 올라온 날이 없어서, 수집기가 처음 본 날을 data/first-seen.json
+   (담기 키 → 날짜)에 적어 둔다. 날짜가 아닌 값("init": 기록을 시작하기 전부터 있던 것)은 새 글로 세지 않는다. */
+var lvPrev = {}, lvChanges = null, lvChLoading = false, lvFirst = null, lvFsLoading = false;
 function lvPeek(route){
   var v = null;
   try { v = Number(localStorage.getItem("air_lv_" + route)) || null; } catch(e){}
@@ -10534,6 +10536,49 @@ function lvLoadChanges(){
     if (curRoute() === "tools" && tlSubsHook) tlSubsHook();
   });
 }
+function lvFsDay(k){
+  var v = lvFirst && lvFirst[String(k).replace(/^funding-/, "gov-")];
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? v : "";
+}
+function lvFsNew(k, route){
+  var p = lvSince(route || curRoute()), v = lvFsDay(k);
+  return p != null && !!v && v > lvDay(p);
+}
+function lvFsCount(route){
+  var out = { contest:0, gov:0, festival:0 }, k, m;
+  if (!lvFirst || lvSince(route) == null) return out;
+  for (k in lvFirst){
+    if (!lvFirst.hasOwnProperty(k)) continue;
+    m = k.match(/^(contest|gov|festival)-/);
+    if (m && lvFsNew(k, route)) out[m[1]]++;
+  }
+  return out;
+}
+function lvFsDot(){ return "<i class='lv-dot' title='지난 방문 이후 새 글'></i>"; }
+/* 이미 그려진 행에 점을 붙인다(목록이 first-seen 보다 먼저 그려졌을 때) */
+function lvFsPaintRows(){
+  var bs = C.querySelectorAll("[data-save]"), i, w, t, d;
+  for (i = 0; i < bs.length; i++){
+    w = bs[i].closest ? bs[i].closest(".row-wrap") : null;
+    t = w && w.querySelector(".r-title");
+    if (t && !t.querySelector(".lv-dot") && lvFsNew(bs[i].getAttribute("data-save"))){
+      d = document.createElement("i");
+      d.className = "lv-dot";
+      d.title = "지난 방문 이후 새 글";
+      t.insertBefore(d, t.querySelector(".tag"));
+    }
+  }
+}
+function lvLoadFirstSeen(){
+  if (lvFirst || lvFsLoading) return;
+  lvFsLoading = true;
+  tlFetch(BASE + "data/first-seen.json").then(function(j){
+    lvFsLoading = false;
+    lvFirst = (j && typeof j === "object" && !(j instanceof Array)) ? j : {};
+    lvPaintHome();
+    lvFsPaintRows();
+  });
+}
 /* 상단 메뉴의 작은 점 — 지금 보고 있는 화면에는 달지 않는다 */
 function lvNavDot(route){
   if (route === curRoute() || lvPeek(route) == null) return "";
@@ -10548,6 +10593,10 @@ function lvPaintHome(){
   var n = lvNewReports("home").length, c = lvNewChanges("home").length, parts = [];
   if (n) parts.push("<a href='" + esc(menuHref("newsrep")) + "'>뉴스 <b>" + n + "</b></a>");
   if (c) parts.push("<a href='" + esc(BASE + "tools/changes/") + "'>도구 변경 <b>" + c + "</b></a>");
+  var f = lvFsCount("home");
+  if (f.contest) parts.push("<a href='" + esc(menuHref("contests")) + "'>공모전 <b>" + f.contest + "</b></a>");
+  if (f.gov) parts.push("<a href='" + esc(menuHref("gov")) + "'>지원사업 <b>" + f.gov + "</b></a>");
+  if (f.festival) parts.push("<a href='" + esc(menuHref("festivals")) + "'>영화제 <b>" + f.festival + "</b></a>");
   el.innerHTML = parts.length ? "지난 방문 이후: " + parts.join(" · ") : "";
 }
 
@@ -10870,7 +10919,7 @@ function render(){
       return;
     }
   }
-  lvTouch(route); lvLoadChanges();   /* 새로 올라온 것: 이전 방문 시각을 붙잡고 지금으로 갱신 */
+  lvTouch(route); lvLoadChanges(); lvLoadFirstSeen();   /* 새로 올라온 것: 이전 방문 시각을 붙잡고 지금으로 갱신 */
   (ROUTES[route] || renderReports)();
   /* 광고 자리가 없는 화면에는 본문 맨 아래에 그 화면의 배너를 하나 붙인다 */
   if (route !== "home" && route !== "tools" && !C.querySelector(".ad") && AD_SLOTS[route]) C.insertAdjacentHTML("beforeend", adSection(route));

@@ -73,6 +73,10 @@ jobs:
         continue-on-error: true
         run: node scripts/track-tool-changes.mjs
 
+      - name: 처음 수집한 날 기록
+        continue-on-error: true
+        run: node scripts/track-first-seen.mjs
+
       - name: 검색용 정적 페이지 생성
         continue-on-error: true
         run: node scripts/build-pages.mjs

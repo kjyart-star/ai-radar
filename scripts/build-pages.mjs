@@ -96,6 +96,27 @@ const dateOf = (stamp) => {
   return m ? m[0] : today;
 };
 
+// 조사 고르기: josa("카카오", "이/가") → "가", josa("네이버", "을/를") → "를", josa("서울", "으로/로") → "로".
+// 한글은 받침 유무, 숫자는 읽는 소리(0 1 3 6 7 8 받침 있음), 영문은 끝소리 l m n r 만 받침으로 본다.
+// 영문 이름은 읽는 법이 갈려 틀릴 수 있으니, 도구 이름처럼 영문이 많은 자리는 조사가 필요 없게 문장을 쓴다.
+function josa(word, pair) {
+  const [withJong, noJong] = pair.split("/");
+  const c = Array.from(String(word ?? "").trim().replace(/[^\p{L}\p{N}]+$/u, "")).pop() || "";
+  let has = false, rieul = false;
+  if (/[가-힣]/.test(c)) {
+    const j = (c.charCodeAt(0) - 0xac00) % 28;
+    has = j > 0;
+    rieul = j === 8;
+  } else if (/[0-9]/.test(c)) {
+    has = "013678".includes(c);
+    rieul = c === "1" || c === "8";
+  } else if (/[a-z]/i.test(c)) {
+    has = "lmnr".includes(c.toLowerCase());
+    rieul = "lr".includes(c.toLowerCase());
+  }
+  return withJong === "으로" && has && !rieul ? withJong : withJong === "으로" ? noJong : has ? withJong : noJong;
+}
+
 // today → iso 까지 남은 일수. 날짜 문자열을 그대로 Date 에 넣으면 실행 서버의
 // 표준시대·서머타임에 따라 하루가 밀린다. 연·월·일을 떼어 Date.UTC 로만 계산한다.
 const dday = (iso) => {
@@ -698,7 +719,7 @@ ${dl([
   ["신청 대상", g.trgt],
 ])}
 ${outbound(g.url, "신청하기 · K-Startup 공고 원문")}
-<p>${esc(`${nm} 공고입니다. ${norm(g.org) ? norm(g.org) + "이(가) 주관하며 " : ""}${norm(g.end) ? "접수 마감은 " + norm(g.end) + "입니다." : "접수 일정은 공고를 확인하세요."}`)}</p>
+<p>${esc(`${nm} 공고입니다. ${norm(g.org) ? norm(g.org) + josa(norm(g.org), "이/가") + " 주관하며 " : ""}${norm(g.end) ? "접수 마감은 " + norm(g.end) + "입니다." : "접수 일정은 공고를 확인하세요."}`)}</p>
 ${nextActions({ kind: "funding", selfUrl: url })}
 ${backNav("gov", "funding/", "지원사업 전체 보기")}`
   );
@@ -1310,12 +1331,12 @@ function faqFor(t, similar) {
   const d = checkedOf(t);
   const out = [];
   out.push({
-    q: `${t.name}을(를) 무료로 쓸 수 있나요?`,
+    q: `${t.name}, 무료로 쓸 수 있나요?`,
     a: t.freeStart === true ? `네, 무료로 시작할 수 있습니다.${norm(t.freeNote) ? ` 무료 조건: ${norm(t.freeNote)}.` : ""} (확인일 ${d})` : t.freeStart === false ? `무료로 시작하는 방식은 제공하지 않는 것으로 확인됩니다. (확인일 ${d})` : `무료 시작 여부는 아직 확인되지 않았습니다(${NEED}). 공식 사이트에서 확인해 주세요.`,
     ok: t.freeStart !== null && t.freeStart !== undefined,
   });
   out.push({
-    q: `${t.name}을(를) 한국어로 쓸 수 있나요?`,
+    q: `${t.name}, 한국어로 쓸 수 있나요?`,
     a: t.koreanUI === true ? `네, 한국어 화면을 지원하는 것으로 확인됩니다. (확인일 ${d})` : t.koreanUI === false ? `한국어 화면은 지원하지 않는 것으로 확인됩니다. (확인일 ${d})` : `한국어 화면 지원 여부는 아직 확인되지 않았습니다(${NEED}).`,
     ok: t.koreanUI !== null && t.koreanUI !== undefined,
   });
@@ -1325,7 +1346,7 @@ function faqFor(t, similar) {
     ok: !!norm(t.price),
   });
   out.push({
-    q: `${t.name}과(와) 비슷한 도구는 무엇인가요?`,
+    q: `${t.name}, 비슷한 도구는 무엇인가요?`,
     a: `같은 ${catOf(t).label} 분야에서는 ${similar.slice(0, 4).map((x) => x.name).join(", ")} 등이 있습니다.`,
     ok: similar.length > 0,
   });
@@ -1503,12 +1524,12 @@ function emitAlternatives() {
     emitPage({
       path, title: `${t.name} 대신 쓸 수 있는 ${c.noun} ${alt.length}가지`,
       description: v ? `${t.name} 외에 같은 ${c.label} 분야에서 쓸 수 있는 도구 ${alt.length}개를 표로 견줍니다. 무료 시작 여부(확인된 ${nf}개), 가장 싼 유료 요금, 한국어 화면을 확인일과 함께 봅니다.`
-        : `${t.name}이(가) 맞지 않을 때 살펴볼 ${c.label} 도구 ${alt.length}가지. 무료 조건과 가장 싼 유료 요금, 한국어 화면 지원을 한 표에 모았습니다.`,
+        : `${t.name} 대신 살펴볼 ${c.label} 도구 ${alt.length}가지. 무료 조건과 가장 싼 유료 요금, 한국어 화면 지원을 한 표에 모았습니다.`,
       ld: itemListOf(`${t.name} 대안`, alt.map((x) => ({ name: x.name, url: U(toolPath(x.id)) }))),
       lastmod: toolsStamp, priority: "0.5",
       crumbs: [["AI 도구", "tools/"], [t.name, toolPath(id)], ["대안", path]],
       body: `<h1>${esc(t.name)} 대신 쓸 수 있는 ${esc(c.noun)} ${alt.length}가지</h1>
-<p class="sum">${esc(t.name)}과(와) 같은 ${esc(c.label)} 분야의 도구를 한 표로 모았습니다. 순서는 데이터 순서일 뿐 우열이 아닙니다.${t.own ? "" : ""} 확인되지 않은 값은 「${NEED}」입니다.</p>
+<p class="sum">${esc(t.name)} 대신 쓸 수 있는 ${esc(c.label)} 분야의 도구를 한 표로 모았습니다. 순서는 데이터 순서일 뿐 우열이 아닙니다.${t.own ? "" : ""} 확인되지 않은 값은 「${NEED}」입니다.</p>
 <p>기준이 되는 ${toolA(t)}: 무료 시작 ${esc(freeLabel(t))} · 가장 싼 유료 요금 ${esc(priceLabel(t))} · 한국어 화면 ${esc(koLabel(t))}</p>
 ${toolTable(alt)}
 ${alt.some((x) => x.own) ? `<p class="note">쿠키드림은 AI 레이더 운영사가 만든 서비스입니다(운영사 서비스).</p>` : ""}
@@ -1536,7 +1557,7 @@ function cmpLines(a, b) {
   if (a.koreanUI === true && b.koreanUI === true) L.push([null, "두 도구 모두 한국어 화면을 지원하는 것으로 확인됩니다."]);
   else if (a.koreanUI === true || b.koreanUI === true) {
     const k = a.koreanUI === true ? a : b, o = k === a ? b : a;
-    L.push([k.name, `한국어 화면이 편한 경우 — 한국어 화면 지원이 확인된 쪽은 ${k.name}입니다. ${o.name}은(는) ${o.koreanUI === false ? "미지원으로 확인됩니다" : "지원 여부가 확인 전입니다"}.`]);
+    L.push([k.name, `한국어 화면이 편한 경우 — 한국어 화면 지원이 확인된 쪽은 ${k.name}입니다. ${o.name}의 한국어 화면 지원 여부는 ${o.koreanUI === false ? "미지원으로 확인됩니다" : "아직 확인 전입니다"}.`]);
   }
   if (a.priceMonthly != null && b.priceMonthly != null) {
     if (a.priceCurrency === b.priceCurrency && a.priceMonthly !== b.priceMonthly) {
@@ -1546,7 +1567,7 @@ function cmpLines(a, b) {
     else L.push([null, `가장 싼 유료 요금은 두 도구가 ${norm(a.price)}로 같습니다. 포함된 한도와 기능이 같은지는 따로 확인하세요.`]);
   } else if (a.priceMonthly != null || b.priceMonthly != null) {
     const p = a.priceMonthly != null ? a : b, o = p === a ? b : a;
-    L.push([null, `가장 싼 유료 요금이 확인된 쪽은 ${p.name}(${norm(p.price)})이고, ${o.name}은(는) ${NEED}입니다.`]);
+    L.push([null, `가장 싼 유료 요금이 확인된 쪽은 ${p.name}(${norm(p.price)})이고, ${o.name}의 요금은 ${NEED}입니다.`]);
   }
   if (L.length < 2) L.push([null, `요금제 이름과 한도는 수시로 바뀝니다. 결정 전에 두 도구의 공식 요금 페이지를 직접 확인하세요.`]);
   return L;
@@ -1558,7 +1579,7 @@ function emitCompare() {
     const sameCat = a.category === b.category;
     const lines = cmpLines(a, b);
     const v = variant(a.id + b.id, 3);
-    const title = v === 0 ? `${a.name} vs ${b.name} — 요금·무료 조건 비교` : v === 1 ? `${a.name} · ${b.name} 비교: 무료 시작과 가격 차이` : `${a.name}과(와) ${b.name}, 무엇이 다를까 — 요금 비교`;
+    const title = v === 0 ? `${a.name} vs ${b.name} — 요금·무료 조건 비교` : v === 1 ? `${a.name} · ${b.name} 비교: 무료 시작과 가격 차이` : `${a.name} · ${b.name}, 무엇이 다를까 — 요금 비교`;
     const facts = [`무료 시작 ${a.name} ${freeLabel(a)} / ${b.name} ${freeLabel(b)}`, `가장 싼 유료 요금 ${priceLabel(a)} / ${priceLabel(b)}`].join(", ");
     const description = v === 0 ? `${a.name}와 ${b.name}를 확인된 데이터로 견줍니다. ${facts}. 우열을 가리지 않고 사실만 정리했습니다.`
       : v === 1 ? `${facts}. ${sameCat ? catOf(a).label + " 분야의" : "서로 다른 분야의"} 두 도구를 한국어 화면 지원 여부와 함께 비교합니다.`
@@ -1571,7 +1592,7 @@ function emitCompare() {
       lastmod: [checkedOf(a), checkedOf(b)].sort().pop(), priority: "0.5",
       crumbs: [["1:1 비교", "compare/"], [`${a.name} vs ${b.name}`, path]],
       body: `<h1>${esc(a.name)} vs ${esc(b.name)}</h1>
-<p class="sum">${esc(a.name)}과(와) ${esc(b.name)}의 무료 시작 여부, 가장 싼 유료 요금, 한국어 화면 지원을 확인된 데이터로 견주었습니다. 어느 쪽이 더 낫다고 판단하지 않으며, 확인되지 않은 값은 「${NEED}」입니다.</p>
+<p class="sum">${esc(a.name)} · ${esc(b.name)} 두 도구의 무료 시작 여부, 가장 싼 유료 요금, 한국어 화면 지원을 확인된 데이터로 견주었습니다. 어느 쪽이 더 낫다고 판단하지 않으며, 확인되지 않은 값은 「${NEED}」입니다.</p>
 <div class="tw"><table><thead><tr><th scope="col">항목</th><th scope="col">${toolA(a)}</th><th scope="col">${toolA(b)}</th></tr></thead><tbody>
 ${row("분야", esc(catOf(a).label), esc(catOf(b).label))}
 ${row("설명", esc(norm(a.desc)), esc(norm(b.desc)))}
