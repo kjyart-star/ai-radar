@@ -1,29 +1,117 @@
 {
- "generated": "2026-12-22T04:03:01.329Z",
+ "generated": "2026-12-23T03:30:31.132Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+   "url": "https://news.ycombinator.com/item?id=51016411",
+   "date": "2026-12-23T00:28:03.000Z",
+   "source": "Hacker News",
+   "points": 200,
+   "comments": 22,
+   "summary": ""
+  },
+  {
+   "title": "Making AI represent knowledge more accurately using less space",
+   "url": "https://arxiv.org/abs/2612.32595",
+   "date": "2026-12-22T21:20:14.000Z",
+   "source": "Hacker News",
+   "points": 63,
+   "comments": 9,
+   "summary": ""
+  },
+  {
+   "title": "AI is worse for the climate than previously known",
+   "url": "https://skepticalscience.com/ai-worse-for-climate.html",
+   "date": "2026-12-22T21:02:33.000Z",
+   "source": "Hacker News",
+   "points": 223,
+   "comments": 150,
+   "summary": ""
+  },
+  {
+   "title": "I do not consent to be governed by AI corporations",
+   "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
+   "date": "2026-12-22T19:28:08.000Z",
+   "source": "Hacker News",
+   "points": 411,
+   "comments": 196,
+   "summary": ""
+  },
+  {
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "url": "https://mistral.ai/news/mistral-discovery/",
+   "date": "2026-12-22T15:58:09.000Z",
+   "source": "Hacker News",
+   "points": 1340,
+   "comments": 271,
+   "summary": ""
+  },
+  {
+   "title": "US hospitals are pushing AI. Nurses say it makes everything worse",
+   "url": "https://www.theguardian.com/technology/2026/dec/22/hospitals-ai-nurses-concerns",
+   "date": "2026-12-22T15:33:22.000Z",
+   "source": "Hacker News",
+   "points": 84,
+   "comments": 109,
+   "summary": ""
+  },
+  {
+   "title": "Please Stop Talking to Me with AI",
+   "url": "https://www.404media.co/please-stop-talking-to-me-with-ai/",
+   "date": "2026-12-22T14:13:17.000Z",
+   "source": "Hacker News",
+   "points": 76,
+   "comments": 31,
+   "summary": ""
+  },
+  {
+   "title": "Does software architecture still matter when AI writes all the code?",
+   "url": "https://rex.mindmeld360.com/blog/does-software-architecture-still-matter-when-ai-writes-all-the-code",
+   "date": "2026-12-22T10:00:52.000Z",
+   "source": "Hacker News",
+   "points": 58,
+   "comments": 96,
+   "summary": ""
+  },
+  {
+   "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+   "url": "https://news.ycombinator.com/item?id=51004044",
+   "date": "2026-12-22T09:36:14.000Z",
+   "source": "Hacker News",
+   "points": 1261,
+   "comments": 560,
+   "summary": ""
+  },
+  {
    "title": "IACR Board Statement on AI and the Future of Open Cryptographic Research",
    "url": "https://iacr.org/policy/ai_statement.html",
    "date": "2026-12-21T22:56:11.000Z",
    "source": "Hacker News",
-   "points": 54,
-   "comments": 11,
-   "summary": "",
-   "titleKo": "AI 및 개방형 암호화 연구의 미래에 대한 IACR 이사회 성명서"
+   "points": 108,
+   "comments": 22,
+   "summary": ""
+  },
+  {
+   "title": "Anthropic Just Exposed the Whole AI Shitshow [video]",
+   "url": "https://www.youtube.com/watch?v=-x8V1sE9WLc",
+   "date": "2026-12-21T20:35:49.000Z",
+   "source": "Hacker News",
+   "points": 53,
+   "comments": 3,
+   "summary": ""
   },
   {
    "title": "Japan favoured by AI models when tested on open-ended cultural questions",
    "url": "https://www.cardiff.ac.uk/news/view/3127077-japan-favoured-by-ai-models-when-tested-on-thousands-of-open-ended-cultural-questions,-study-finds",
    "date": "2026-12-21T16:49:21.000Z",
    "source": "Hacker News",
-   "points": 79,
-   "comments": 107,
-   "summary": "",
-   "titleKo": "개방형 문화 질문을 테스트할 때 AI 모델이 선호하는 국가: 일본"
+   "points": 96,
+   "comments": 139,
+   "summary": ""
   },
   {
    "title": "Epic Games prohibits AI models to train on their content",
@@ -31,59 +119,53 @@
    "date": "2026-12-21T09:38:13.000Z",
    "source": "Hacker News",
    "points": 63,
-   "comments": 64,
-   "summary": "",
-   "titleKo": "Epic Games, AI 모델이 자사 콘텐츠로 학습하는 것을 금지"
+   "comments": 65,
+   "summary": ""
   },
   {
    "title": "EY study finds AI value is lost where work hasn’t been redesigned",
    "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
    "date": "2026-12-21T01:58:31.000Z",
    "source": "Hacker News",
-   "points": 320,
-   "comments": 220,
-   "summary": "",
-   "titleKo": "EY 연구에 따르면 업무 프로세스를 재설계하지 않은 경우 AI의 가치가 상실되는 것으로 나타났습니다."
+   "points": 342,
+   "comments": 223,
+   "summary": ""
   },
   {
    "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
    "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
    "date": "2026-12-21T01:45:19.000Z",
    "source": "Hacker News",
-   "points": 190,
-   "comments": 136,
-   "summary": "",
-   "titleKo": "AI 에이전트가 자체 목표를 추구하기 시작하자 OpenAI가 AI 실험을 중단하다"
+   "points": 192,
+   "comments": 137,
+   "summary": ""
   },
   {
    "title": "Anthropic to block Claude from being used to pretrain new AI models",
    "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
    "date": "2026-12-21T01:30:52.000Z",
    "source": "Hacker News",
-   "points": 564,
-   "comments": 129,
-   "summary": "",
-   "titleKo": "Anthropic, Claude가 새로운 AI 모델의 사전 학습에 사용되는 것을 차단"
+   "points": 568,
+   "comments": 134,
+   "summary": ""
   },
   {
    "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
    "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
    "date": "2026-12-21T00:41:17.000Z",
    "source": "Hacker News",
-   "points": 597,
-   "comments": 218,
-   "summary": "",
-   "titleKo": "앤트로픽의 최종 목표: 법률에 의해 시행되고 암호화로 검증되는 AI 가드레일"
+   "points": 605,
+   "comments": 221,
+   "summary": ""
   },
   {
    "title": "Ask HN: Future of AI?",
    "url": "https://news.ycombinator.com/item?id=50977135",
    "date": "2026-12-20T14:12:38.000Z",
    "source": "Hacker News",
-   "points": 182,
-   "comments": 418,
-   "summary": "",
-   "titleKo": "HN에 질문하기: AI의 미래는?"
+   "points": 184,
+   "comments": 426,
+   "summary": ""
   },
   {
    "title": "Can Archives Remain Open in the Age of AI?",
@@ -92,118 +174,16 @@
    "source": "Hacker News",
    "points": 72,
    "comments": 31,
-   "summary": "",
-   "titleKo": "AI 시대에 기록물 보관소가 계속 운영될 수 있을까요?"
+   "summary": ""
   },
   {
    "title": "Cancel Claude and Keep AI Research Open",
    "url": "https://dumpclaude.com/",
    "date": "2026-12-19T21:29:21.000Z",
    "source": "Hacker News",
-   "points": 289,
+   "points": 290,
    "comments": 65,
-   "summary": "",
-   "titleKo": "Claude를 취소하고 AI 리서치를 계속 열어 두기"
-  },
-  {
-   "title": "Young people fear AI taking their jobs. Mounting evidence suggests they're right",
-   "url": "https://www.reuters.com/business/world-at-work/young-people-fear-ai-is-taking-their-jobs-mounting-evidence-suggests-theyre-2026-12-19/",
-   "date": "2026-12-19T20:04:52.000Z",
-   "source": "Hacker News",
-   "points": 75,
-   "comments": 31,
-   "summary": "",
-   "titleKo": "젊은이들은 AI가 자신의 일자리를 빼앗을까 봐 두려워합니다. 점점 더 많은 증거가 그들이 옳다는 것을 시사합니다."
-  },
-  {
-   "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
-   "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
-   "date": "2026-12-19T17:41:33.000Z",
-   "source": "Hacker News",
-   "points": 90,
-   "comments": 9,
-   "summary": "",
-   "titleKo": "Manifold, AI 기반 공격 방어를 돕기 위해 시케인(Chicane) 오픈 소스 공개"
-  },
-  {
-   "title": "Expanding our safeguards on AI research",
-   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-   "date": "2026-12-19T01:45:19.000Z",
-   "source": "Hacker News",
-   "points": 826,
-   "comments": 826,
-   "summary": "",
-   "titleKo": "AI 연구에 대한 안전 장치 확대"
-  },
-  {
-   "title": "I resigned from Google today. I ran the AI interpretability team for 3 years",
-   "url": "https://twitter.com/NeelNanda5/status/2134011578966216936",
-   "date": "2026-12-18T20:30:37.000Z",
-   "source": "Hacker News",
-   "points": 162,
-   "comments": 252,
-   "summary": "",
-   "titleKo": "오늘 저는 구글에서 사직했습니다. 저는 3년 동안 AI 해석성 팀을 이끌었습니다."
-  },
-  {
-   "title": "Major US retailers pull AI chatbot toys after troubling consumer tests",
-   "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
-   "date": "2026-12-18T18:16:57.000Z",
-   "source": "Hacker News",
-   "points": 122,
-   "comments": 64,
-   "summary": "",
-   "titleKo": "미국 주요 소매업체, 소비자 테스트에서 문제 발생 후 AI 챗봇 장난감 판매 중단"
-  },
-  {
-   "title": "Ask HN: What is the point of LICENCE in the AI age?",
-   "url": "https://news.ycombinator.com/item?id=50954030",
-   "date": "2026-12-18T16:59:32.000Z",
-   "source": "Hacker News",
-   "points": 200,
-   "comments": 277,
-   "summary": "",
-   "titleKo": "HN에 질문하기: AI 시대에 라이선스의 의미는 무엇인가요?"
-  },
-  {
-   "title": "When the U.S. Military Implemented AI, Civilian Deaths Rose",
-   "url": "https://theintercept.com/2026/11/18/ai-strikes-project-maven-civilian-deaths/",
-   "date": "2026-12-18T09:50:47.000Z",
-   "source": "Hacker News",
-   "points": 76,
-   "comments": 43,
-   "summary": "",
-   "titleKo": "미군이 AI를 도입하자 민간인 사망자가 증가했습니다."
-  },
-  {
-   "title": "Lies, damned lies, and AI benchmarks",
-   "url": "https://hamel.dev/blog/posts/benchmarks/",
-   "date": "2026-12-18T08:44:07.000Z",
-   "source": "Hacker News",
-   "points": 551,
-   "comments": 194,
-   "summary": "",
-   "titleKo": "거짓말, 악의적인 거짓말, 그리고 AI 벤치마크"
-  },
-  {
-   "title": "AI companies said the quiet part out loud",
-   "url": "https://coryalthoff.com/essays/ai-companies-finally-said-the-quiet-part-out-loud",
-   "date": "2026-12-17T21:33:07.000Z",
-   "source": "Hacker News",
-   "points": 142,
-   "comments": 224,
-   "summary": "",
-   "titleKo": "AI 기업들이 속으로만 생각하던 것을 입 밖으로 내뱉었습니다."
-  },
-  {
-   "title": "If AI takes all the jobs, what will people do all day?",
-   "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
-   "date": "2026-12-17T13:40:46.000Z",
-   "source": "Hacker News",
-   "points": 185,
-   "comments": 524,
-   "summary": "",
-   "titleKo": "AI가 모든 일자리를 차지한다면 사람들은 하루 종일 무엇을 할까요?"
+   "summary": ""
   }
  ]
 }
