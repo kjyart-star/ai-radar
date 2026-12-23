@@ -2534,7 +2534,7 @@ function fbReady(){ return !!(FB_CONFIG.apiKey && FB_CONFIG.projectId); }
    FB_VAPID_KEY: Firebase 콘솔 > 클라우드 메시징 > 웹 푸시 인증서의 공개 키. 채우면 알림 스위치가 나타난다.
    FB_SUBS_SYNC: true 면 로그인한 사람의 구독 목록(tlSubs)을 계정(subs/{uid})과 동기화한다. */
 var FB_VAPID_KEY = "";
-var FB_SUBS_SYNC = false;
+var FB_SUBS_SYNC = true;
 
 /* ============ 자기 저장소 JSON (같은 출처 — CORS 없음) ============
    Google News·TechCrunch·Reddit·Devpost·힉스필드는 CORS 헤더를 주지 않아 브라우저에서

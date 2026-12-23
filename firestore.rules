@@ -386,6 +386,54 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    /* ---------------- 웹 푸시 알림 토큰 ----------------
+       기기(브라우저)마다 FCM 토큰 하나. 본인만 읽고 쓰고 지웁니다.
+       prefs 는 알림 종류별 켜기·끄기(deadline: 담은 것 마감, subs: 내 구독 갱신·마감).
+       발송은 GitHub Actions 의 관리자 SDK 가 하며 규칙을 우회합니다. */
+    match /pushTokens/{uid}/tokens/{tokenId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.keys()
+                         .hasOnly(['token','ua','createdAt','updatedAt','prefs'])
+                    && request.resource.data.token is string
+                    && request.resource.data.token.size() > 0
+                    && request.resource.data.token.size() <= 4096
+                    && (!('ua' in request.resource.data)
+                        || (request.resource.data.ua is string
+                            && request.resource.data.ua.size() <= 300))
+                    && (!('createdAt' in request.resource.data)
+                        || request.resource.data.createdAt is timestamp)
+                    && (!('updatedAt' in request.resource.data)
+                        || request.resource.data.updatedAt is timestamp)
+                    && (!('prefs' in request.resource.data)
+                        || (request.resource.data.prefs is map
+                            && request.resource.data.prefs.keys().hasOnly(['deadline','subs'])
+                            && (!('deadline' in request.resource.data.prefs)
+                                || request.resource.data.prefs.deadline is bool)
+                            && (!('subs' in request.resource.data.prefs)
+                                || request.resource.data.prefs.subs is bool)));
+    }
+
+    /* ---------------- 내 구독(계정 저장) ----------------
+       index.html 의 localStorage "tlSubs" 목록을 계정에 올려 기기 간 동기화와
+       서버 알림에 씁니다. 본인만 읽고 씁니다. items 는 목록이고 100개 이하,
+       updatedAt 은 병합 기준(밀리초 숫자 — 최신 우선). */
+    match /subs/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.keys().hasOnly(['items','updatedAt'])
+                    && request.resource.data.items is list
+                    && request.resource.data.items.size() <= 100
+                    && request.resource.data.updatedAt is number;
+    }
+
+    /* ---------------- 발송 기록 ----------------
+       같은 날 중복 발송을 막는 기록입니다. 쓰기는 관리자 SDK(규칙 우회)만 하므로
+       클라이언트는 읽기·쓰기 모두 막습니다. */
+    match /pushLog/{id} {
+      allow read, write: if false;
+    }
+
     /* 그 밖의 모든 경로는 막습니다. */
     match /{document=**} {
       allow read, write: if false;
