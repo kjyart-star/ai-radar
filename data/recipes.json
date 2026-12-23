@@ -1,0 +1,73 @@
+{
+  "updatedAt": "2026-12-23",
+  "recipes": [
+    {
+      "id": "shorts-30min",
+      "who": "크리에이터",
+      "time": "30분",
+      "title": "쇼츠 1편을 30분 안에",
+      "steps": [
+        { "tool": "claude", "do": "주제를 주고 30초 분량 대본과 컷 구성을 받는다" },
+        { "tool": "cookiedream", "do": "컷마다 이미지와 영상을 만든다" },
+        { "tool": "vrew", "do": "자막을 자동으로 붙이고 컷을 이어 내보낸다" }
+      ]
+    },
+    {
+      "id": "contest-entry",
+      "who": "공모전 참가자",
+      "time": "반나절",
+      "title": "AI 영상 공모전 출품작 만들기",
+      "steps": [
+        { "tool": "chatgpt", "do": "공모 주제에 맞는 줄거리와 장면 목록을 짠다" },
+        { "tool": "cookiedream", "do": "인물·배경 기준 이미지를 먼저 정하고 장면 영상을 만든다" },
+        { "tool": "suno", "do": "분위기에 맞는 배경음악을 만든다" },
+        { "tool": "capcut", "do": "영상과 음악을 맞춰 편집하고 규격대로 내보낸다" }
+      ]
+    },
+    {
+      "id": "cafe-promo",
+      "who": "소상공인",
+      "time": "1시간",
+      "title": "가게 신메뉴 홍보 세트 만들기",
+      "steps": [
+        { "tool": "claude", "do": "메뉴 특징을 알려 주고 홍보 문구 여러 개를 받는다" },
+        { "tool": "cookiedream", "do": "제품 사진으로 홍보 이미지와 짧은 영상을 만든다" },
+        { "tool": "canva", "do": "문구를 얹어 인스타 게시물과 매장 포스터 크기로 맞춘다" }
+      ]
+    },
+    {
+      "id": "narration-video",
+      "who": "강사·1인 채널",
+      "time": "1시간",
+      "title": "목소리 출연 없이 설명 영상 만들기",
+      "steps": [
+        { "tool": "gemini", "do": "자료를 넣고 설명 대본으로 정리한다" },
+        { "tool": "typecast", "do": "대본을 한국어 내레이션 음성으로 바꾼다" },
+        { "tool": "cookiedream", "do": "설명에 맞는 삽화와 장면 영상을 만든다" },
+        { "tool": "vrew", "do": "음성에 맞춰 자막과 화면을 붙인다" }
+      ]
+    },
+    {
+      "id": "meeting-todo",
+      "who": "직장인",
+      "time": "10분",
+      "title": "긴 자료를 발표 자료로",
+      "steps": [
+        { "tool": "notebooklm", "do": "보고서·회의록을 올리고 핵심만 간추린다" },
+        { "tool": "claude", "do": "간추린 내용을 발표 흐름과 장표별 문장으로 다듬는다" },
+        { "tool": "gamma", "do": "문장을 붙여 넣어 슬라이드 초안을 만든다" }
+      ]
+    },
+    {
+      "id": "landing-page",
+      "who": "예비 창업자",
+      "time": "2시간",
+      "title": "코딩 없이 소개 페이지 열기",
+      "steps": [
+        { "tool": "chatgpt", "do": "서비스 소개 문구와 페이지 구성을 정한다" },
+        { "tool": "cookiedream", "do": "대표 이미지와 소개 영상을 만든다" },
+        { "tool": "lovable", "do": "구성과 문구를 설명해 페이지를 만들고 공개한다" }
+      ]
+    }
+  ]
+}

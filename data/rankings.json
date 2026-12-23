@@ -1,0 +1,249 @@
+{
+  "updatedAt": "2026-12-23",
+  "boards": [
+    {
+      "key": "chat",
+      "label": "대화",
+      "source": "LMArena (CC BY 4.0)",
+      "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "asOf": "2026-12-20",
+      "basis": "사용자 블라인드 선호 투표 기반 종합 점수(스타일 컨트롤 적용)",
+      "unit": "점",
+      "items": [
+        {
+          "rank": 1,
+          "name": "GPT-6.3 Astra (Max)",
+          "org": "openai",
+          "score": 1551.5
+        },
+        {
+          "rank": 2,
+          "name": "Gemini 4 Carbon (High)",
+          "org": "google",
+          "score": 1528.3
+        },
+        {
+          "rank": 3,
+          "name": "Gemini 4 Argon (High)",
+          "org": "google",
+          "score": 1523
+        },
+        {
+          "rank": 4,
+          "name": "Gemini 4 Neon (xHigh)",
+          "org": "google",
+          "score": 1514
+        },
+        {
+          "rank": 5,
+          "name": "Muse Wonder (Max)",
+          "org": "meta",
+          "score": 1513.8
+        },
+        {
+          "rank": 6,
+          "name": "Claude Fable 5.2 (Max)",
+          "org": "anthropic",
+          "score": 1505.9
+        },
+        {
+          "rank": 7,
+          "name": "Claude Fable 5 (High)",
+          "org": "anthropic",
+          "score": 1504.1
+        },
+        {
+          "rank": 8,
+          "name": "Claude Opus 5.5 (High)",
+          "org": "anthropic",
+          "score": 1503.4
+        }
+      ]
+    },
+    {
+      "key": "image",
+      "label": "이미지",
+      "source": "LMArena (CC BY 4.0)",
+      "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "asOf": "2026-12-16",
+      "basis": "텍스트→이미지 블라인드 선호 투표 종합 점수",
+      "unit": "점",
+      "items": [
+        {
+          "rank": 1,
+          "name": "GPT-Image-2.5 Sunburst",
+          "org": "openai",
+          "score": 1428.5
+        },
+        {
+          "rank": 2,
+          "name": "GPT-Image-2.6 Sunburst (Medium)",
+          "org": "openai",
+          "score": 1415.4
+        },
+        {
+          "rank": 3,
+          "name": "GPT-Image-2.5 Flare",
+          "org": "openai",
+          "score": 1399.2
+        },
+        {
+          "rank": 4,
+          "name": "GPT-Image-2 (Medium)",
+          "org": "openai",
+          "score": 1380.3
+        },
+        {
+          "rank": 5,
+          "name": "MAI-Image-2.7",
+          "org": "microsoft-ai",
+          "score": 1377.5
+        },
+        {
+          "rank": 6,
+          "name": "GPT-Image-2.6 Flare (Medium)",
+          "org": "openai",
+          "score": 1375.8
+        },
+        {
+          "rank": 7,
+          "name": "Muse Image 2",
+          "org": "meta",
+          "score": 1367.5
+        },
+        {
+          "rank": 8,
+          "name": "Gemini Nano Banana 3",
+          "org": "google",
+          "score": 1340.9
+        }
+      ]
+    },
+    {
+      "key": "video",
+      "label": "영상",
+      "source": "LMArena (CC BY 4.0)",
+      "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "asOf": "2026-12-21",
+      "basis": "텍스트→영상 블라인드 선호 투표 종합 점수",
+      "unit": "점",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Muse Video 2",
+          "org": "meta",
+          "score": 1611.7
+        },
+        {
+          "rank": 2,
+          "name": "Gemini Omni 1.2 Flash",
+          "org": "google",
+          "score": 1539
+        },
+        {
+          "rank": 3,
+          "name": "Gemini Omni 1.1 Flash",
+          "org": "google",
+          "score": 1513.2
+        },
+        {
+          "rank": 4,
+          "name": "Gemini Omni Flash",
+          "org": "google",
+          "score": 1511.1
+        },
+        {
+          "rank": 5,
+          "name": "kling-4.0-20261103",
+          "org": "kling",
+          "score": 1506.6
+        },
+        {
+          "rank": 6,
+          "name": "Grok Imagine Video 1.5",
+          "org": "xai",
+          "score": 1487.4
+        },
+        {
+          "rank": 7,
+          "name": "Dreamina Seedance 2.5 (720p)",
+          "org": "bytedance",
+          "score": 1486.8
+        },
+        {
+          "rank": 8,
+          "name": "Dreamina Seedance 2.0 (720p)",
+          "org": "bytedance",
+          "score": 1479.4
+        }
+      ]
+    },
+    {
+      "key": "opensource",
+      "label": "오픈소스",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/search?q=topic%3Allm&s=stars&type=repositories",
+      "asOf": "2026-12-23",
+      "basis": "AI 관련 토픽 저장소의 GitHub 스타 수 순위",
+      "unit": "스타",
+      "items": [
+        {
+          "rank": 1,
+          "name": "morluto/rea",
+          "org": "morluto",
+          "score": 508034,
+          "url": "https://github.com/morluto/rea"
+        },
+        {
+          "rank": 2,
+          "name": "openclaw/openclaw",
+          "org": "openclaw",
+          "score": 396636,
+          "url": "https://github.com/openclaw/openclaw"
+        },
+        {
+          "rank": 3,
+          "name": "obra/superpowers",
+          "org": "obra",
+          "score": 342434,
+          "url": "https://github.com/obra/superpowers"
+        },
+        {
+          "rank": 4,
+          "name": "affaan-m/ECC",
+          "org": "affaan-m",
+          "score": 326958,
+          "url": "https://github.com/affaan-m/ECC"
+        },
+        {
+          "rank": 5,
+          "name": "deepseek-ai/deepseek-harness",
+          "org": "deepseek-ai",
+          "score": 298904,
+          "url": "https://github.com/deepseek-ai/deepseek-harness"
+        },
+        {
+          "rank": 6,
+          "name": "NousResearch/hermes-agent",
+          "org": "NousResearch",
+          "score": 275539,
+          "url": "https://github.com/NousResearch/hermes-agent"
+        },
+        {
+          "rank": 7,
+          "name": "firecrawl/firecrawl",
+          "org": "firecrawl",
+          "score": 223166,
+          "url": "https://github.com/firecrawl/firecrawl"
+        },
+        {
+          "rank": 8,
+          "name": "DietrichGebert/ponytail",
+          "org": "DietrichGebert",
+          "score": 218405,
+          "url": "https://github.com/DietrichGebert/ponytail"
+        }
+      ]
+    }
+  ]
+}
