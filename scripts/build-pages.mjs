@@ -1133,6 +1133,11 @@ const CATS = {
     intro: "여러 서비스를 연결해 반복 업무를 자동으로 처리하게 하는 도구입니다. 연결할 수 있는 서비스 목록과 무료 실행 횟수가 선택의 핵심입니다.",
     tips: ["내가 쓰는 서비스를 연결할 수 있는지 먼저 확인하세요.", "무료 플랜의 월 실행 횟수와 자동화 개수 제한을 보세요.", "처음에는 한 가지 반복 업무만 자동화해 보며 감을 잡는 것이 안전합니다."],
   },
+  "로컬 AI": {
+    slug: "local", label: "로컬 AI", noun: "로컬 AI",
+    intro: "내 컴퓨터에 설치해 인터넷 없이도 돌리는 AI 도구와 공개 모델입니다. 입력한 내용이 밖으로 나가지 않고 사용량 제한이 없는 대신, 컴퓨터 사양(특히 그래픽카드 메모리)이 쓸 수 있는 모델의 크기를 정합니다.",
+    tips: ["내 그래픽카드 메모리와 저장 공간으로 돌릴 수 있는 모델 크기부터 확인하세요.", "모델마다 라이선스가 달라 상업적으로 쓸 수 있는지 공식 페이지에서 확인하세요.", "처음에는 설치가 쉬운 앱형 도구로 시작하고, 익숙해지면 세부 설정이 많은 도구로 옮기세요."],
+  },
 };
 const catOf = (t) => CATS[t.category] || { slug: "etc", label: t.category || "기타", noun: "AI 도구", intro: "", tips: [] };
 const CAT_LIST = Object.values(CATS);
@@ -1642,7 +1647,7 @@ ${BOARDS.map(
   (b) => `<h2 id="${esc(b.key)}">${esc(b.label)} 순위 (기준일 ${esc(b.asOf)})</h2>
 <p class="src">기준: ${esc(b.basis)} · 출처: ${httpUrl(b.sourceUrl) ? `<a href="${esc(httpUrl(b.sourceUrl))}" target="_blank" rel="nofollow noopener">${esc(b.source)}</a>` : esc(b.source)}</p>
 <div class="tw"><table><thead><tr><th scope="col">순위</th><th scope="col">이름</th><th scope="col">개발사·소유자</th><th scope="col">${esc(b.unit === "스타" ? "GitHub 스타" : "점수")}</th></tr></thead><tbody>
-${(b.items || []).map((it) => `<tr><td class="n">${esc(it.rank)}</td><td>${esc(it.name)}</td><td>${esc(orgName(it.org))}</td><td class="n">${esc(Number(it.score).toLocaleString("en-US"))}${esc(b.unit === "스타" ? "" : b.unit)}</td></tr>`).join("\n")}
+${(b.items || []).map((it) => `<tr><td class="n">${esc(it.rank)}</td><td>${esc(it.name)}</td><td>${esc(orgName(it.org))}</td><td class="n">${esc(Number(it.score).toLocaleString("en-US", b.unit === "점" ? { minimumFractionDigits: 1, maximumFractionDigits: 1 } : {}))}${esc(b.unit === "스타" ? "" : b.unit)}</td></tr>`).join("\n")}
 </tbody></table></div>`
 ).join("\n")}
 <p class="note">LMArena 데이터는 CC BY 4.0 라이선스로 공개된 자료를 가공해 옮긴 것이며, 원본은 위 출처 링크에서 볼 수 있습니다. 순위는 수집 시점에 따라 바뀝니다.</p>

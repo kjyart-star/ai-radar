@@ -1,4 +1,212 @@
 {
   "updatedAt": "2026-12-23",
-  "changes": []
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "invokeai",
+      "name": "InvokeAI",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "swarmui",
+      "name": "SwarmUI",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "stability-matrix",
+      "name": "Stability Matrix",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "pinokio",
+      "name": "Pinokio",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "ollama",
+      "name": "Ollama",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "jan",
+      "name": "Jan",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "anythingllm",
+      "name": "AnythingLLM",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "text-generation-webui",
+      "name": "text-generation-webui",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "koboldcpp",
+      "name": "KoboldCpp",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "localai",
+      "name": "LocalAI",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "vllm",
+      "name": "vLLM",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "msty",
+      "name": "Msty",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "whisper-cpp",
+      "name": "whisper.cpp",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "gemma",
+      "name": "Gemma",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "qwen-open",
+      "name": "Qwen 공개 모델",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "mistral-open",
+      "name": "Mistral 공개 모델",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "deepseek-open",
+      "name": "DeepSeek 공개 모델",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "flux",
+      "name": "FLUX",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    },
+    {
+      "date": "2026-12-23",
+      "id": "stable-diffusion",
+      "name": "Stable Diffusion",
+      "field": "tool",
+      "before": null,
+      "after": "추가",
+      "type": "added"
+    }
+  ]
 }

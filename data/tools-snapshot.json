@@ -800,6 +800,190 @@
       "freeStart": null,
       "freeNote": null,
       "koreanUI": null
+    },
+    "comfyui": {
+      "name": "ComfyUI",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": true
+    },
+    "invokeai": {
+      "name": "InvokeAI",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행(커뮤니티 에디션)",
+      "koreanUI": null
+    },
+    "swarmui": {
+      "name": "SwarmUI",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": null
+    },
+    "stability-matrix": {
+      "name": "Stability Matrix",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": null
+    },
+    "pinokio": {
+      "name": "Pinokio",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": null
+    },
+    "ollama": {
+      "name": "Ollama",
+      "price": "월 $20",
+      "priceMonthly": 20,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행(클라우드 모델은 유료)",
+      "koreanUI": null
+    },
+    "lm-studio": {
+      "name": "LM Studio",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": "내 컴퓨터에서 실행",
+      "koreanUI": null
+    },
+    "jan": {
+      "name": "Jan",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": true
+    },
+    "open-webui": {
+      "name": "Open WebUI",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": true
+    },
+    "anythingllm": {
+      "name": "AnythingLLM",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": true
+    },
+    "llama-cpp": {
+      "name": "llama.cpp",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": null
+    },
+    "text-generation-webui": {
+      "name": "text-generation-webui",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": null
+    },
+    "koboldcpp": {
+      "name": "KoboldCpp",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": null
+    },
+    "localai": {
+      "name": "LocalAI",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": null
+    },
+    "vllm": {
+      "name": "vLLM",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행(GPU 서버용)",
+      "koreanUI": null
+    },
+    "msty": {
+      "name": "Msty",
+      "price": "연 $149",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "개인·비상업 용도 무료",
+      "koreanUI": null
+    },
+    "whisper-cpp": {
+      "name": "whisper.cpp",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "오픈소스, 내 컴퓨터에서 무료 실행",
+      "koreanUI": null
+    },
+    "gemma": {
+      "name": "Gemma",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "공개 모델, 이용 조건은 모델별 확인",
+      "koreanUI": null
+    },
+    "qwen-open": {
+      "name": "Qwen 공개 모델",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "공개 모델, 이용 조건은 모델별 확인",
+      "koreanUI": null
+    },
+    "mistral-open": {
+      "name": "Mistral 공개 모델",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "공개 모델, 이용 조건은 모델별 확인",
+      "koreanUI": null
+    },
+    "deepseek-open": {
+      "name": "DeepSeek 공개 모델",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "공개 모델, 이용 조건은 모델별 확인",
+      "koreanUI": null
+    },
+    "flux": {
+      "name": "FLUX",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "공개 모델, 상업 이용 조건은 모델별 확인",
+      "koreanUI": null
+    },
+    "stable-diffusion": {
+      "name": "Stable Diffusion",
+      "price": "무료",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "공개 모델, 연 매출 $1M 미만은 무료",
+      "koreanUI": null
     }
   }
 }
