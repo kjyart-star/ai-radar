@@ -232,6 +232,81 @@ function mergeGroup(fresh, old, cap) {
   return out.slice(0, cap);
 }
 
+/* ---------- 죽은 영상 정리 ----------
+ * 병합은 videoId 로 기존 목록을 합치므로, 한번 들어온 영상은 유튜브에서 지워져도 남는다.
+ * 저장 직전에 각 영상이 살아 있는지 oembed 로 확인해 지운다.
+ *   - oembed 200                → 살아 있음(유지)
+ *   - oembed 401·403·404         → 삭제·비공개·임베드 불가(제거)
+ *   - 그 밖(네트워크·타임아웃·429·5xx) → 판정 불가(유지). 썸네일이 404 일 때만 제거.
+ * 안전장치: 검사 대상의 절반 이상이 제거로 나오면 차단(IP 막힘 등)으로 보고 이번 회차는 아무것도 지우지 않는다.
+ */
+const CHECK_CONC = 5;        /* 동시 요청 수 */
+const CHECK_TIMEOUT = 8000;  /* 요청마다 타임아웃 */
+
+async function probeStatus(url, method) {
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), CHECK_TIMEOUT);
+  try {
+    const r = await fetch(url, { method: method, redirect: "follow", signal: ac.signal, headers: { "user-agent": UA } });
+    return r.status;
+  } catch (e) {
+    return 0;                  /* 0 = 판정 불가 */
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function verdict(videoId) {
+  const oe = await probeStatus("https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=" + videoId + "&format=json", "GET");
+  if (oe === 200) return "alive";
+  if (oe === 401 || oe === 403 || oe === 404) return "dead";
+  const th = await probeStatus("https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg", "HEAD");
+  return th === 404 ? "dead" : "unknown";
+}
+
+async function pruneGroups(groups) {
+  const ids = [];
+  const seen = new Set();
+  for (const g of ["news", "vibe"]) {
+    for (const it of groups[g] || []) {
+      if (it && it.videoId && !seen.has(it.videoId)) { seen.add(it.videoId); ids.push(it.videoId); }
+    }
+  }
+  if (!ids.length) return groups;
+
+  const results = new Array(ids.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(CHECK_CONC, ids.length) }, async () => {
+    while (next < ids.length) {
+      const k = next++;
+      results[k] = await verdict(ids[k]);
+    }
+  }));
+
+  const dead = new Set(ids.filter((_, k) => results[k] === "dead"));
+  const unknown = results.filter((v) => v === "unknown").length;
+  log("  · 생존 검사: " + ids.length + "개 · 살아 있음 " + results.filter((v) => v === "alive").length
+    + " · 제거 대상 " + dead.size + " · 판정 불가(유지) " + unknown);
+
+  if (!dead.size) return groups;
+  if (dead.size * 2 >= ids.length) {
+    log("  ! 안전장치: 검사 " + ids.length + "개 중 " + dead.size + "개가 제거 판정 — 차단으로 보고 이번 회차는 아무것도 지우지 않는다");
+    return groups;
+  }
+
+  const removed = [];
+  const keep = (g) => (groups[g] || []).filter((it) => {
+    if (!it || !dead.has(it.videoId)) return true;
+    removed.push(it);
+    return false;
+  });
+  const out = { news: keep("news"), vibe: keep("vibe") };
+  const uniq = new Map(removed.map((it) => [it.videoId, it]));
+  for (const it of uniq.values()) log("    - 제거 " + it.videoId + " · " + it.title);
+  log("  ✂ 죽은 영상 " + uniq.size + "개 제거");
+  return out;
+}
+
 /* ---------- main ---------- */
 
 async function main() {
@@ -241,10 +316,19 @@ async function main() {
   const mNews = mergeGroup(news, old.news, NEWS_CAP);
   const mVibe = mergeGroup(vibe, old.vibe, VIBE_CAP);
   log("  · 병합: news " + news.length + "→" + mNews.length + " · vibe " + vibe.length + "→" + mVibe.length);
-  save("youtube.json", { generated: NOW, news: mNews, vibe: mVibe }, mNews.length + mVibe.length);
+  const pruned = await pruneGroups({ news: mNews, vibe: mVibe });
+  save("youtube.json", { generated: NOW, news: pruned.news, vibe: pruned.vibe }, pruned.news.length + pruned.vibe.length);
 }
 
-main().catch((e) => {
+/* node scripts/collect-youtube.mjs prune — 수집 없이 기존 youtube.json 의 죽은 영상만 정리한다 */
+async function pruneOnly() {
+  const old = readExisting();
+  log("[prune] 기존 목록 검사: news " + (old.news || []).length + " · vibe " + (old.vibe || []).length);
+  const pruned = await pruneGroups({ news: old.news || [], vibe: old.vibe || [] });
+  save("youtube.json", { generated: NOW, news: pruned.news, vibe: pruned.vibe }, pruned.news.length + pruned.vibe.length);
+}
+
+(process.argv[2] === "prune" ? pruneOnly() : main()).catch((e) => {
   log("치명적 오류:", e);
   process.exit(1);
 });

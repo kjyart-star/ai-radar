@@ -1,0 +1,805 @@
+{
+  "updatedAt": "2026-12-23",
+  "tools": {
+    "cookiedream": {
+      "name": "쿠키드림",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": true
+    },
+    "runway": {
+      "name": "Runway",
+      "price": "월 $15",
+      "priceMonthly": 15,
+      "freeStart": true,
+      "freeNote": "한 번 지급되는 125 크레딧",
+      "koreanUI": null
+    },
+    "kling": {
+      "name": "Kling AI",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "luma": {
+      "name": "Luma Dream Machine",
+      "price": "월 $30",
+      "priceMonthly": 30,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "pika": {
+      "name": "Pika",
+      "price": "월 $10",
+      "priceMonthly": 10,
+      "freeStart": true,
+      "freeNote": "무료 요금제 있음, 크레딧 추가 구매 가능",
+      "koreanUI": null
+    },
+    "hailuo": {
+      "name": "Hailuo AI",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "google-flow": {
+      "name": "Google Flow",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "higgsfield": {
+      "name": "Higgsfield",
+      "price": "월 $19 (Starter)",
+      "priceMonthly": 19,
+      "freeStart": false,
+      "freeNote": "무료 플랜은 월 0 크레딧(선택 모델만, 동시 생성 1개)",
+      "koreanUI": null
+    },
+    "vrew": {
+      "name": "Vrew",
+      "price": "월 $9.92 (연간 결제 환산)",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "월 200 크레딧(영구 무료)",
+      "koreanUI": true
+    },
+    "capcut": {
+      "name": "CapCut",
+      "price": "월 25,000원",
+      "priceMonthly": 25000,
+      "freeStart": true,
+      "freeNote": "기본 편집 도구와 무료 템플릿",
+      "koreanUI": null
+    },
+    "vidu": {
+      "name": "Vidu",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "synthesia": {
+      "name": "Synthesia",
+      "price": "월 $19 (Starter)",
+      "priceMonthly": 19,
+      "freeStart": true,
+      "freeNote": "월 500 크레딧(워터마크 포함)",
+      "koreanUI": null
+    },
+    "heygen": {
+      "name": "HeyGen",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "월 3개 영상(워터마크 포함)",
+      "koreanUI": null
+    },
+    "invideo": {
+      "name": "invideo AI",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "descript": {
+      "name": "Descript",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "pixverse": {
+      "name": "PixVerse",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": true
+    },
+    "opus-clip": {
+      "name": "OpusClip",
+      "price": "월 $15 (Starter, 월 결제)",
+      "priceMonthly": 15,
+      "freeStart": true,
+      "freeNote": "월 60 크레딧(영구 무료)",
+      "koreanUI": null
+    },
+    "d-id": {
+      "name": "D-ID",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "midjourney": {
+      "name": "Midjourney",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "leonardo": {
+      "name": "Leonardo.Ai",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "하루 150 토큰(미사용분 이월 불가)",
+      "koreanUI": null
+    },
+    "ideogram": {
+      "name": "Ideogram",
+      "price": "월 $20",
+      "priceMonthly": 20,
+      "freeStart": false,
+      "freeNote": "무료 요금제 없음(구독 또는 크레딧 구매)",
+      "koreanUI": null
+    },
+    "firefly": {
+      "name": "Adobe Firefly",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "하루 생성 횟수 제한의 무료 이용",
+      "koreanUI": null
+    },
+    "krea": {
+      "name": "Krea",
+      "price": "월 $9",
+      "priceMonthly": 9,
+      "freeStart": true,
+      "freeNote": "매일 100 컴퓨트 유닛 지급",
+      "koreanUI": null
+    },
+    "canva": {
+      "name": "Canva",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "freepik": {
+      "name": "Freepik",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "recraft": {
+      "name": "Recraft",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료 플랜 이미지는 상업 이용 불가(Recraft 소유, 공개 갤러리 게시)",
+      "koreanUI": null
+    },
+    "tensor-art": {
+      "name": "Tensor.Art",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "civitai": {
+      "name": "Civitai",
+      "price": "월 $10 (Bronze)",
+      "priceMonthly": 10,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "magnific": {
+      "name": "Magnific",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "photoroom": {
+      "name": "Photoroom",
+      "price": "월 $7.50 (Pro, 연간 결제 환산)",
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "clipdrop": {
+      "name": "Clipdrop",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료 플랜(도구별 24시간당 횟수 제한)",
+      "koreanUI": null
+    },
+    "nightcafe": {
+      "name": "NightCafe",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "로그인하면 매일 5 크레딧 지급",
+      "koreanUI": null
+    },
+    "fotor": {
+      "name": "Fotor",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "Basic 플랜 영구 무료(크레딧 제한)",
+      "koreanUI": null
+    },
+    "pixlr": {
+      "name": "Pixlr",
+      "price": "월 $2.49 (Plus)",
+      "priceMonthly": 2.49,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "chatgpt": {
+      "name": "ChatGPT",
+      "price": "월 13,000원 (Go)",
+      "priceMonthly": 13000,
+      "freeStart": true,
+      "freeNote": "무료 이용 가능(기능별 사용 한도 있음)",
+      "koreanUI": true
+    },
+    "claude": {
+      "name": "Claude",
+      "price": "월 $20 (연간 결제 시 월 $17)",
+      "priceMonthly": 20,
+      "freeStart": true,
+      "freeNote": "무료 이용 가능(5시간·주간 사용 한도 있음)",
+      "koreanUI": null
+    },
+    "gemini": {
+      "name": "Gemini",
+      "price": "월 7,500원 (Google AI Plus)",
+      "priceMonthly": 7500,
+      "freeStart": true,
+      "freeNote": "무료 이용 가능(이미지 생성·딥 리서치 일부 포함)",
+      "koreanUI": true
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료 플랜: 기본 검색 사실상 무제한, 고급 검색 하루 3회",
+      "koreanUI": null
+    },
+    "copilot": {
+      "name": "Microsoft Copilot",
+      "price": "월 $9.99 (Microsoft 365 Personal, Copilot 포함)",
+      "priceMonthly": 9.99,
+      "freeStart": true,
+      "freeNote": "제한된 무료 버전(이용 가능 용량·한도 내)",
+      "koreanUI": null
+    },
+    "wrtn": {
+      "name": "뤼튼",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": true
+    },
+    "grok": {
+      "name": "Grok",
+      "price": "월 $8 (Plus)",
+      "priceMonthly": 8,
+      "freeStart": true,
+      "freeNote": "무료($0): Grok 채팅·Grok Build 제한적 이용",
+      "koreanUI": null
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "mistral-le-chat": {
+      "name": "Le Chat",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "poe": {
+      "name": "Poe",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "genspark": {
+      "name": "Genspark",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "kimi": {
+      "name": "Kimi",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "qwen": {
+      "name": "Qwen Chat",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "you-com": {
+      "name": "You.com",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs",
+      "price": "월 $6 (첫 달 $1)",
+      "priceMonthly": 6,
+      "freeStart": true,
+      "freeNote": "월 10,000 크레딧(이미지 생성은 하루 3회)",
+      "koreanUI": null
+    },
+    "suno": {
+      "name": "Suno",
+      "price": "월 $10",
+      "priceMonthly": 10,
+      "freeStart": true,
+      "freeNote": "매일 50 크레딧 지급",
+      "koreanUI": null
+    },
+    "udio": {
+      "name": "Udio",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "typecast": {
+      "name": "Typecast",
+      "price": "월 9,900원 (베이직)",
+      "priceMonthly": 9900,
+      "freeStart": true,
+      "freeNote": "최초 다운로드 크레딧 3,000(1회성), 상업 이용 불가",
+      "koreanUI": true
+    },
+    "mureka": {
+      "name": "Mureka",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "매일 50 Gold(기본 모델로 하루 최대 4곡, 당일 소멸)",
+      "koreanUI": null
+    },
+    "clova-dubbing": {
+      "name": "클로바 더빙",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": true
+    },
+    "clova-note": {
+      "name": "클로바노트",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": true
+    },
+    "daglo": {
+      "name": "다글로",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "월 1,000 크레딧(무료 플랜)",
+      "koreanUI": true
+    },
+    "murf": {
+      "name": "Murf",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료 플랜 있음(신용카드 불필요)",
+      "koreanUI": null
+    },
+    "speechify": {
+      "name": "Speechify",
+      "price": "월 $11.58 (Premium, 연간 결제 환산)",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료: 표준 음성 10종, 1.5배속까지",
+      "koreanUI": null
+    },
+    "soundraw": {
+      "name": "SOUNDRAW",
+      "price": "월 8,250원 (Creator, 연간 결제 환산)",
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "moises": {
+      "name": "Moises",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "cursor": {
+      "name": "Cursor",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "github-copilot": {
+      "name": "GitHub Copilot",
+      "price": "월 $10 (Pro)",
+      "priceMonthly": 10,
+      "freeStart": true,
+      "freeNote": "월 2,000회 자동 완성 등 무료 이용",
+      "koreanUI": null
+    },
+    "claude-code": {
+      "name": "Claude Code",
+      "price": "월 $20 (연간 결제 시 월 $17)",
+      "priceMonthly": 20,
+      "freeStart": false,
+      "freeNote": "무료 플랜에는 포함되지 않음(Pro 이상)",
+      "koreanUI": null
+    },
+    "lovable": {
+      "name": "Lovable",
+      "price": "월 $25",
+      "priceMonthly": 25,
+      "freeStart": true,
+      "freeNote": "매일 5 빌드 크레딧(월 최대 30)",
+      "koreanUI": null
+    },
+    "replit": {
+      "name": "Replit",
+      "price": "월 $20",
+      "priceMonthly": 20,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "v0": {
+      "name": "v0",
+      "price": "월 $30",
+      "priceMonthly": 30,
+      "freeStart": true,
+      "freeNote": "하루 7개 메시지 한도",
+      "koreanUI": null
+    },
+    "bolt": {
+      "name": "Bolt",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료 플랜(사용량·호스팅 제한)",
+      "koreanUI": null
+    },
+    "devin": {
+      "name": "Devin",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "base44": {
+      "name": "Base44",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료로 시작 가능(월 크레딧 제한)",
+      "koreanUI": null
+    },
+    "google-ai-studio": {
+      "name": "Google AI Studio",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "warp": {
+      "name": "Warp",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "Start 플랜 월 $0(사용량 과금)",
+      "koreanUI": null
+    },
+    "cline": {
+      "name": "Cline",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "zed": {
+      "name": "Zed",
+      "price": "월 $10 (Pro)",
+      "priceMonthly": 10,
+      "freeStart": true,
+      "freeNote": "Personal 플랜 영구 무료(자체 API 키 사용)",
+      "koreanUI": null
+    },
+    "amazon-q-developer": {
+      "name": "Amazon Q Developer",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "notion": {
+      "name": "Notion AI",
+      "price": "월 14,000원 (Plus, 1인당)",
+      "priceMonthly": 14000,
+      "freeStart": true,
+      "freeNote": "무료 요금제는 AI 체험 크레딧 제한",
+      "koreanUI": true
+    },
+    "gamma": {
+      "name": "Gamma",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "가입 시 400 크레딧(무료 플랜은 갱신 없음)",
+      "koreanUI": null
+    },
+    "notebooklm": {
+      "name": "NotebookLM",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료로 노트북 100개, 노트북당 소스 50개",
+      "koreanUI": null
+    },
+    "deepl": {
+      "name": "DeepL",
+      "price": "월 €7.49 (연간 결제)",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "월 50,000자 번역, 파일 번역 월 1회",
+      "koreanUI": null
+    },
+    "grammarly": {
+      "name": "Grammarly",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료 플랜 있음",
+      "koreanUI": null
+    },
+    "quillbot": {
+      "name": "QuillBot",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "jasper": {
+      "name": "Jasper",
+      "price": "월 $69 (Pro, 월 결제)",
+      "priceMonthly": 69,
+      "freeStart": false,
+      "freeNote": "7일 무료 체험 후 유료",
+      "koreanUI": null
+    },
+    "papago": {
+      "name": "파파고",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": true
+    },
+    "beautiful-ai": {
+      "name": "Beautiful.ai",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": false,
+      "freeNote": "14일 무료 체험(Pro·Team)",
+      "koreanUI": null
+    },
+    "napkin": {
+      "name": "Napkin",
+      "price": "월 $9 (Plus)",
+      "priceMonthly": 9,
+      "freeStart": true,
+      "freeNote": "주 500 AI 크레딧(영구 무료)",
+      "koreanUI": null
+    },
+    "otter": {
+      "name": "Otter",
+      "price": "월 $16.99 (Pro, 월 결제)",
+      "priceMonthly": 16.99,
+      "freeStart": true,
+      "freeNote": "Basic 무료 플랜 있음",
+      "koreanUI": null
+    },
+    "jenni": {
+      "name": "Jenni AI",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "wordtune": {
+      "name": "Wordtune",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "zapier": {
+      "name": "Zapier",
+      "price": "월 $29.99 (연간 결제 시 월 $19.99)",
+      "priceMonthly": 29.99,
+      "freeStart": true,
+      "freeNote": "월 100 작업, 2단계 자동화만 가능",
+      "koreanUI": null
+    },
+    "make": {
+      "name": "Make",
+      "price": "월 $9",
+      "priceMonthly": 9,
+      "freeStart": true,
+      "freeNote": "월 1,000 크레딧, 활성 시나리오 2개",
+      "koreanUI": null
+    },
+    "n8n": {
+      "name": "n8n",
+      "price": "월 €20 (연간 결제, Starter)",
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "직접 설치(Community Edition)로 무료 이용",
+      "koreanUI": null
+    },
+    "ifttt": {
+      "name": "IFTTT",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "pipedream": {
+      "name": "Pipedream",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료 플랜 있음(신용카드 불필요)",
+      "koreanUI": null
+    },
+    "activepieces": {
+      "name": "Activepieces",
+      "price": "월 $20 (Plus, 월 결제)",
+      "priceMonthly": 20,
+      "freeStart": true,
+      "freeNote": "무료 플랜 있음",
+      "koreanUI": null
+    },
+    "lindy": {
+      "name": "Lindy",
+      "price": "월 $49.99 (5,000 크레딧)",
+      "priceMonthly": 49.99,
+      "freeStart": true,
+      "freeNote": "$50 무료 크레딧(7일간 유효)",
+      "koreanUI": null
+    },
+    "gumloop": {
+      "name": "Gumloop",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "dify": {
+      "name": "Dify",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "Sandbox 무료 플랜(월 500회 실행)",
+      "koreanUI": null
+    },
+    "bardeen": {
+      "name": "Bardeen",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료 100 크레딧",
+      "koreanUI": null
+    },
+    "power-automate": {
+      "name": "Power Automate",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "relay-app": {
+      "name": "Relay.app",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "relevance-ai": {
+      "name": "Relevance AI",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    }
+  }
+}

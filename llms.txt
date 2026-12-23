@@ -1,0 +1,41 @@
+# AI 레이더
+
+> AI 레이더(ai-radar.kr)는 AI 영상·생성형 AI 분야의 공모전, 영화제, 정부 지원사업, 업계 브리핑과 AI 도구(100개)의 요금·무료 조건을 모아 보여 주는 한국어 공개 정보 서비스입니다. 운영: 애플시드.
+
+데이터는 매일 자동 수집·갱신됩니다. 도구 요금과 무료 조건은 공식 페이지에서 확인한 값이며 확인일을 함께 적고, 확인되지 않은 값은 「확인 필요」으로 표시합니다. 인용하실 때는 「AI 레이더(ai-radar.kr)」와 해당 페이지 주소를 출처로 밝혀 주세요. 요금·마감은 바뀔 수 있으니 원문에서 다시 확인해야 합니다.
+
+## AI 도구
+- [AI 도구 허브](https://ai-radar.kr/tools/): 100개 도구를 분야별로 정리
+- [대화·검색 AI 도구](https://ai-radar.kr/tools/category/chat/): 대화·검색 분야 도구 목록과 요금 비교표
+- [글쓰기·문서 AI 도구](https://ai-radar.kr/tools/category/writing/): 글쓰기·문서 분야 도구 목록과 요금 비교표
+- [이미지 AI 도구](https://ai-radar.kr/tools/category/image/): 이미지 분야 도구 목록과 요금 비교표
+- [영상 AI 도구](https://ai-radar.kr/tools/category/video/): 영상 분야 도구 목록과 요금 비교표
+- [음성·음악 AI 도구](https://ai-radar.kr/tools/category/audio/): 음성·음악 분야 도구 목록과 요금 비교표
+- [코딩·앱 제작 AI 도구](https://ai-radar.kr/tools/category/coding/): 코딩·앱 제작 분야 도구 목록과 요금 비교표
+- [업무 자동화 AI 도구](https://ai-radar.kr/tools/category/automation/): 업무 자동화 분야 도구 목록과 요금 비교표
+- [무료로 시작할 수 있는 AI 도구](https://ai-radar.kr/tools/free/): 무료 시작이 확인된 도구 49개
+- [한국어 화면을 지원하는 AI 도구](https://ai-radar.kr/tools/korean/): 한국어 화면 지원이 확인된 도구 12개
+- [용도별 추천](https://ai-radar.kr/tools/for/students/): 학생·직장인·영상 크리에이터·소상공인용 무료 AI 도구(주소의 students 자리에 office, creators, small-business)
+- [AI 도구 1:1 비교](https://ai-radar.kr/compare/): 자주 견주는 도구 9쌍의 확인된 정보 비교
+- [요금·무료 조건 변경 기록](https://ai-radar.kr/tools/changes/): 도구 요금과 무료 조건이 바뀐 내용을 날짜별로 자동 기록
+- [구독료 계산기 안내](https://ai-radar.kr/subscriptions/): AI 구독 월·연 합계 계산 방법과 월 요금 확인 도구 표
+
+## 순위·레시피
+- [AI 모델 순위](https://ai-radar.kr/ranking/): 대화·이미지·영상 모델(LMArena, CC BY 4.0)과 오픈소스(GitHub 스타) 순위, 기준일 표기
+- [조합 레시피](https://ai-radar.kr/recipes/): 목적별로 AI 도구를 이어 쓰는 방법 6가지
+
+## 공모전·지원사업·소식
+- [AI 공모전](https://ai-radar.kr/contests/): 국내외 AI 영상·생성형 AI 공모전, 마감 임박 목록 포함
+- [AI 영화제·페스티벌](https://ai-radar.kr/festivals/): 출품 마감과 개최지
+- [정부 지원사업](https://ai-radar.kr/funding/): AI·디지털·데이터 관련 지원사업 공고와 접수 마감
+- [AI 업계 브리핑](https://ai-radar.kr/briefing/): 날짜별 일일 브리핑 아카이브
+- [주간 정리](https://ai-radar.kr/weekly/): 한 주의 브리핑·새 공모전·도구 변경·순위 1위를 자동으로 정리(자동 생성 글)
+
+## 사이트·데이터
+- [AI 레이더 소개](https://ai-radar.kr/about/): 무엇을 하는 사이트인지, 출처·갱신 주기, 운영 주체, 문의
+- [공개 데이터 목록](https://ai-radar.kr/api/index.json): data/*.json 엔드포인트, 필드 설명, 갱신 주기, 출처 표기
+- [전체 텍스트판](https://ai-radar.kr/llms-full.txt): 도구·순위·레시피·마감 임박 항목을 한 파일에 정리
+- [마감 캘린더 구독](https://ai-radar.kr/calendar/): 공모전·영화제·지원사업 마감일 .ics 구독 피드 안내
+- [RSS 브리핑](https://ai-radar.kr/feed.xml): 최근 브리핑 20일치
+- [RSS 마감 임박](https://ai-radar.kr/feed-deadlines.xml): 마감 14일 이내 공모전·지원사업
+- [사이트맵](https://ai-radar.kr/sitemap.xml): 전체 주소 목록

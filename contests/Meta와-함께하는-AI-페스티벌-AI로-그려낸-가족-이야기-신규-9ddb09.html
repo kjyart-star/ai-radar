@@ -19,47 +19,94 @@
 <meta name="twitter:image" content="https://ai-radar.kr/assets/og-cover.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9FBZV3FKFK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9FBZV3FKFK')</script>
-<style>:root{color-scheme:light dark;--bg:#fff;--fg:#16181d;--muted:#5b616e;--line:#e3e5ea;--link:#1a56c4;--card:#f7f8fa;--warn-bg:#fff4e5;--warn-fg:#8a4b00;--warn-line:#f0c48a;--accent:#1a56c4}
-@media (prefers-color-scheme:dark){:root{--bg:#111318;--fg:#e8eaef;--muted:#9aa1b0;--line:#2a2e37;--link:#7fb0ff;--card:#181b21;--warn-bg:#2e2109;--warn-fg:#f6c37a;--warn-line:#5c4415;--accent:#2563eb}}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{color-scheme:dark;--bg:#1a1a1a;--fg:#fff;--muted:#979797;--line:rgba(255,255,255,.08);--link:#fff;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);--radar:#b6ff3f;--warn-bg:rgba(255,143,120,.1);--warn-fg:#ff8f78;--warn-line:rgba(255,143,120,.35)}
 *{box-sizing:border-box}
-body{margin:0;padding:2rem 1.25rem 4rem;background:var(--bg);color:var(--fg);line-height:1.7;
-font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
-font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:46rem;margin:0 auto}
-h1{font-size:1.6rem;line-height:1.35;margin:0 0 .5rem}
-h2{font-size:1.15rem;margin:2.2rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+body{margin:0;padding:0 1.25rem 4rem;background:var(--bg);color:var(--fg);line-height:1.7;
+font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:16px;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+main,.sh-in,.sf-in{max-width:52rem;margin:0 auto}
+main{padding-top:1.6rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .5rem;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:2.2rem 0 .6rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
 h3{font-size:1rem;margin:1.4rem 0 .3rem}
 p{margin:.7rem 0}
-a{color:var(--link)}
+a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--radar)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .lede{color:var(--muted);margin:0 0 1.6rem}
+.sh{padding:1rem 0;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.sh-in{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+.sh .brand{font-weight:800;font-size:1.05rem;text-decoration:none;margin-right:.4rem;letter-spacing:-.01em}
+.sh .brand i{font-style:normal;color:var(--radar)}
+.sh nav{display:flex;flex-wrap:wrap;gap:.35rem}
+.sh nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 .85rem;border-radius:999px;background:var(--card);
+color:#d8d8d8;text-decoration:none;font-size:.88rem}
+.sh nav a:hover{background:var(--card2);color:#fff}
+.sh nav a.on{color:var(--radar)}
+.sf{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+.sf a{color:var(--muted);margin-right:1rem}
+.sf p{margin:.5rem 0}
 dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.45rem 1rem;margin:1.4rem 0;padding:1rem 1.1rem;
-background:var(--card);border:1px solid var(--line);border-radius:10px}
+background:var(--card);border:1px solid var(--line);border-radius:16px}
 dt{color:var(--muted);font-size:.9rem}
 dd{margin:0}
-ul{margin:.6rem 0;padding-left:1.1rem}
+ul,ol{margin:.6rem 0;padding-left:1.2rem}
 li{margin:.5rem 0}
 .src{color:var(--muted);font-size:.88rem}
-.closed{margin:0 0 1.2rem;padding:.85rem 1rem;border:1px solid var(--warn-line);border-radius:8px;
+.closed{margin:0 0 1.2rem;padding:.85rem 1rem;border:1px solid var(--warn-line);border-radius:14px;
 background:var(--warn-bg);color:var(--warn-fg);line-height:1.6}
 .closed a{color:var(--warn-fg);font-weight:600}
-.go{display:inline-flex;align-items:center;max-width:100%;min-height:44px;margin:1.1rem 0;padding:.55rem 1.15rem;
-border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
-.go.sec{background:var(--card);border-color:var(--line);color:var(--link);font-weight:600}
+.go{display:inline-flex;align-items:center;max-width:100%;min-height:44px;margin:.4rem .5rem .4rem 0;padding:.55rem 1.3rem;
+border:1px solid #fff;border-radius:999px;background:#fff;color:#1a1a1a;text-decoration:none;font-weight:700}
+.go:hover{background:#e9e9e9}
+.go.sec{background:transparent;border-color:rgba(255,255,255,.28);color:#fff;font-weight:600}
+.go.sec:hover{background:var(--card2)}
 .nx-top h2{margin-top:1.2rem}
 .nx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.9rem 0}
-.nx-card{display:block;min-width:0;max-width:100%;padding:.7rem .8rem;border:1px solid var(--line);
-border-radius:10px;background:var(--card);text-decoration:none}
-.nx-card b{display:block;color:var(--link);font-size:.92rem;line-height:1.45}
-.nx-card .dd{display:inline-block;margin-top:.45rem;padding:0 .4rem;border-radius:5px;
-background:var(--warn-bg);color:var(--warn-fg);font-size:.8rem;font-weight:700}
+.nx-card{display:block;min-width:0;max-width:100%;padding:.8rem .9rem;border:1px solid var(--line);
+border-radius:16px;background:var(--card);text-decoration:none}
+.nx-card b{display:block;font-size:.92rem;line-height:1.45}
+.nx-card .dd{display:inline-block;margin-top:.45rem;padding:0 .5rem;border-radius:999px;
+background:rgba(182,255,63,.14);color:var(--radar);font-size:.8rem;font-weight:700}
 .nx-card .mt{display:block;margin-top:.25rem;color:var(--muted);font-size:.8rem}
 nav.back{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
 nav.back a{margin-right:1rem}
-@media (max-width:640px){.nx-grid{grid-template-columns:1fr}}
-@media (max-width:420px){dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:.5rem}}</style>
+.crumb{font-size:.84rem;color:var(--muted);margin:0 0 1rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:#fff}
+.th{display:flex;align-items:center;gap:1rem;margin:0 0 .6rem}
+.th h1{margin:0}
+.lg{width:56px;height:56px;border-radius:14px;background:#fff;object-fit:contain;flex:none}
+.lg.sm{width:36px;height:36px;border-radius:10px}
+.lg.ph{display:inline-flex;align-items:center;justify-content:center;background:var(--card2);color:#fff;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 1rem;padding:0;list-style:none}
+.chips li{margin:0;padding:.1rem .7rem;border-radius:999px;background:var(--card2);font-size:.82rem;color:#e6e6e6}
+.chips li.own{background:rgba(182,255,63,.16);color:var(--radar)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0;padding:0;list-style:none}
+.cards li{margin:0}
+.card{display:flex;gap:.8rem;height:100%;min-width:0;padding:.85rem .95rem;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none}
+.card:hover{background:var(--card2)}
+.card b{display:block;line-height:1.4}
+.card .ds{display:block;color:#cfcfcf;font-size:.88rem;line-height:1.5;margin-top:.15rem}
+.card .mt{display:block;color:var(--muted);font-size:.8rem;margin-top:.3rem;line-height:1.5}
+.tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.9rem}
+th,td{padding:.6rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:.82rem;background:var(--card);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap}
+.tn{display:inline-flex;align-items:center;gap:.5rem}
+.note{padding:.8rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:#cfcfcf;font-size:.9rem}
+.ways{list-style:none;padding:0}
+.ways li{padding:.7rem .95rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+@media (max-width:640px){.nx-grid,.cards{grid-template-columns:1fr}h1{font-size:1.45rem}}
+@media (max-width:420px){dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:.5rem}.lg{width:44px;height:44px}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Meta와 함께하는 AI 페스티벌 – AI로 그려낸 가족 이야기 신규","description":"마감 2026-10-31 · 주최 디지털리터러시협회 · 예체능/미술/음악","url":"https://ai-radar.kr/contests/Meta와-함께하는-AI-페스티벌-AI로-그려낸-가족-이야기-신규-9ddb09.html","endDate":"2026-10-31","organizer":{"@type":"Organization","name":"디지털리터러시협회"},"eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"VirtualLocation","url":"https://www.wevity.com/?c=find\u0026s=1\u0026gbn=view\u0026gp=2\u0026ix=110277"}}</script>
 </head>
 <body>
+<header class="sh"><div class="sh-in"><a class="brand" href="https://ai-radar.kr/">AI <i>레이더</i></a><nav aria-label="주요 메뉴"><a href="https://ai-radar.kr/contests/" class="on">공모전</a><a href="https://ai-radar.kr/festivals/">영화제</a><a href="https://ai-radar.kr/funding/">지원사업</a><a href="https://ai-radar.kr/tools/">AI 도구</a><a href="https://ai-radar.kr/ranking/">순위</a><a href="https://ai-radar.kr/recipes/">레시피</a><a href="https://ai-radar.kr/subscriptions/">구독료 계산기</a><a href="https://ai-radar.kr/briefing/">브리핑</a><a href="https://ai-radar.kr/#board">커뮤니티</a></nav></div></header>
 <main>
 <h1>Meta와 함께하는 AI 페스티벌 – AI로 그려낸 가족 이야기 신규</h1>
 
@@ -86,13 +133,15 @@ nav.back a{margin-right:1rem}
 <p>관심 공고를 담아 두면 '내 계획'에서 마감이 가까운 순으로 봅니다.</p>
 <p><a class="go" href="https://ai-radar.kr/?to=sub">담아서 마감 챙기기 →</a></p>
 <p><a class="go sec" href="https://ai-radar.kr/contests/#ongoing">지금 접수 중인 AI 공모전 155건 보기 →</a></p>
-<p><a href="https://ai-radar.kr/board/">이 공모전 준비하시는 분들과 이야기 나누기 →</a></p>
+<p><a href="https://ai-radar.kr/#board">이 공모전 준비하시는 분들과 이야기 나누기 →</a></p>
 </section>
 <nav class="back">
 <a href="https://ai-radar.kr/contests/">공모전 전체 보기</a>
 <a href="https://ai-radar.kr/#contests">AI 레이더에서 보기</a>
 <a href="https://ai-radar.kr/">AI 레이더 홈</a>
 </nav>
+<p class="src">자료 수집일 2026-12-23 · 출처: 본문의 원문 링크</p>
 </main>
+<footer class="sf"><div class="sf-in"><p><a href="https://ai-radar.kr/">AI 레이더 홈</a><a href="https://ai-radar.kr/#board">커뮤니티</a><a href="https://ai-radar.kr/about/">소개</a><a href="https://ai-radar.kr/calendar/">마감 캘린더</a><a href="https://ai-radar.kr/weekly/">주간 정리</a><a href="https://ai-radar.kr/feed.xml">RSS</a><a href="https://ai-radar.kr/privacy/">개인정보처리방침</a><a href="https://ai-radar.kr/terms/">이용약관</a></p><p>AI 레이더는 공개된 정보를 모아 보여 주는 서비스입니다. 마감·요금은 바뀔 수 있으니 신청 전에 원문에서 다시 확인하세요.</p></div></footer>
 </body>
 </html>

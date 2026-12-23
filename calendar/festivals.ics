@@ -1,0 +1,281 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AI Radar//Deadlines//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:AI 레이더 — 영화제 출품 마감
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:영화제-Berlin-AI-Film-Festival-4a391e@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[영화제] Berlin AI Film Festival 마감
+DESCRIPTION:주최·주관: NewBorn Short Film Agency\n원문: https://film
+ freeway.com/BerlinAIFilmFestival\nAI 레이더: https://ai-radar.kr/festiv
+ als/Berlin-AI-Film-Festival-4a391e.html
+URL:https://filmfreeway.com/BerlinAIFilmFestival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-Global-AI-Music-Video-Awards-GAIMVA-77d85d@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:[영화제] Global AI Music Video Awards (GAIMVA) 마감
+DESCRIPTION:주최·주관: GAIMVA\n원문: https://www.gaimva.com/\nAI 레
+ 이더: https://ai-radar.kr/festivals/Global-AI-Music-Video-Awards-GAIMVA-
+ 77d85d.html
+URL:https://www.gaimva.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-Hollywood-AI-Short-Film-Awards-HASFA-91d0a0@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:[영화제] Hollywood AI Short Film Awards (HASFA) 마감
+DESCRIPTION:주최·주관: HASFA\n원문: https://hollywoodaishortfilmawar
+ ds.com/\nAI 레이더: https://ai-radar.kr/festivals/Hollywood-AI-Short-Fi
+ lm-Awards-HASFA-91d0a0.html
+URL:https://hollywoodaishortfilmawards.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-AI-Film-Festival-LundinStudio-a4cc28@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:[영화제] AI Film Festival (LundinStudio) 마감
+DESCRIPTION:주최·주관: LundinStudio\n원문: https://aifilmfestival.co
+ m.au\nAI 레이더: https://ai-radar.kr/festivals/AI-Film-Festival-LundinS
+ tudio-a4cc28.html
+URL:https://aifilmfestival.com.au
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-Cannes-Film-Awards-AI-Category-b24ff5@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:[영화제] Cannes Film Awards — AI Category 마감
+DESCRIPTION:주최·주관: Cannes Film Awards\n원문: https://cannesfilma
+ wards.com/\nAI 레이더: https://ai-radar.kr/festivals/Cannes-Film-Awards
+ -AI-Category-b24ff5.html
+URL:https://cannesfilmawards.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-Expo-AI-Film-Festival-Dubai-52f99b@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:[영화제] Expo AI Film Festival Dubai 마감
+DESCRIPTION:주최·주관: Expo City Dubai / Dubai Film & TV Commission\nA
+ I 레이더: https://ai-radar.kr/festivals/Expo-AI-Film-Festival-Dubai-52f
+ 99b.html
+URL:https://ai-radar.kr/festivals/Expo-AI-Film-Festival-Dubai-52f99b.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-AI-Cinema-Festival-Québec-City-d81524@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:[영화제] AI Cinema Festival Québec City 마감
+DESCRIPTION:주최·주관: AI Cinema Festival Québec City\n원문: https:
+ //aicinemafestival.com/quebec-city/\nAI 레이더: https://ai-radar.kr/fes
+ tivals/AI-Cinema-Festival-Québec-City-d81524.html
+URL:https://aicinemafestival.com/quebec-city/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-The-Bionic-Awards-AI-Film-Festival-London-4ff3c5@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:[영화제] The Bionic Awards (AI Film Festival London) 마감
+DESCRIPTION:주최·주관: Bionic Awards\n원문: https://bionicawards.com
+ /\nAI 레이더: https://ai-radar.kr/festivals/The-Bionic-Awards-AI-Film-F
+ estival-London-4ff3c5.html
+URL:https://bionicawards.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-AI-Cinema-Festival-of-AI-Filmmaking-Montréal-a44922@ai-radar
+ .kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:[영화제] AI Cinema — Festival of AI Filmmaking\, Montréal 마
+ 감
+DESCRIPTION:주최·주관: AI Cinema\n원문: https://filmfreeway.com/AICi
+ nema\nAI 레이더: https://ai-radar.kr/festivals/AI-Cinema-Festival-of-AI
+ -Filmmaking-Montréal-a44922.html
+URL:https://filmfreeway.com/AICinema
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-월드-AI-필름-페스티벌-WAiFF-88ef86@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:[영화제] 월드 AI 필름 페스티벌 (WAiFF) 마감
+DESCRIPTION:주최·주관: WAIFF 조직위원회\n원문: https://worldaif
+ ilmfestival.com/\nAI 레이더: https://ai-radar.kr/festivals/월드-AI-
+ 필름-페스티벌-WAiFF-88ef86.html
+URL:https://worldaifilmfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-Dasein-AI-Film-Festival-36bf6f@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:[영화제] Dasein AI Film Festival 마감
+DESCRIPTION:주최·주관: Dasein AI Film Festival\n원문: https://dasein
+ aifilmfestival.com/\nAI 레이더: https://ai-radar.kr/festivals/Dasein-AI
+ -Film-Festival-36bf6f.html
+URL:https://daseinaifilmfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-World-AI-Music-Festival-WAIMF-0de123@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:[영화제] World AI Music Festival (WAIMF) 마감
+DESCRIPTION:주최·주관: EuropIA Institute\n원문: https://filmfreeway.
+ com/WorldAIMusicFestival\nAI 레이더: https://ai-radar.kr/festivals/Worl
+ d-AI-Music-Festival-WAIMF-0de123.html
+URL:https://filmfreeway.com/WorldAIMusicFestival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-SEOUL-INTERNATIONAL-AI-Film-Festival-SIAFF-738733@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+SUMMARY:[영화제] SEOUL INTERNATIONAL AI Film Festival (SIAFF) 마감
+DESCRIPTION:주최·주관: SIAFF\n원문: https://filmfreeway.com/SEOULINT
+ ERNATIONALAIFILMFESTIVAL\nAI 레이더: https://ai-radar.kr/festivals/SEOU
+ L-INTERNATIONAL-AI-Film-Festival-SIAFF-738733.html
+URL:https://filmfreeway.com/SEOULINTERNATIONALAIFILMFESTIVAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-MetaMorph-AI-Film-Award-3596e3@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:[영화제] MetaMorph AI Film Award 마감
+DESCRIPTION:주최·주관: MetaMorph AI Film Award\n원문: https://filmfr
+ eeway.com/MetaMorphAIFilmAward\nAI 레이더: https://ai-radar.kr/festival
+ s/MetaMorph-AI-Film-Award-3596e3.html
+URL:https://filmfreeway.com/MetaMorphAIFilmAward
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-Montreal-International-Animation-Film-Festival-ANIMAZE-AI-Ca-
+ 78f8f2@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:[영화제] Montreal International Animation Film Festival - ANIMAZ
+ E (AI Category) 마감
+DESCRIPTION:주최·주관: ANIMAZE\n원문: https://filmfreeway.com/Animaz
+ e\nAI 레이더: https://ai-radar.kr/festivals/Montreal-International-Anim
+ ation-Film-Festival-ANIMAZE-AI-Ca-78f8f2.html
+URL:https://filmfreeway.com/Animaze
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-AI-Cinema-Festival-NYC-a19227@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:[영화제] AI Cinema Festival NYC 마감
+DESCRIPTION:주최·주관: AI Cinema Festival NYC\n원문: https://aicinem
+ afestival.com/nyc\nAI 레이더: https://ai-radar.kr/festivals/AI-Cinema-F
+ estival-NYC-a19227.html
+URL:https://aicinemafestival.com/nyc
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-World-AI-Advertising-Festival-칸-f05b5e@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:[영화제] World AI Advertising Festival (칸) 마감
+DESCRIPTION:주최·주관: World Film Festival in Cannes – Remember The 
+ Future\n원문: https://worldfilmfestivalincannes.com/\nAI 레이더: http
+ s://ai-radar.kr/festivals/World-AI-Advertising-Festival-칸-f05b5e.html
+URL:https://worldfilmfestivalincannes.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-World-AI-Animation-Festival-칸-992756@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:[영화제] World AI Animation Festival (칸) 마감
+DESCRIPTION:주최·주관: World Film Festival in Cannes – Remember The 
+ Future\n원문: https://worldfilmfestivalincannes.com/\nAI 레이더: http
+ s://ai-radar.kr/festivals/World-AI-Animation-Festival-칸-992756.html
+URL:https://worldfilmfestivalincannes.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-World-AI-Documentary-Festival-칸-571aa9@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:[영화제] World AI Documentary Festival (칸) 마감
+DESCRIPTION:주최·주관: World Film Festival in Cannes – Remember The 
+ Future\n원문: https://worldfilmfestivalincannes.com/\nAI 레이더: http
+ s://ai-radar.kr/festivals/World-AI-Documentary-Festival-칸-571aa9.html
+URL:https://worldfilmfestivalincannes.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-World-AI-Metaverse-Festival-칸-cf9b00@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:[영화제] World AI Metaverse Festival (칸) 마감
+DESCRIPTION:주최·주관: World Film Festival in Cannes – Remember The 
+ Future\n원문: https://worldfilmfestivalincannes.com/\nAI 레이더: http
+ s://ai-radar.kr/festivals/World-AI-Metaverse-Festival-칸-cf9b00.html
+URL:https://worldfilmfestivalincannes.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-World-AI-Script-Festival-칸-cdb608@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:[영화제] World AI Script Festival (칸) 마감
+DESCRIPTION:주최·주관: World Film Festival in Cannes – Remember The 
+ Future\n원문: https://worldfilmfestivalincannes.com/\nAI 레이더: http
+ s://ai-radar.kr/festivals/World-AI-Script-Festival-칸-cdb608.html
+URL:https://worldfilmfestivalincannes.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:영화제-World-Film-Festival-in-Cannes-Remember-the-Future-Best-AI-Fi-
+ c206ea@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:[영화제] World Film Festival in Cannes — Remember the Future (
+ Best AI Film 2027) 마감
+DESCRIPTION:주최·주관: World Film Festival in Cannes – Remember The 
+ Future\n원문: https://worldfilmfestivalincannes.com/\nAI 레이더: http
+ s://ai-radar.kr/festivals/World-Film-Festival-in-Cannes-Remember-the-Futur
+ e-Best-AI-Fi-c206ea.html
+URL:https://worldfilmfestivalincannes.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

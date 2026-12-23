@@ -1,0 +1,161 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AI Radar//Deadlines//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:AI 레이더 — 지원사업 마감
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:지원사업-KEA-2026년도-IoT가전-개발지원-및-데이터-분석
+ -수요기업-모집-5889d2@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:[지원사업] [KEA] 2026년도 IoT가전 개발지원 및 데이
+ 터 분석 수요기업 모집 마감
+DESCRIPTION:주최·주관: 한국전자정보통신산업진흥회\n원문
+ : https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&p
+ bancSn=179984\nAI 레이더: https://ai-radar.kr/funding/KEA-2026년도-Io
+ T가전-개발지원-및-데이터-분석-수요기업-모집-5889d2.html
+URL:https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&
+ pbancSn=179984
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:지원사업-2026-대덕특구-딥테크-혁신성장-플랫폼전략
+ 기술-발굴-및-매칭-111-1231-1d4820@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[지원사업] 2026 대덕특구 딥테크 혁신성장 플랫폼(
+ 전략기술 발굴 및 매칭) (11/1 ~ 12/31) 마감
+DESCRIPTION:주최·주관: 연구개발특구진흥재단\n원문: https:/
+ /www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=17
+ 9675\nAI 레이더: https://ai-radar.kr/funding/2026-대덕특구-딥테
+ 크-혁신성장-플랫폼전략기술-발굴-및-매칭-111-1231-1d4820.h
+ tml
+URL:https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&
+ pbancSn=179675
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:지원사업-2026년-보건의료빅데이터-창업-인큐베이팅-
+ 랩-모집-공고-76caee@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[지원사업] 2026년 보건의료빅데이터 창업 인큐베이
+ 팅 랩 모집 공고 마감
+DESCRIPTION:주최·주관: 건강보험심사평가원\n원문: https://ww
+ w.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=17707
+ 2\nAI 레이더: https://ai-radar.kr/funding/2026년-보건의료빅데이
+ 터-창업-인큐베이팅-랩-모집-공고-76caee.html
+URL:https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&
+ pbancSn=177072
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:지원사업-2026년-부산AI실증지원센터-고성능-컴퓨터-이
+ 용-지원사업-모집-공고-61d2a8@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[지원사업] 2026년 부산AI실증지원센터 고성능 컴퓨
+ 터 이용 지원사업 모집 공고 마감
+DESCRIPTION:주최·주관: (재)부산정보산업진흥원\n원문: https
+ ://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=
+ 176563\nAI 레이더: https://ai-radar.kr/funding/2026년-부산AI실증
+ 지원센터-고성능-컴퓨터-이용-지원사업-모집-공고-61d2a8.
+ html
+URL:https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&
+ pbancSn=176563
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:지원사업-스파크랩-에이전틱-AI-시대-1인소규모-팀-창
+ 업가를-위한-프로그램-SparkClaw-2기-모집-a8ef24@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[지원사업] [스파크랩] 에이전틱 AI 시대\, 1인·소규
+ 모 팀 창업가를 위한 프로그램 SparkClaw 2기 모집 마감
+DESCRIPTION:주최·주관: (주)스파크랩\n원문: https://www.k-startu
+ p.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180016\nAI 레
+ 이더: https://ai-radar.kr/funding/스파크랩-에이전틱-AI-시대-1
+ 인소규모-팀-창업가를-위한-프로그램-SparkClaw-2기-모집-a8
+ ef24.html
+URL:https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&
+ pbancSn=180016
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:지원사업-정부지원-2026년-중소기업-AI-역량-강화-및-실
+ 무-자동화-교육생-모집-인재키움-프리미엄-e7e119@ai-radar.k
+ r
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:[지원사업] [정부지원] 2026년 중소기업 AI 역량 강화
+  및 실무 자동화 교육생 모집 (인재키움 프리미엄) 마감
+DESCRIPTION:주최·주관: (주)메타코드에이치\n원문: https://www
+ .k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178023
+ \nAI 레이더: https://ai-radar.kr/funding/정부지원-2026년-중소기
+ 업-AI-역량-강화-및-실무-자동화-교육생-모집-인재키움-
+ 프리미엄-e7e119.html
+URL:https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&
+ pbancSn=178023
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:지원사업-2026-우송대학교-AI-활용-LOCAL-창업교육-52d803@a
+ i-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:[지원사업] 2026 우송대학교 AI 활용 LOCAL 창업교육 
+ 마감
+DESCRIPTION:주최·주관: 우송대학교\n원문: https://www.k-startup.
+ go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179951\nAI 레이
+ 더: https://ai-radar.kr/funding/2026-우송대학교-AI-활용-LOCAL-창
+ 업교육-52d803.html
+URL:https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&
+ pbancSn=179951
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:지원사업-국민대학교-AX-Startup-부트캠프-3기-참가자-모
+ 집AI-실무교육-54e96c@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:[지원사업] 국민대학교 AX-Startup 부트캠프 3기 참가
+ 자 모집(AI 실무교육) 마감
+DESCRIPTION:주최·주관: 국민대학교 글로벌창업벤처대학원\
+ n원문: https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM
+ =view&pbancSn=179985\nAI 레이더: https://ai-radar.kr/funding/국민대
+ 학교-AX-Startup-부트캠프-3기-참가자-모집AI-실무교육-54e96c
+ .html
+URL:https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&
+ pbancSn=179985
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:지원사업-2026-창업지원사업-통합공고-요약본-챗봇-제
+ 공-지원사업-준비를-AI와-함께-하는-방법-1c6336@ai-radar.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:[지원사업] [2026 창업지원사업 통합공고 요약본\, 
+ 챗봇 제공] 지원사업 준비를 AI와 함께 하는 방법 마감
+DESCRIPTION:주최·주관: (주)위커밋\n원문: https://www.k-startup.g
+ o.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175817\nAI 레이
+ 더: https://ai-radar.kr/funding/2026-창업지원사업-통합공고-요
+ 약본-챗봇-제공-지원사업-준비를-AI와-함께-하는-방법-1c6
+ 336.html
+URL:https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&
+ pbancSn=175817
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

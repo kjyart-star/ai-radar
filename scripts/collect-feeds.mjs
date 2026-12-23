@@ -14,6 +14,7 @@
 
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
+import https from "node:https";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -307,9 +308,57 @@ async function resolveGoogleNewsUrl(gnUrl) {
   const body = "f.req=" + encodeURIComponent(JSON.stringify([[["Fbv4je", inner, null, "generic"]]]));
   const bt = await fetchTextTO("https://news.google.com/_/DotsSplashUi/data/batchexecute",
     { method: "POST", body, headers: { "content-type": "application/x-www-form-urlencoded;charset=UTF-8" } });
-  const m = bt.match(/"garturlres\\",\\"(https?:\/\/[^\\"]+)/);
-  if (!m) throw new Error("batchexecute 응답에 URL 없음");
-  return m[1].replace(/\\u003d/g, "=").replace(/\\u0026/g, "&");
+  /* 응답은 JSON 안의 JSON 문자열이다. 정규식으로 자르면 첫 \u003d(=) 에서 URL 이 끊겨
+     ?idxno=123 이 ?idxno 로 잘린다(2026-12-23 발견) — 두 겹을 JSON.parse 로 푼다. */
+  let real = "";
+  try {
+    const w = bt.match(/\[\s*"wrb\.fr"\s*,\s*"Fbv4je"\s*,\s*("(?:[^"\\]|\\.)*")/);
+    const arr = JSON.parse(JSON.parse(w[1]));
+    if (arr[0] === "garturlres" && /^https?:\/\//.test(arr[1])) real = arr[1];
+  } catch { /* 아래 폴백 */ }
+  if (!real) throw new Error("batchexecute 응답에 URL 없음");
+  return real;
+}
+
+/* 기사 페이지/이미지 확인용 느슨한 GET — 일부 언론사는 인증서 체인이 불완전해 fetch 가 실패한다.
+   공개 메타데이터(og:image)만 읽으므로 이 경우에 한해 인증서 검증을 끄고 다시 시도한다. */
+function lenientGet(url, { timeout = BRIEF_TIMEOUT, method = "GET", hop = 0 } = {}) {
+  return new Promise((resolve, reject) => {
+    let u; try { u = new URL(url); } catch (e) { return reject(e); }
+    const req = https.request(u, { method, rejectUnauthorized: false, timeout,
+      headers: { "user-agent": CT_UA, "accept-language": "ko,en;q=0.8", accept: "text/html,image/*,*/*;q=0.8" } }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && hop < 5) {
+        res.resume();
+        return resolve(lenientGet(new URL(res.headers.location, u).href, { timeout, method, hop: hop + 1 }));
+      }
+      if (res.statusCode >= 400) { res.resume(); return reject(new Error("HTTP " + res.statusCode)); }
+      const ct = String(res.headers["content-type"] || "");
+      if (method === "HEAD") { res.resume(); return resolve({ ct, text: "" }); }
+      const chunks = []; let n = 0;
+      res.on("data", (c) => { n += c.length; if (n > 3e6) { req.destroy(); } else chunks.push(c); });
+      res.on("close", () => resolve({ ct, text: Buffer.concat(chunks).toString("utf8") }));
+      res.on("error", reject);
+    });
+    req.on("timeout", () => req.destroy(new Error("timeout")));
+    req.on("error", reject);
+    req.end();
+  });
+}
+/* 기사 HTML: 먼저 정식 fetch, 인증서 문제면 느슨한 GET 으로 재시도 */
+async function fetchArticleHtml(url) {
+  try { return await fetchTextTO(url); }
+  catch (e) {
+    if (/^HTTP /.test(e.message)) throw e;
+    return (await lenientGet(url)).text;
+  }
+}
+/* 이미지 주소가 실제로 이미지를 주는지 확인(HEAD, 안 되면 GET 의 헤더만) */
+async function imageReachable(url) {
+  try {
+    const r = await fetch(url, { method: "HEAD", redirect: "follow", headers: { "user-agent": CT_UA }, signal: AbortSignal.timeout(10000) });
+    if (r.ok) return /^image\//i.test(r.headers.get("content-type") || "");
+  } catch { /* 폴백 */ }
+  try { return /^image\//i.test((await lenientGet(url, { method: "HEAD", timeout: 10000 })).ct); } catch { return false; }
 }
 
 /* 기사 페이지 HTML 에서 대표 이미지(og:image, 없으면 twitter:image)를 뽑는다.
@@ -323,6 +372,7 @@ function extractOgImage(html, base) {
   img = entities(String(img || "").trim());
   if (!img) return "";
   try { img = new URL(img, base).href; } catch { return ""; }
+  if (/^http:\/\//i.test(img)) img = "https://" + img.slice(7);   // http 이미지는 https 로 올려 본다(혼합콘텐츠 차단 회피, imageReachable 로 검증)
   if (!/^https:\/\//i.test(img)) return "";       // https 이미지만 (마커 규칙)
   if (/[\s()（）]/.test(img)) return "";           // 공백·괄호 있으면 마커가 깨진다
   return img;
@@ -342,9 +392,9 @@ async function enrichBriefImages(picks) {
         const real = await resolveGoogleNewsUrl(it.url);
         it.finalUrl = real; urlOk++;
         try {
-          const html = await fetchTextTO(real);
+          const html = await fetchArticleHtml(real);
           const og = extractOgImage(html, real);
-          if (og) { it.img = og; imgOk++; }
+          if (og && await imageReachable(og)) { it.img = og; imgOk++; }
         } catch { /* og 실패는 무시 — 실제 URL 은 살려서 진짜 파비콘이라도 뜨게 한다 */ }
       } catch { resFail++; /* 해석 실패 — google news URL 폴백 */ }
       await sleep(BRIEF_GAP_MS);
@@ -930,12 +980,64 @@ async function collectContests() {
   return wrote;
 }
 
+/* ---------- 브리핑 보정: 오늘 brief.json 의 빠진 사진·잘린 링크만 채운다 ----------
+ * 사용: node scripts/collect-feeds.mjs briefimg   (기사 목록·순서·제목은 그대로, 줄 안의 img/출처 주소만 고친다)
+ * - 구글뉴스 주소가 남은 줄: 원문 해석 → og:image
+ * - 이전 버그로 잘린 주소(?idxno 처럼 값이 없는 쿼리): 제목으로 구글뉴스를 다시 찾아 원문 주소 복구
+ * - 주소는 멀쩡한데 사진만 없는 줄: og:image 재시도 */
+async function backfillBriefImages() {
+  log("[브리핑 사진 보정]");
+  const path = join(DATA, "brief.json");
+  const brief = JSON.parse(readFileSync(path, "utf8"));
+  const lines = String(brief.content || "").split("\n");
+  let had = 0, got = 0, fixedUrl = 0, total = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^(?:\(img: (\S+)\) )?• (.+?)(?: - ([^-]+))? \(출처: (\S+)\)\s*$/);
+    if (!m) continue;
+    total++;
+    let [, img, title, src, url] = m;
+    if (img) had++;
+    const truncated = /\?[A-Za-z_]+$/.test(url);
+    if (img && !truncated && !/news\.google\.com/.test(url)) continue;
+    let real = url;
+    try {
+      if (truncated) {
+        const nt = briefNormTitle(title);
+        let hit = null;
+        for (const qs of ['"' + title + '"', title + " " + (src || "")]) {   // 정확 일치 검색 → 일반 검색 순
+          const q = "https://news.google.com/rss/search?q=" + encodeURIComponent(qs) + "&hl=ko&gl=KR&ceid=KR:ko";
+          hit = parseFeed(await get(q)).find((x) => briefNormTitle(x.title) === nt);
+          if (hit) break;
+          await sleep(BRIEF_GAP_MS);
+        }
+        if (!hit) { log(`  ! 원문 못 찾음: ${title.slice(0, 30)}`); continue; }
+        real = await resolveGoogleNewsUrl(hit.url);
+      } else if (/news\.google\.com/.test(url)) {
+        real = await resolveGoogleNewsUrl(url);
+      }
+      if (real !== url) fixedUrl++;
+      if (!img) {
+        const og = extractOgImage(await fetchArticleHtml(real), real);
+        if (og && await imageReachable(og)) { img = og; got++; }
+      }
+    } catch (e) { log(`  ! ${title.slice(0, 30)}: ${e.message}`); }
+    lines[i] = (img ? "(img: " + img + ") " : "") + "• " + title + (src ? " - " + src : "") + " (출처: " + real + ")";
+    await sleep(BRIEF_GAP_MS);
+  }
+  log(`  · 기사 ${total}건 · 기존 사진 ${had} → 보정 후 ${had + got} · 주소 복구 ${fixedUrl}`);
+  if (!got && !fixedUrl) return false;
+  brief.content = lines.join("\n");
+  writeFileSync(path, JSON.stringify(brief, null, 1) + "\n", "utf8");
+  return true;
+}
+
 /* ---------- 실행 ---------- */
 
 const only = process.argv[2];   // 인자를 주면 그 수집기만 돈다 (예: node collect-feeds.mjs contests)
 const results = [];
-for (const [name, fn] of [["news", collectNews], ["brief", collectBrief], ["community", collectCommunity], ["tech", collectTech], ["devpost", collectDevpost], ["contests", collectContests], ["snapshots", collectSnapshots]]) {
+for (const [name, fn] of [["news", collectNews], ["brief", collectBrief], ["community", collectCommunity], ["tech", collectTech], ["devpost", collectDevpost], ["contests", collectContests], ["snapshots", collectSnapshots], ["briefimg", backfillBriefImages]]) {
   if (only && name !== only) continue;
+  if (!only && name === "briefimg") continue;   // 보정은 명시 실행만
   try {
     results.push([name, await fn()]);
   } catch (e) {
