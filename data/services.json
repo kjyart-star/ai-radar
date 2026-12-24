@@ -171,6 +171,20 @@
       "image": "assets/covers/svc-viewer.jpg"
     },
     {
+      "id": "cookiefiles",
+      "name": "쿠키파일",
+      "group": "생산성",
+      "tagline": "한 창에서 여러 폴더를 동시에",
+      "desc": "한 창을 1·2·4칸으로 나눠 여러 폴더를 동시에 보는 파일 관리자입니다. 맥과 윈도우에 설치해서 씁니다.",
+      "url": "https://cookieplay.app/files",
+      "platforms": [
+        "맥",
+        "윈도우"
+      ],
+      "badge": "",
+      "image": "assets/covers/svc-files.jpg"
+    },
+    {
       "id": "pomodoro-focus",
       "name": "포모도로 포커스",
       "group": "생산성",
