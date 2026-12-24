@@ -1,72 +1,159 @@
 {
- "generated": "2026-12-23T03:30:31.132Z",
+ "generated": "2026-12-24T03:34:43.928Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "Anthropic's \"shadow company\" of AI agents",
+   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+   "date": "2026-12-23T20:58:30.000Z",
+   "source": "Hacker News",
+   "points": 92,
+   "comments": 80,
+   "summary": "",
+   "titleKo": "Anthropic의 AI 에이전트 '섀도우 회사'"
+  },
+  {
+   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+   "date": "2026-12-23T19:56:25.000Z",
+   "source": "Hacker News",
+   "points": 128,
+   "comments": 68,
+   "summary": "",
+   "titleKo": "AI 에이전트 샌드박스용 Firecracker vs. GVisor"
+  },
+  {
+   "title": "Is the booming of 2nd hand GPU market a sign that AI demand is stalling?",
+   "url": "https://gpumart.com/listings",
+   "date": "2026-12-23T19:34:22.000Z",
+   "source": "Hacker News",
+   "points": 59,
+   "comments": 95,
+   "summary": "",
+   "titleKo": "중고 GPU 시장의 호황은 AI 수요가 정체되고 있다는 신호일까요?"
+  },
+  {
+   "title": "No human or AI has collected our security bounty yet",
+   "url": "https://blog.okturtles.org/2026/12/chelonia-bounty/",
+   "date": "2026-12-23T18:20:05.000Z",
+   "source": "Hacker News",
+   "points": 62,
+   "comments": 35,
+   "summary": "",
+   "titleKo": "아직 보안 현상금을 받은 사람이나 AI는 없습니다."
+  },
+  {
+   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+   "date": "2026-12-23T17:46:50.000Z",
+   "source": "Hacker News",
+   "points": 365,
+   "comments": 175,
+   "summary": "",
+   "titleKo": "HN 공개: AI 랩과 그 모델에 대한 HN 여론 추적"
+  },
+  {
+   "title": "The great AI freakout is coming",
+   "url": "https://www.fortressofdoors.com/the-great-ai-freakout-is-coming/",
+   "date": "2026-12-23T13:24:42.000Z",
+   "source": "Hacker News",
+   "points": 189,
+   "comments": 313,
+   "summary": "",
+   "titleKo": "AI에 대한 대대적인 공포가 다가오고 있습니다."
+  },
+  {
+   "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+   "url": "https://news.ycombinator.com/item?id=51020354",
+   "date": "2026-12-23T08:57:45.000Z",
+   "source": "Hacker News",
+   "points": 518,
+   "comments": 420,
+   "summary": "",
+   "titleKo": "HN에 질문하기: 'AI 안전 및 가드레일'이 궁극적으로 디스토피아로 이어질까요?"
+  },
+  {
+   "title": "Ask HN: AI Labs, are there adults in the room?",
+   "url": "https://news.ycombinator.com/item?id=51017485",
+   "date": "2026-12-23T02:26:06.000Z",
+   "source": "Hacker News",
+   "points": 85,
+   "comments": 128,
+   "summary": "",
+   "titleKo": "HN에 질문하기: AI 랩에 성인은 있나요?"
+  },
+  {
    "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
    "url": "https://news.ycombinator.com/item?id=51016411",
    "date": "2026-12-23T00:28:03.000Z",
    "source": "Hacker News",
-   "points": 200,
-   "comments": 22,
-   "summary": ""
+   "points": 816,
+   "comments": 106,
+   "summary": "",
+   "titleKo": "Cloudflare의 책임 있는 AI 페이지에서 더 이상 사용자의 데이터를 사용하여 LLM을 훈련시키지 않는다고 명시하지 않음"
   },
   {
    "title": "Making AI represent knowledge more accurately using less space",
    "url": "https://arxiv.org/abs/2612.32595",
    "date": "2026-12-22T21:20:14.000Z",
    "source": "Hacker News",
-   "points": 63,
-   "comments": 9,
-   "summary": ""
+   "points": 66,
+   "comments": 14,
+   "summary": "",
+   "titleKo": "더 적은 공간을 사용하여 AI가 지식을 더 정확하게 표현하도록 하기"
   },
   {
    "title": "AI is worse for the climate than previously known",
    "url": "https://skepticalscience.com/ai-worse-for-climate.html",
    "date": "2026-12-22T21:02:33.000Z",
    "source": "Hacker News",
-   "points": 223,
-   "comments": 150,
-   "summary": ""
+   "points": 246,
+   "comments": 163,
+   "summary": "",
+   "titleKo": "AI는 이전에 알려진 것보다 기후에 더 나쁜 영향을 미칩니다."
   },
   {
    "title": "I do not consent to be governed by AI corporations",
    "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
    "date": "2026-12-22T19:28:08.000Z",
    "source": "Hacker News",
-   "points": 411,
-   "comments": 196,
-   "summary": ""
+   "points": 498,
+   "comments": 259,
+   "summary": "",
+   "titleKo": "저는 AI 기업의 지배를 받는 데 동의하지 않습니다."
   },
   {
    "title": "Mistral Discovery: Frontier AI in the hands of scientists",
    "url": "https://mistral.ai/news/mistral-discovery/",
    "date": "2026-12-22T15:58:09.000Z",
    "source": "Hacker News",
-   "points": 1340,
-   "comments": 271,
-   "summary": ""
+   "points": 1565,
+   "comments": 328,
+   "summary": "",
+   "titleKo": "Mistral Discovery: 과학자들이 활용하는 최첨단 AI"
   },
   {
    "title": "US hospitals are pushing AI. Nurses say it makes everything worse",
    "url": "https://www.theguardian.com/technology/2026/dec/22/hospitals-ai-nurses-concerns",
    "date": "2026-12-22T15:33:22.000Z",
    "source": "Hacker News",
-   "points": 84,
-   "comments": 109,
-   "summary": ""
+   "points": 89,
+   "comments": 115,
+   "summary": "",
+   "titleKo": "미국 병원들이 AI를 밀어붙이고 있습니다. 간호사들은 AI가 모든 것을 더 악화시킨다고 말합니다."
   },
   {
    "title": "Please Stop Talking to Me with AI",
    "url": "https://www.404media.co/please-stop-talking-to-me-with-ai/",
    "date": "2026-12-22T14:13:17.000Z",
    "source": "Hacker News",
-   "points": 76,
-   "comments": 31,
-   "summary": ""
+   "points": 79,
+   "comments": 32,
+   "summary": "",
+   "titleKo": "AI와 대화하는 것을 중단해 주세요."
   },
   {
    "title": "Does software architecture still matter when AI writes all the code?",
@@ -74,26 +161,29 @@
    "date": "2026-12-22T10:00:52.000Z",
    "source": "Hacker News",
    "points": 58,
-   "comments": 96,
-   "summary": ""
+   "comments": 100,
+   "summary": "",
+   "titleKo": "AI가 모든 코드를 작성할 때 소프트웨어 아키텍처가 여전히 중요할까요?"
   },
   {
    "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
    "url": "https://news.ycombinator.com/item?id=51004044",
    "date": "2026-12-22T09:36:14.000Z",
    "source": "Hacker News",
-   "points": 1261,
-   "comments": 560,
-   "summary": ""
+   "points": 1315,
+   "comments": 578,
+   "summary": "",
+   "titleKo": "HN에 질문: AI가 아닌 다른 방식으로 운영되는 메인 페이지를 추가할 수 있는 방법이 있을까요?"
   },
   {
    "title": "IACR Board Statement on AI and the Future of Open Cryptographic Research",
    "url": "https://iacr.org/policy/ai_statement.html",
    "date": "2026-12-21T22:56:11.000Z",
    "source": "Hacker News",
-   "points": 108,
-   "comments": 22,
-   "summary": ""
+   "points": 109,
+   "comments": 23,
+   "summary": "",
+   "titleKo": "AI 및 개방형 암호화 연구의 미래에 대한 IACR 이사회 성명서"
   },
   {
    "title": "Anthropic Just Exposed the Whole AI Shitshow [video]",
@@ -102,88 +192,18 @@
    "source": "Hacker News",
    "points": 53,
    "comments": 3,
-   "summary": ""
+   "summary": "",
+   "titleKo": "Anthropic이 방금 AI의 모든 문제를 폭로했습니다 [동영상]"
   },
   {
    "title": "Japan favoured by AI models when tested on open-ended cultural questions",
    "url": "https://www.cardiff.ac.uk/news/view/3127077-japan-favoured-by-ai-models-when-tested-on-thousands-of-open-ended-cultural-questions,-study-finds",
    "date": "2026-12-21T16:49:21.000Z",
    "source": "Hacker News",
-   "points": 96,
-   "comments": 139,
-   "summary": ""
-  },
-  {
-   "title": "Epic Games prohibits AI models to train on their content",
-   "url": "https://legal.epicgames.com/epicgames/tos/preview",
-   "date": "2026-12-21T09:38:13.000Z",
-   "source": "Hacker News",
-   "points": 63,
-   "comments": 65,
-   "summary": ""
-  },
-  {
-   "title": "EY study finds AI value is lost where work hasn’t been redesigned",
-   "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
-   "date": "2026-12-21T01:58:31.000Z",
-   "source": "Hacker News",
-   "points": 342,
-   "comments": 223,
-   "summary": ""
-  },
-  {
-   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
-   "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
-   "date": "2026-12-21T01:45:19.000Z",
-   "source": "Hacker News",
-   "points": 192,
-   "comments": 137,
-   "summary": ""
-  },
-  {
-   "title": "Anthropic to block Claude from being used to pretrain new AI models",
-   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-   "date": "2026-12-21T01:30:52.000Z",
-   "source": "Hacker News",
-   "points": 568,
-   "comments": 134,
-   "summary": ""
-  },
-  {
-   "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
-   "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
-   "date": "2026-12-21T00:41:17.000Z",
-   "source": "Hacker News",
-   "points": 605,
-   "comments": 221,
-   "summary": ""
-  },
-  {
-   "title": "Ask HN: Future of AI?",
-   "url": "https://news.ycombinator.com/item?id=50977135",
-   "date": "2026-12-20T14:12:38.000Z",
-   "source": "Hacker News",
-   "points": 184,
-   "comments": 426,
-   "summary": ""
-  },
-  {
-   "title": "Can Archives Remain Open in the Age of AI?",
-   "url": "https://publicseminar.org/2026/12/archives-in-the-age-of-ai/",
-   "date": "2026-12-20T07:51:46.000Z",
-   "source": "Hacker News",
-   "points": 72,
-   "comments": 31,
-   "summary": ""
-  },
-  {
-   "title": "Cancel Claude and Keep AI Research Open",
-   "url": "https://dumpclaude.com/",
-   "date": "2026-12-19T21:29:21.000Z",
-   "source": "Hacker News",
-   "points": 290,
-   "comments": 65,
-   "summary": ""
+   "points": 97,
+   "comments": 148,
+   "summary": "",
+   "titleKo": "개방형 문화 질문을 테스트할 때 AI 모델이 선호하는 국가: 일본"
   }
  ]
 }

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 업계 브리핑 2026-12-24</title>
+<meta name="description" content="2026-12-24 생성형 AI·바이브코딩·AI VFX 업계 소식 정리. 게임 생성형 AI에 복제 발생, 개발자가 은퇴를 선언했다. / 생성형 AI 데이터 유출 및 침해를 막는 보안 전략이 제시되었다. / 해양안전 챗봇에 생성형 AI를 도입하고 비대면 서비스를 확대했다.">
+<link rel="canonical" href="https://ai-radar.kr/briefing/2026-12-24.html">
+<meta property="og:title" content="AI 업계 브리핑 2026-12-24">
+<meta property="og:description" content="2026-12-24 생성형 AI·바이브코딩·AI VFX 업계 소식 정리. 게임 생성형 AI에 복제 발생, 개발자가 은퇴를 선언했다. / 생성형 AI 데이터 유출 및 침해를 막는 보안 전략이 제시되었다. / 해양안전 챗봇에 생성형 AI를 도입하고 비대면 서비스를 확대했다.">
+<meta property="og:url" content="https://ai-radar.kr/briefing/2026-12-24.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI 레이더">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ai-radar.kr/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-radar.kr/assets/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="AI 레이더 — 주간 브리핑" href="https://ai-radar.kr/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="AI 레이더 — 마감 임박" href="https://ai-radar.kr/feed-deadlines.xml">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9FBZV3FKFK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9FBZV3FKFK')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{color-scheme:dark;--bg:#1a1a1a;--fg:#fff;--muted:#979797;--line:rgba(255,255,255,.08);--link:#fff;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);--radar:#b6ff3f;--warn-bg:rgba(255,143,120,.1);--warn-fg:#ff8f78;--warn-line:rgba(255,143,120,.35)}
+*{box-sizing:border-box}
+body{margin:0;padding:0 1.25rem 4rem;background:var(--bg);color:var(--fg);line-height:1.7;
+font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:16px;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+main,.sh-in,.sf-in{max-width:52rem;margin:0 auto}
+main{padding-top:1.6rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .5rem;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:2.2rem 0 .6rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+h3{font-size:1rem;margin:1.4rem 0 .3rem}
+p{margin:.7rem 0}
+a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--radar)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lede{color:var(--muted);margin:0 0 1.6rem}
+.sh{padding:1rem 0;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.sh-in{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+.sh .brand{font-weight:800;font-size:1.05rem;text-decoration:none;margin-right:.4rem;letter-spacing:-.01em}
+.sh .brand i{font-style:normal;color:var(--radar)}
+.sh nav{display:flex;flex-wrap:wrap;gap:.35rem}
+.sh nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 .85rem;border-radius:999px;background:var(--card);
+color:#d8d8d8;text-decoration:none;font-size:.88rem}
+.sh nav a:hover{background:var(--card2);color:#fff}
+.sh nav a.on{color:var(--radar)}
+.sf{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+.sf a{color:var(--muted);margin-right:1rem}
+.sf p{margin:.5rem 0}
+dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.45rem 1rem;margin:1.4rem 0;padding:1rem 1.1rem;
+background:var(--card);border:1px solid var(--line);border-radius:16px}
+dt{color:var(--muted);font-size:.9rem}
+dd{margin:0}
+ul,ol{margin:.6rem 0;padding-left:1.2rem}
+li{margin:.5rem 0}
+.src{color:var(--muted);font-size:.88rem}
+.closed{margin:0 0 1.2rem;padding:.85rem 1rem;border:1px solid var(--warn-line);border-radius:14px;
+background:var(--warn-bg);color:var(--warn-fg);line-height:1.6}
+.closed a{color:var(--warn-fg);font-weight:600}
+.go{display:inline-flex;align-items:center;max-width:100%;min-height:44px;margin:.4rem .5rem .4rem 0;padding:.55rem 1.3rem;
+border:1px solid #fff;border-radius:999px;background:#fff;color:#1a1a1a;text-decoration:none;font-weight:700}
+.go:hover{background:#e9e9e9}
+.go.sec{background:transparent;border-color:rgba(255,255,255,.28);color:#fff;font-weight:600}
+.go.sec:hover{background:var(--card2)}
+.nx-top h2{margin-top:1.2rem}
+.nx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.9rem 0}
+.nx-card{display:block;min-width:0;max-width:100%;padding:.8rem .9rem;border:1px solid var(--line);
+border-radius:16px;background:var(--card);text-decoration:none}
+.nx-card b{display:block;font-size:.92rem;line-height:1.45}
+.nx-card .dd{display:inline-block;margin-top:.45rem;padding:0 .5rem;border-radius:999px;
+background:rgba(182,255,63,.14);color:var(--radar);font-size:.8rem;font-weight:700}
+.nx-card .mt{display:block;margin-top:.25rem;color:var(--muted);font-size:.8rem}
+nav.back{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
+nav.back a{margin-right:1rem}
+.crumb{font-size:.84rem;color:var(--muted);margin:0 0 1rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:#fff}
+.th{display:flex;align-items:center;gap:1rem;margin:0 0 .6rem}
+.th h1{margin:0}
+.lg{width:56px;height:56px;border-radius:14px;background:#fff;object-fit:contain;flex:none}
+.lg.sm{width:36px;height:36px;border-radius:10px}
+.lg.ph{display:inline-flex;align-items:center;justify-content:center;background:var(--card2);color:#fff;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 1rem;padding:0;list-style:none}
+.chips li{margin:0;padding:.1rem .7rem;border-radius:999px;background:var(--card2);font-size:.82rem;color:#e6e6e6}
+.chips li.own{background:rgba(182,255,63,.16);color:var(--radar)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0;padding:0;list-style:none}
+.cards li{margin:0}
+.card{display:flex;gap:.8rem;height:100%;min-width:0;padding:.85rem .95rem;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none}
+.card:hover{background:var(--card2)}
+.card b{display:block;line-height:1.4}
+.card .ds{display:block;color:#cfcfcf;font-size:.88rem;line-height:1.5;margin-top:.15rem}
+.card .mt{display:block;color:var(--muted);font-size:.8rem;margin-top:.3rem;line-height:1.5}
+.tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.9rem}
+th,td{padding:.6rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:.82rem;background:var(--card);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap}
+td:first-child{min-width:9rem}
+.tn{display:inline-flex;align-items:center;gap:.5rem}
+.note{padding:.8rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:#cfcfcf;font-size:.9rem}
+.ways{list-style:none;padding:0}
+.ways li{padding:.7rem .95rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+@media (max-width:640px){.nx-grid,.cards{grid-template-columns:1fr}h1{font-size:1.45rem}}
+@media (max-width:420px){dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:.5rem}.lg{width:44px;height:44px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"AI 업계 브리핑 2026-12-24","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"AI 레이더"},"publisher":{"@type":"Organization","name":"AI 레이더"},"url":"https://ai-radar.kr/briefing/2026-12-24.html","description":"2026-12-24 생성형 AI·바이브코딩·AI VFX 업계 소식 정리. 게임 생성형 AI에 복제 발생, 개발자가 은퇴를 선언했다. / 생성형 AI 데이터 유출 및 침해를 막는 보안 전략이 제시되었다. / 해양안전 챗봇에 생성형 AI를 도입하고 비대면 서비스를 확대했다."}</script>
+</head>
+<body>
+<header class="sh"><div class="sh-in"><a class="brand" href="https://ai-radar.kr/">AI <i>레이더</i></a><nav aria-label="주요 메뉴"><a href="https://ai-radar.kr/contests/">공모전</a><a href="https://ai-radar.kr/festivals/">영화제</a><a href="https://ai-radar.kr/funding/">지원사업</a><a href="https://ai-radar.kr/tools/">AI 도구</a><a href="https://ai-radar.kr/ranking/">순위</a><a href="https://ai-radar.kr/recipes/">레시피</a><a href="https://ai-radar.kr/subscriptions/">구독료 계산기</a><a href="https://ai-radar.kr/briefing/" class="on">브리핑</a><a href="https://ai-radar.kr/#board">커뮤니티</a></nav></div></header>
+<main>
+<h1>AI 업계 브리핑 2026-12-24</h1>
+<p class="lede">생성형 AI·바이브코딩·AI VFX 업계에서 그날 나온 소식을 한 자리에 모았습니다.</p>
+<p>(구글 뉴스 RSS + 로컬 LLM 요약 · 비용 0원)</p>
+<h2>생성형 AI</h2>
+<ul>
+<li><strong>게임 생성형 AI에 복제 발생, 개발자가 은퇴를 선언했다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiWEFVX3lxTFBFRlNiUE9MOGR0TDNBYXl3OFpFLW1aNlpsX0RmdWxzTWFvRVVaYy0xc2dYZHJPbU9HQnFCdE5uekRySFZEaDFjWlc1NkV3Zlo1bmxYU0dvRVLSAVtBVV95cUxQRDBfVEF4Zk14UUZnMkRfX1Q2T0hKWGk1aUx5dmxrM2NHd1dUMElnN0t0aXBDZnJvS2dIWWlHcGJ0V05sMlZRNmlCVHdsbF9ncTFlbkJteXNpTW1Z?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>생성형 AI 데이터 유출 및 침해를 막는 보안 전략이 제시되었다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTFBqd3NKVUFHOVhLeVluZXFrSzk3VmVZT0hqMGY4dlE0M2UtVlhmVnJaTTRPbHVRM1J4Zkx2RE8wNmFWUG9OODNvTnp5MDJxb0JINWVOTnBR?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>해양안전 챗봇에 생성형 AI를 도입하고 비대면 서비스를 확대했다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5aN0dSMmUyVW8td2dNZ09DcGljam0wd2RaOEdzYS0wdWtYOXNYMDBWVDBmU2JVTlRKbHRIM2hsTGFkcWVqTkRpSnB3VEh2SmFpNnVUSmJXTnI4a2Z4VDdEMHVXQjAtc3puOUx0N3BGVVZuY2JL?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>KB국민카드가 마케팅 실무에 생성형 AI를 접목하는 사례가 나왔다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE01b1BkTk1WbFhRaGpveklBWVBsZWJlQWFsS3hiRmJKMlY5T0UtbjhxMGJ0ZzBXQVV0dlpzNzh5ZVEtNkRqNVVVNXFZVGpJeHlpaHlvZGhvRXhWaTJyeE1oU1BTTXRtcGhNajkw?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI는 &#39;전문가&#39;로 설정해도 근본적으로 똑똑해지지 않는다는 지적.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMijwFBVV95cUxNaVNqVDAyZ3FfbGRsUS0tRnc0ZUJ4UlNWM0pGVWlERnRCbG1McU1KNjJJLU9LbEhuajJtQnFEb1MwRS1QUGRwTGNnVFJ1cDJFa0JRQ3ZBY25wYjlSNUh6NEVNUVpSd000emNycnZiSnVmLTV4LWhGa1h2eFdLZC1tc2VxYUdGYmxfZUZ0TFBaUQ?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>바이브코딩·AI 개발</h2>
+<ul>
+<li><strong>정부가 스마트폰 바이브코딩을 지원하며 AI 성장 사다리를 확대한다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE1ON0wyWEdOS1EwMGlrVnVDSVdGWWEtRjd0Q0tPLUtmekFTNExhalBLNS1wQTVIcWtGam1MVzFlYVZXa0NJdjZfbjJZRVVUUQ?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>50대가 바이브 코딩으로 만든 성장 앱이 16개국에 정식 출시됐다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMibkFVX3lxTFB5WmpOajRGS0xrT21xdTluV1labTNoSzgzdXpPSF95NTJiM2dsdFVBT2ZzX1huZkFOd0lWZnZ6T2ZMbXB3WHRZdnl3eEJDZ3ZQY1RQLXZhakdSUFUwQk5FeXpudVdNYzhJTUFBTzRn0gFyQVVfeXFMUGh1dTF3Z1ZSZWRvOGdOWVk5ZTJGV3B6eUpQM3IyaHVVNEZ4VmdaeGZaVzd5Z1h5bmZhNzlhRUxvQ1ZSdXlycWRWVl9pMjhJRk1ydTBLbTFOMDNUdUVoOU1zSlQxNGJYb3h1R3RRcE9XR05n?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>말로 코딩하는 바이브코딩에 4개월간 2만 5천 개가 도전했다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5uVV9ZZldpUTBmVDJJOUVvWDFRTXE5ZDQ0SkliZkNIT2VBeEhNSkZKeEF4bDl5djZla0MxSGpxWTBtOHpJckpVUGJvZEtIUjR6SjE4a2IzM05RSHRBX1kwZkdTOXlKVUxsT3ZNQ9IBbEFVX3lxTE5uVV9ZZldpUTBmVDJJOUVvWDFRTXE5ZDQ0SkliZkNIT2VBeEhNSkZKeEF4bDl5djZla0MxSGpxWTBtOHpJckpVUGJvZEtIUjR6SjE4a2IzM05RSHRBX1kwZkdTOXlKVUxsT3ZNQw?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>내년부터 과장급 공무원에게 바이브코딩을 포함한 AI 교육이 의무화된다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE5lTXpMbVZJakdEdlJjb3gwVThaUlZaTjRmOF9WNXRzc0o1ZjEwYUpILXJYVGpIX1FDdTJsNHpGUjNXTFZyeWlPeG9rRFhSRS0xWHExalFNQUFoM2J3LWc?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>위존이 바이브 코딩을 활용해 산업안전 AI를 실증하며 자체 개발을 지원했다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE54cGVxUkIzdV9nU2pMSHFPNEJsdzlaVmNWbzhJN0JVa05GUk9vZ3pFR0RKWlFUUHpvTTlOaXo4akRWUTY3OFJmSUU2Q185UDJtTkFYWi04RFBMWDJNWjRHQjNUbGtrTUYzc0E?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 영상</h2>
+<ul>
+<li><strong>알리바바, 영상 생성 모델이 매출 성장을 견인하며 시장 규모를 입증했다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE90bHN2MFdsNXFPREhsQnV3Q2U4NkdhNnZlMk9yVDZ2R1VBYk9GTmRwVzlIWXVoWVFCcVZRd3N4d3kzYjczV0g5UmxET3dVbU51Sm15VUZvcTN1VGw5RlY2YURhUlhYRlh1ZVE?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>시리즈 제작 시 크레딧 비용과 캐릭터 일관성 확보가 주요 과제다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBwOVFjZkxNLW1FdkZMM2d4VmRqYWs5YzNuUFVwNVNVZVVpWkFIU29Jdms0ZHUxRHNHSDBvTVJNQThuZWREdHYzc0hUc3pwVGp3WUpJa3pqaTF3eF80VUFIc1hPWjNqMjA?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>스튜디오가 시안부터 본방송까지 생성형 AI를 활용하며 제작을 확대 중이다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE15bGFvcHBnR3BRNXNuc2x1YVA1UTJtT3FKVFQwd0RVTy1jSFpTQVBOMV9oSmVKbDQ2SDk0NVJCTlBkbVFrcTcwTDVTaHlrR2ZwYjQ4UDl3?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>중국에서 영상 생성 AI 신제품이 쏟아지며 가격 경쟁이 격화되고 있다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE51RHotQlZMdF90SDFnNTFiNzR2UDV0ZFJTVmRHMzJBNnd2REd0dVUxN3lZYXpXbnVtREN2Y3hHc19VRWdySXVlU2Q4eDdWc2NmYV9YZjRybTU0Q0HSAWBBVV95cUxNZW1kWFJQSUM4MVlHOVNab3E4Q3dqWWFoaHdYRXp2VUZ6R1dTY0hITGhVdnJVeWkwTTA2WEZEWExwXzZvUEZnSXB4X19aemFpUFFqTXpDTTUyWG9aVndaWnQ?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>Meta가 영상과 소리를 함께 생성하고 편집하는 AI 모델 Muse Video 2를 공개했다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE9VZjNaZ2tSaVpOS2E3NU9Oanc2c3RjSUZrdHhEd3RDdlU3M29LWnV5SXBCMkJaUTc5OXZBVEJDck9PUzBrbUxZSTVKMA?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 버튜버</h2>
+<ul>
+<li><strong>네이버, 버튜버 감정 상호작용 R&amp;D로 72조 시장에 도전한다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5UTkVaUmFzVTA4TkYzd05lVTdoQ1hWMUhvTzlvOU5mWmFjd1JQX3JERWZyWkxvT3lVTU1VRkQyQ3FBdV9pY05Hcjh5SkJxQQ?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI 버튜버가 63시간 쉬지 않고 소통하며 시장을 장악한다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE1BcVhZTTdXMk16RnhkZ1VYUnJBWGJmdE5uUzFzOFVVTEh0NVFKR3NkcGRUMHhDR184ZTJ5bnZvbl9tY2I5aEZoOFhmUTFwZTlMeGU3Tl9Xaw?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI 버튜버가 룸메이트 등 대형 IP 사각지대를 공략하고 있다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBka3lXWnkwOVR1V0ZfTnFSZjBpY21aN0dzd2dubTJhNHhCTTJmRjhTM0xmQXV6Uld1c0NyVF9PU3hsajc0RDRvWXJCRTdLXzdPeUtWeE9XUkNZSVdweWVibjk3OUpZZ0dITHfSAW9BVV95cUxQR1k3azFTbjhRdmFwWkZDZnY4WXBocWw4TTI1N3g5MzVBRW9mQl80cjhxdUh1ZmtGTnozQ1JBRmpZODVvTVdvWWFNNjlrR0FMcy03Qld0N0dhLW9qNXM5LTFiSlVZdF9ZQXhhUXY1dlE?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>굳갱랩스, 웹 기반 3D 아바타 엔진을 공개하며 기술을 선보였다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBzR2NIa1hMbXl5ei1aMjQwMC1VaWFaRzRWUkszcjA2aktaTmQwX0huQkstbUJ4N1Vsbm91YlM1ajdqQWhlMUlmelIwekhkXzFUM3YzaFVRTi0ydDVCWFFtRHNxU3lqYm9PdllkeFl5RkdfT1Rm?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>국내 버튜버 스타트업의 동향과 성공 비즈니스 모델을 분석했다.</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiSkFVX3lxTE0xdk9PaFFqdTVjQ3RFYjhCS1R6VVNZN2dHZ214bEJ4cHc5Zi1jZHFRZmxNUEVkZTZnQ3JzTlZBWE1TMHFuV3oxSnlR?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<section class="nx">
+<h2>최근 브리핑</h2>
+<div class="nx-grid">
+<a class="nx-card" href="https://ai-radar.kr/briefing/2026-12-23.html"><b>AI 업계 브리핑 2026-12-23</b><span class="mt">2026-12-23</span></a>
+<a class="nx-card" href="https://ai-radar.kr/briefing/2026-12-22.html"><b>AI 업계 브리핑 2026-12-22</b><span class="mt">2026-12-22</span></a>
+<a class="nx-card" href="https://ai-radar.kr/briefing/2026-12-21.html"><b>AI 업계 브리핑 2026-12-21</b><span class="mt">2026-12-21</span></a>
+</div>
+<h2>마감 챙기기</h2>
+<p>관심 공고를 담아 두면 '내 계획'에서 마감이 가까운 순으로 봅니다.</p>
+<p><a class="go" href="https://ai-radar.kr/?to=sub">담아서 마감 챙기기 →</a></p>
+<p><a class="go sec" href="https://ai-radar.kr/briefing/">AI 업계 브리핑 30일치 보기 →</a></p>
+<p><a href="https://ai-radar.kr/#board">AI 소식 나누는 커뮤니티 →</a></p>
+</section>
+<nav class="back">
+<a href="https://ai-radar.kr/briefing/">브리핑 전체 보기</a>
+<a href="https://ai-radar.kr/#newsrep">AI 레이더에서 보기</a>
+<a href="https://ai-radar.kr/">AI 레이더 홈</a>
+</nav>
+<p class="src">자료 수집일 2026-12-24 · 출처: 본문의 원문 링크</p>
+</main>
+<footer class="sf"><div class="sf-in"><p><a href="https://ai-radar.kr/">AI 레이더 홈</a><a href="https://ai-radar.kr/#board">커뮤니티</a><a href="https://ai-radar.kr/about/">소개</a><a href="https://ai-radar.kr/calendar/">마감 캘린더</a><a href="https://ai-radar.kr/weekly/">주간 정리</a><a href="https://ai-radar.kr/feed.xml">RSS</a><a href="https://ai-radar.kr/privacy/">개인정보처리방침</a><a href="https://ai-radar.kr/terms/">이용약관</a></p><p>AI 레이더는 공개된 정보를 모아 보여 주는 서비스입니다. 마감·요금은 바뀔 수 있으니 신청 전에 원문에서 다시 확인하세요.</p></div></footer>
+</body>
+</html>
