@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "company": "애플시드",
-  "intro": "애플시드가 직접 만들어 운영하는 AI 서비스입니다. 설치 없이 브라우저에서 바로 써 볼 수 있어요.",
+  "intro": "애플시드가 직접 만들어 운영하는 AI 서비스입니다. 대부분 설치 없이 브라우저에서 바로 써 볼 수 있어요.",
   "groups": ["만들기", "편집하기", "보고 듣기", "정보"],
   "services": [
     {
@@ -126,6 +126,17 @@
       "platforms": ["웹"],
       "badge": "",
       "image": "assets/covers/banner-enter.jpg"
+    },
+    {
+      "id": "cookieviewer",
+      "name": "쿠키미디어 뷰어",
+      "group": "보고 듣기",
+      "tagline": "영상·이미지·시퀀스·소리를 한 창에서",
+      "desc": "영상, 이미지, 이미지 시퀀스, 소리를 한 창에서 재생하고 나란히 비교하는 데스크톱 뷰어입니다. 맥과 윈도우에 설치해서 씁니다.",
+      "url": "https://cookieplay.app/viewer",
+      "platforms": ["맥", "윈도우"],
+      "badge": "",
+      "image": "assets/covers/svc-viewer.jpg"
     },
     {
       "id": "ai-radar",
