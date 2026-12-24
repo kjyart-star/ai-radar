@@ -2088,6 +2088,8 @@
   .nav-icon{ display:grid !important; }
   .sm{ position:fixed; top:0; left:0; right:0; bottom:0; z-index:200; display:flex; justify-content:center; align-items:flex-start; padding:9vh 16px 16px; }
   .sm[hidden]{ display:none; }
+  /* 입력칸 자체의 포커스 테두리는 끄고, 감싸는 상자의 테두리만 살짝 밝힌다 */
+  #smIn:focus,#smIn:focus-visible{ outline:none !important; box-shadow:none; }
   .sm-bg{ position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
   .sm-box{ position:relative; width:min(720px,100%); max-height:80vh; display:flex; flex-direction:column; border-radius:var(--r-lg);
            background:#252525; border:1px solid rgba(255,255,255,.12); box-shadow:0 30px 80px rgba(0,0,0,.55); overflow:hidden; }
@@ -2097,7 +2099,7 @@
   .sm-x:hover{ background:rgba(182,255,63,.2); }
   .sm-in{ margin:14px 24px 6px; display:flex; align-items:center; gap:12px; padding:0 20px; min-height:60px; border-radius:var(--r-md); background:rgba(255,255,255,.07);
           border:1px solid rgba(255,255,255,.14); }
-  .sm-in:focus-within{ border-color:rgba(182,255,63,.6); }
+  .sm-in:focus-within{ border-color:rgba(255,255,255,.34); }
   .sm-in svg{ width:20px; height:20px; flex:none; color:var(--muted-dark); }
   .sm-in input{ flex:1; min-width:0; background:transparent; border:0; outline:0; color:#fff; font-size:18px; min-height:56px; }
   .sm-in input::placeholder{ color:var(--muted-dark); }
