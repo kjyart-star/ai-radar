@@ -2802,7 +2802,7 @@ function fbReady(){ return !!(FB_CONFIG.apiKey && FB_CONFIG.projectId); }
 var FB_VAPID_KEY = "";
 var FB_SUBS_SYNC = true;
 /* 구글 캘린더 자동 연동 카드. false 면 #subs?gcal=1 로 한 번 들어온 브라우저(tlGcalBeta)에만 보인다 */
-var GCAL_SYNC_PUBLIC = false;
+var GCAL_SYNC_PUBLIC = true;
 
 /* ============ 자기 저장소 JSON (같은 출처 — CORS 없음) ============
    Google News·TechCrunch·Reddit·Devpost·힉스필드는 CORS 헤더를 주지 않아 브라우저에서
@@ -5104,7 +5104,7 @@ var TL_TABS = [
     "하고 싶은 일을 도구 여러 개로 나눠 끝내는 순서를 모았습니다."]
 ];
 var TL_SUBS_HERO = ["calc","내 구독","내 구독","","feat-calc","내 구독 · 구독료 계산기",
-  "쓰는 AI 구독을 담으면 월·연 비용과 갱신일을 한곳에서 챙길 수 있습니다. 이 브라우저에만 저장됩니다."];
+  "쓰는 AI 구독을 담으면 월·연 비용과 갱신일을 한곳에서 챙길 수 있습니다. 로그인하면 다른 기기에서도 이어집니다."];
 var TL_CAT_COVER = { "영상":"feat-find", "이미지":"feat-compare", "대화·검색":"newsrep", "음성·음악":"community",
                      "코딩·앱 제작":"tools", "글쓰기·문서":"gov", "업무 자동화":"contests", "로컬 AI":"feat-list" };
 var TL_CAT_COLOR = { "대화·검색":"#5aa9ff", "글쓰기·문서":"#f2b34a", "이미지":"#ff7d8f", "영상":"#8a7dff",
@@ -5683,18 +5683,47 @@ function gcalReq(method, path, body){
     });
   }, function(){ throw gcalFail("network"); });
 }
+/* 캘린더 id 는 계정 문서(subs/{uid}.gcalId)에도 둬서 다른 기기가 같은 캘린더를 쓴다. 실패해도 연동은 계속한다 */
+function gcalAccountRef(){ return (FB_SUBS_SYNC && bdUser && fbDb) ? fbDb.collection("subs").doc(bdUser.uid) : null; }
+function gcalSaveAccount(id){
+  var ref = gcalAccountRef();
+  if (ref) ref.update({ gcalId:id })["catch"](function(){});
+}
+function gcalAccountId(){
+  var ref = gcalAccountRef();
+  if (!ref) return Promise.resolve("");
+  return ref.get().then(function(d){
+    var id = d.exists ? (d.data() || {}).gcalId : "";
+    return typeof id === "string" ? id : "";
+  }, function(){ return ""; });
+}
 function gcalMakeCal(){
   return gcalReq("POST", "/calendars", { summary:GCAL_NAME, timeZone:"Asia/Seoul" }).then(function(c){
     gcalSet("tlGcalId", c.id);
+    gcalSaveAccount(c.id);
     return c.id;
   });
 }
-function gcalCal(){
-  var id = gcalGet("tlGcalId");
-  if (!id) return gcalMakeCal();
+/* 있으면 id, 없어졌으면 "" */
+function gcalCheckCal(id){
+  if (!id) return Promise.resolve("");
   return gcalReq("GET", "/calendars/" + encodeURIComponent(id)).then(function(){ return id; }, function(e){
-    if (e.gcal === "gone") return gcalMakeCal();
+    if (e.gcal === "gone") return "";
     throw e;
+  });
+}
+/* 이 브라우저의 id → 계정의 id → 새로 만들기 */
+function gcalCal(){
+  return gcalAccountId().then(function(remote){
+    var local = gcalGet("tlGcalId");
+    return gcalCheckCal(local).then(function(id){
+      return id || (remote !== local ? gcalCheckCal(remote) : "");
+    }).then(function(id){
+      if (!id) return gcalMakeCal();
+      gcalSet("tlGcalId", id);
+      if (!remote) gcalSaveAccount(id);      /* 이미 만들어 둔 캘린더를 계정에 올린다 */
+      return id;
+    });
   });
 }
 function gcalList(base, token, out){
@@ -5836,6 +5865,7 @@ function gcalPaint(){
   }
   el.innerHTML = "<div class='sc'><div class='sc-who'><h4>구글 캘린더 자동 연동</h4></div>" +
     "<p class='sc-meta' role='status'>" + esc(msg) + "</p>" +
+    (!bdUser || (!gcalOn() && !gcalOffNote) ? "<p class='sc-meta'>앱이 만든 전용 캘린더만 다루고, 기존 일정은 읽지 않습니다</p>" : "") +
     (bdUser && gcalErr ? "<p class='sc-meta' role='alert'>" + esc(gcalErrText(gcalErr)) + "</p>" : "") +
     (btns ? "<p class='tl-fnav'>" + btns + "</p>" : "") + "</div>";
   el.querySelectorAll("[data-gc]").forEach(function(b){
@@ -6286,7 +6316,7 @@ function renderTools(){
    담은 구독 카드 · 월 합계 요약 · 로고 고르기 · 다가오는 결제. 저장은 localStorage "tlSubs" 하나다. */
 function renderSubs(){
   if (tlQuery().gcal === "1") gcalSet("tlGcalBeta", "1");
-  setKicker(["내 구독", "이 브라우저에만 저장"]);
+  setKicker(["내 구독", "비용과 갱신일 관리"]);
   setFacts([]);
   C.innerHTML =
     "<section class='tl-pane on' style='padding-top:calc(var(--navh) + 8px)'><div class='inner'>" +
@@ -6313,7 +6343,7 @@ function renderSubs(){
         "<div data-pick>" + emptyNote("불러오는 중입니다.") + "</div></div>" +
       "<div><h3 class='sec-t'>다가오는 결제</h3><div data-tl></div></div>" +
       "<div data-pushhost></div>" +
-      "<p class='tl-note'>금액과 날짜는 직접 넣는 값이며 이 브라우저에만 저장되고 서버로 보내지 않습니다. 갱신일·마감일을 넣은 구독은 캘린더 파일(.ics)로 내려받아 구글·애플·아웃룩 캘린더에서 가져올 수 있습니다.</p>" +
+      "<p class='tl-note'>금액과 날짜는 직접 넣는 값이며 기본은 이 브라우저에만 저장됩니다. 로그인하면 내 계정에 동기화되고, 캘린더 자동 연동을 켜면 내 구글 캘린더에 일정으로 들어갑니다. 갱신일·마감일을 넣은 구독은 캘린더 파일(.ics)로 내려받아 구글·애플·아웃룩 캘린더에서 가져올 수 있습니다.</p>" +
     "</div></section>";
   pushMount(C.querySelector("[data-pushhost]"));
   gcalPaint();
@@ -11749,7 +11779,8 @@ function subsSyncUp(){
   if (!FB_SUBS_SYNC || !bdUser || !fbDb || mySubs.length > 100) return;
   var at = Date.now();
   try { localStorage.setItem("tlSubsAt", String(at)); } catch(e){}
-  fbDb.collection("subs").doc(bdUser.uid).set({ items: mySubs, updatedAt: at })["catch"](function(){});
+  /* merge: 계정 문서의 gcalId 는 남긴다. items 는 배열이라 통째로 바뀐다 */
+  fbDb.collection("subs").doc(bdUser.uid).set({ items: mySubs, updatedAt: at }, { merge:true })["catch"](function(){});
 }
 function subsSyncLogin(){
   if (!FB_SUBS_SYNC || !bdUser || !fbDb) return;
@@ -11757,15 +11788,16 @@ function subsSyncLogin(){
   ref.get().then(function(d){
     var local = 0;
     try { local = Number(localStorage.getItem("tlSubsAt")) || 0; } catch(e){}
-    if (!d.exists){ if (mySubs.length <= 100) ref.set({ items: mySubs, updatedAt: local || Date.now() })["catch"](function(){}); return; }
+    if (!d.exists){ if (mySubs.length <= 100) ref.set({ items: mySubs, updatedAt: local || Date.now() }, { merge:true })["catch"](function(){}); return; }
     var o = d.data() || {}, at = Number(o.updatedAt) || 0;
+    if (typeof o.gcalId === "string" && o.gcalId && !gcalGet("tlGcalId")) gcalSet("tlGcalId", o.gcalId);
     if (at > local && o.items instanceof Array){
       mySubs = o.items.filter(function(x){ return x && typeof x === "object" && x.k; });
       try { localStorage.setItem("tlSubs", JSON.stringify(mySubs)); localStorage.setItem("tlSubsAt", String(at)); } catch(e){}
       subsChanged();
       gcalTouched();
     } else if (local > at && mySubs.length <= 100){
-      ref.set({ items: mySubs, updatedAt: local })["catch"](function(){});
+      ref.set({ items: mySubs, updatedAt: local }, { merge:true })["catch"](function(){});
     }
   }, function(){});
 }

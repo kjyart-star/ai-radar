@@ -584,10 +584,14 @@ service cloud.firestore {
     match /subs/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-                    && request.resource.data.keys().hasOnly(['items','updatedAt'])
+                    && request.resource.data.keys().hasOnly(['items','updatedAt','gcalId'])
                     && request.resource.data.items is list
                     && request.resource.data.items.size() <= 100
-                    && request.resource.data.updatedAt is number;
+                    && request.resource.data.updatedAt is number
+                    && (!('gcalId' in request.resource.data)
+                        || (request.resource.data.gcalId is string
+                            && request.resource.data.gcalId.size() >= 1
+                            && request.resource.data.gcalId.size() <= 200));
     }
 
     /* ---------------- 발송 기록 ----------------
