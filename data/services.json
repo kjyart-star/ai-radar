@@ -198,6 +198,19 @@
       "image": "assets/covers/svc-files.jpg"
     },
     {
+      "id": "my-dashboard",
+      "name": "나만의 대시보드",
+      "group": "생산성",
+      "tagline": "필요한 것만 골라 놓는 내 화면",
+      "desc": "시계, 일정, 시세, 메모 위젯을 원하는 자리에 놓고 크기를 바꿔 쓰는 개인 화면입니다. 로그인 없이 쓸 수 있게 준비하고 있습니다.",
+      "url": "https://my-dashboard.kjyart.workers.dev/",
+      "platforms": [
+        "웹"
+      ],
+      "badge": "준비 중",
+      "image": "assets/covers/svc-dashboard.jpg"
+    },
+    {
       "id": "pomodoro-focus",
       "name": "포모도로 포커스",
       "group": "생산성",
