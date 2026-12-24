@@ -184,6 +184,19 @@
       "image": "assets/covers/svc-ytko.jpg"
     },
     {
+      "id": "cookievoice",
+      "name": "쿠키보이스",
+      "group": "보고 듣기",
+      "tagline": "문서를 한국어 목소리로 듣기",
+      "desc": "한글·워드·PDF 문서를 한국어 음성으로 읽어 주고 MP3와 자막으로 저장합니다. 설치와 가입 없이 브라우저에서 쓰고, 문서는 기기 밖으로 나가지 않습니다.",
+      "url": "https://cookievoice.kjyart.workers.dev/intro/",
+      "platforms": [
+        "웹"
+      ],
+      "badge": "무료",
+      "image": "assets/covers/svc-voice.jpg"
+    },
+    {
       "id": "cookiefiles",
       "name": "쿠키파일",
       "group": "생산성",
