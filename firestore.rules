@@ -455,6 +455,38 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    /* ---------------- 나만의 대시보드: 템플릿 커뮤니티 ----------------
+       읽기는 누구나, 올리기는 로그인한 본인 이름으로만, 수정 불가, 삭제는 본인만.
+       신고는 쓰기만 됩니다. */
+    match /shared_templates/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['ownerUid','ownerName','title','description','category','widgetCount','payload','formatVersion','createdAt'])
+        && request.resource.data.keys().hasOnly(['ownerUid','ownerName','title','description','category','widgetCount','payload','formatVersion','createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerName is string && request.resource.data.ownerName.size() >= 1 && request.resource.data.ownerName.size() <= 20
+        && request.resource.data.title is string && request.resource.data.title.size() >= 1 && request.resource.data.title.size() <= 40
+        && request.resource.data.description is string && request.resource.data.description.size() <= 200
+        && request.resource.data.category in ['투자','뉴스','일정','업무','생활','창작','화면']
+        && request.resource.data.widgetCount is int && request.resource.data.widgetCount >= 1 && request.resource.data.widgetCount <= 100
+        && request.resource.data.payload is string && request.resource.data.payload.size() <= 100000
+        && request.resource.data.formatVersion is int
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /template_reports/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['templateId','reporterUid','reason','createdAt'])
+        && request.resource.data.keys().hasOnly(['templateId','reporterUid','reason','createdAt'])
+        && request.resource.data.templateId is string && request.resource.data.templateId.size() <= 128
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.reason is string && request.resource.data.reason.size() >= 1 && request.resource.data.reason.size() <= 200
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+
     /* ---------------- 웹 푸시 알림 토큰 ----------------
        기기(브라우저)마다 FCM 토큰 하나. 본인만 읽고 쓰고 지웁니다.
        prefs 는 알림 종류별 켜기·끄기(deadline: 담은 것 마감, subs: 내 구독 갱신·마감).
