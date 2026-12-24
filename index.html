@@ -2010,6 +2010,33 @@
   .hs-amt .sp-m{ min-width:0; }
   .hs-eye{ flex:none; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; padding:0; border:0; border-radius:var(--r-sm); background:var(--fill); color:var(--muted-dark); cursor:pointer; }
   .hs-eye svg{ width:20px; height:20px; }
+  .pn-subs{ display:flex; align-items:stretch; }
+  .pn-subs .ps-th{ flex:none; width:132px; display:block; }
+  .pn-subs .ps-th .cvi{ position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; }
+  .pn-subs .pn-bd{ flex:1; min-width:0; padding:16px 20px; display:flex; align-items:center; }
+  .pn-subs .pn-bd > .fx{ flex:1; min-width:0; }
+  .pn-subs .ps-go{ flex:none; align-self:center; margin:0 20px 0 0; }
+  .pn-subs .hs{ display:flex; align-items:center; gap:14px 28px; }
+  .pn-subs .hs-sum{ flex:none; min-width:0; }
+  .pn-subs .hs-sum .sp-k{ font-size:14px; }
+  .pn-subs .sp-k b,.pn-subs .hs-line b{ margin-right:8px; font-size:15px; font-weight:600; color:#fff; }
+  .pn-subs .hs-amt{ flex-wrap:wrap; gap:4px 10px; margin-top:2px; }
+  .pn-subs .hs-sum .sp-m{ margin:0; font-size:28px; line-height:1.3; }
+  .pn-subs .sp-note{ margin:0; font-size:13.5px; }
+  .pn-subs .hs-list{ flex:1; min-width:0; gap:8px; justify-items:end; }
+  .pn-subs .hs-row{ width:100%; max-width:460px; padding:8px 12px; gap:12px; }
+  .pn-subs .hs-more{ margin:0; text-align:right; }
+  .pn-subs .hs-line{ margin:0 0 10px; font-size:15px; }
+  @media (max-width:860px){
+    .pn-subs{ flex-wrap:wrap; }
+    .pn-subs .ps-th{ display:none; }
+    .pn-subs .pn-bd{ flex:1 1 100%; padding:14px 16px 10px; }
+    .pn-subs .ps-go{ margin:0 16px 14px; }
+    .pn-subs .hs{ flex-direction:column; align-items:stretch; }
+    .pn-subs .hs-list{ justify-items:stretch; }
+    .pn-subs .hs-row{ max-width:none; }
+    .pn-subs .hs-more{ text-align:left; }
+  }
   .hs-pk{ margin-top:18px; }
   .hs-intro{ position:relative; overflow:hidden; border-radius:var(--r-card); min-height:120px; display:flex; align-items:flex-end; background:#2d2d2d; }
   .hs-intro .cvi-box{ position:absolute; top:0; left:0; right:0; bottom:0; }
@@ -11147,10 +11174,9 @@ function homeSubsPaint(){
     var T = subsTotals(byId), hide = homeSubsHidden(),
         soon = subsSorted(byId).filter(function(o){ return o.nx && o.nx.n >= 0 && o.nx.n <= 7; });
     var amt = function(n){ return hide ? "₩•••••" : esc(subWon(n)); };
-    html = "<div class='hs'><div class='hs-sum'><p class='sp-k'>월 합계 · 구독 " + T.n + "개</p>" +
-      "<div class='hs-amt'><p class='sp-m tnum'>" + amt(T.month) + "</p>" + homeSubsEyeHtml(hide) + "</div>" +
-      "<p class='sp-note tnum'>연 " + amt(T.year) + (T.dueCnt ? " · 이번 달 결제 예정 " + amt(T.dueAmt) : "") + "</p>" +
-      "<p class='cta-row' style='margin-top:14px'><a class='btn solid' href='" + esc(go) + "'>내 구독 열기</a></p></div>" +
+    html = "<div class='hs'><div class='hs-sum'><p class='sp-k'><b>내 구독</b> 월 합계 · " + T.n + "개</p>" +
+      "<div class='hs-amt'><p class='sp-m tnum'>" + amt(T.month) + "</p>" + homeSubsEyeHtml(hide) +
+      "<p class='sp-note tnum'>연 " + amt(T.year) + (T.dueCnt ? " · 이번 달 결제 예정 " + amt(T.dueAmt) : "") + "</p></div></div>" +
       "<div class='hs-list'>" + (soon.length ? soon.map(function(o){
         var t = o.v.t;
         var g = subGcal(o.s, byId);
@@ -11167,9 +11193,8 @@ function homeSubsPaint(){
       .filter(Boolean).slice(0, 8).map(function(t){
         return "<button type='button' class='hs-chip' data-hsub='" + esc(t.id) + "'>" + tlToolLogo(t, 28) + esc(t.name) + "</button>";
       }).join("");
-    html = "<p class='hs-line'>쓰는 AI 구독을 담으면 한 달 비용과 갱신일을 챙겨 드립니다. 로고를 눌러 바로 담아 보세요.</p>" +
-      "<div class='hs-chips'>" + chips + "</div>" +
-      "<p class='cta-row' style='margin-top:16px'><a class='btn solid' href='" + esc(go) + "'>내 구독 열기</a></p>";
+    html = "<p class='hs-line'><b>내 구독</b> 쓰는 AI 구독을 담으면 한 달 비용과 갱신일을 챙겨 드립니다. 로고를 눌러 바로 담아 보세요.</p>" +
+      "<div class='hs-chips'>" + chips + "</div>";
   }
   if (bdUser && gcalOn() && !gcalBusy && gcalGet("tlGcalPending") === "1")
     html += "<p class='hs-more'><a href='" + esc(go) + "'>캘린더에 반영하기</a></p>";
@@ -11251,9 +11276,9 @@ function renderHome(){
     "</div></div></section>" +
 
     "<section class='section paper hm-sec'><div class='inner'>" +
-      "<div class='pn'><div class='pn-hd'><div class='cvi-box'>" + tlCvImg("feat-calc") + "</div><div><h3>내 구독</h3><p>쓰는 AI 구독의 한 달 비용과 갱신일</p></div>" +
-        "<a class='hm-all' href='" + esc(BASE + "#subs") + "'>내 구독 열기</a></div>" +
-        "<div class='pn-bd' id='homeSubsBody'></div></div>" +
+      "<div class='pn pn-subs'><a class='ps-th cvi-box lt' href='" + esc(BASE + "#subs") + "' aria-label='내 구독 열기' tabindex='-1'>" + tlCvImg("feat-calc") + "</a>" +
+        "<div class='pn-bd' id='homeSubsBody'></div>" +
+        "<a class='hm-all ps-go' href='" + esc(BASE + "#subs") + "'>내 구독 열기</a></div>" +
     "</div></section>" +
 
     "<section class='section paper hm-sec' id='homeNewsSec' style='display:none'><div class='inner'>" +
