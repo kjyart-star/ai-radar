@@ -403,6 +403,101 @@ async function enrichBriefImages(picks) {
   log(`  · 실제URL ${urlOk}/${total} 해석 · og이미지 ${imgOk}건 확보 · 해석실패 ${resFail}`);
 }
 
+/* ---- 1차 원출처 RSS: 각 회사·매체가 직접 내는 공개 피드 ----
+   제목·원문 링크·출처 이름만 쓴다(본문·요약은 가져오지 않는다). 다른 뉴스레터는 긁지 않는다.
+   only: AI 전용이 아닌 피드는 제목(ai-and-ml 처럼 주소로 가를 수 있으면 주소)으로 거른다. */
+const AI_TITLE = /(^|[^A-Za-z])(AI|AGI|LLMs?|GPT|MCP|RAG)(?![A-Za-z])|ChatGPT|OpenAI|Anthropic|Claude|Gemini|Copilot|Codex|DeepSeek|Qwen|Llama|Mistral|Hugging ?Face|\bagent(s|ic)?\b|인공지능|생성형|챗봇|챗GPT|오픈AI|앤트로픽|클로드|제미나이|딥시크|에이전트|딥러닝|머신러닝|파운데이션 모델/i;
+const byTitle = (x) => AI_TITLE.test(x.title);
+const BRIEF_FEED_SECTIONS = [
+  { name: "AI 공식 발표", perSource: 2, max: 8, feeds: [
+    { src: "OpenAI", url: "https://openai.com/news/rss.xml" },
+    { src: "Google DeepMind", url: "https://deepmind.google/blog/rss.xml" },
+    { src: "Google AI", url: "https://blog.google/innovation-and-ai/technology/ai/rss/" },
+    { src: "Hugging Face", url: "https://huggingface.co/blog/feed.xml" },
+    { src: "Mistral AI", url: "https://mistral.ai/news/rss" },
+    { src: "Meta Engineering", url: "https://engineering.fb.com/category/ai-research/feed/" },
+    { src: "Microsoft", url: "https://news.microsoft.com/source/feed/", only: byTitle },
+    { src: "NVIDIA", url: "https://blogs.nvidia.com/feed/", only: byTitle },
+    { src: "GitHub", url: "https://github.blog/ai-and-ml/feed/", only: (x) => /\/ai-and-ml\//.test(x.url) },
+    { src: "Vercel", url: "https://vercel.com/atom", only: byTitle },
+  ] },
+  { name: "개발자·국내 소식", perSource: 4, max: 8, feeds: [
+    { src: "GeekNews", url: "https://news.hada.io/rss/news", only: byTitle },
+    { src: "AI타임스", url: "https://www.aitimes.com/rss/allArticle.xml", only: byTitle },
+  ] },
+];
+const FEED_MAX_AGE_DAYS = 14;
+
+function cleanUrl(u) {
+  try {
+    const x = new URL(u);
+    for (const k of [...x.searchParams.keys()]) { if (/^utm_/i.test(k) || k === "ref") x.searchParams.delete(k); }
+    return x.href.replace(/\(/g, "%28").replace(/\)/g, "%29");   // 괄호는 (출처: …) 마커를 깨뜨린다
+  } catch { return u; }
+}
+/* 직접 피드의 제목에는 언론사 꼬리가 없으므로 briefNormTitle 처럼 하이픈 뒤를 자르지 않는다
+   ("GPT-6 …" 가 "gpt" 로 뭉개진다) */
+const fullTitleKey = (t) => String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
+/* 같은 사건 다른 언론사 근접중복 — 화면 richReport 와 같은 기준(단어 60% 공유) */
+function nearDup(toks, pickedToks) {
+  return toks.length >= 3 && pickedToks.some((o) =>
+    toks.filter((w) => o.indexOf(w) >= 0).length >= Math.min(toks.length, o.length) * 0.6);
+}
+
+async function pickFeedSections(seen, runKeys, pickedToks) {
+  const since = new Date(Date.now() - FEED_MAX_AGE_DAYS * 86400000).toISOString();
+  const picks = [];
+  for (const sec of BRIEF_FEED_SECTIONS) {
+    const lists = await Promise.all(sec.feeds.map(async (f) => {
+      try {
+        return parseFeed(await get(f.url, { timeout: BRIEF_TIMEOUT * 2 }))
+          .filter((x) => x.date >= since && (!f.only || f.only(x)))
+          .map((x) => ({
+            /* 화면은 " - "·" — " 뒤를 잘라 출처·설명으로 읽는다 */
+            title: x.title.replace(/\s+[-—]\s+/g, " · "), src: f.src, url: cleanUrl(x.url), date: x.date,
+          }));
+      } catch (e) {
+        log(`  ! [${sec.name}] ${f.src} 실패: ${e.message}`);
+        return [];
+      }
+    }));
+    const cand = lists.flat().sort((a, b) => b.date.localeCompare(a.date));
+    const picked = [], perSrc = {};
+    for (const c of cand) {
+      if (picked.length >= sec.max) break;
+      if ((perSrc[c.src] || 0) >= sec.perSource) continue;
+      const keys = [fullTitleKey(c.title), "url:" + c.url];
+      const toks = briefTokens(c.title);
+      if (!keys[0] || keys.some((k) => seen[k] || runKeys.has(k)) || nearDup(toks, pickedToks)) continue;
+      picked.push(c);
+      perSrc[c.src] = (perSrc[c.src] || 0) + 1;
+      keys.forEach((k) => runKeys.add(k));
+      pickedToks.push(toks);
+    }
+    log(`  · ${sec.name}: ${picked.length}건 (후보 ${cand.length})`);
+    if (picked.length) picks.push({ name: sec.name, items: picked });
+  }
+  return picks;
+}
+
+/* 직접 피드의 주소는 이미 원문이라 해석 없이 og:image 만 붙인다 */
+async function enrichFeedImages(picks) {
+  let ok = 0, total = 0;
+  for (const p of picks) {
+    for (const it of p.items) {
+      total++;
+      it.finalUrl = it.url;
+      it.img = "";
+      try {
+        const og = extractOgImage(await fetchArticleHtml(it.url), it.url);
+        if (og && await imageReachable(og)) { it.img = og; ok++; }
+      } catch { /* 사진 없이 낸다 */ }
+    }
+  }
+  log(`  · 원출처 og이미지 ${ok}/${total}건 확보`);
+}
+
 async function collectBrief() {
   log("[자체 브리핑]");
   const today = kstToday();
@@ -415,7 +510,9 @@ async function collectBrief() {
   const runKeys = new Set();   // 이번 실행에서 이미 뽑은 정확 키(카테고리 간 중복 방지)
   const pickedToks = [];       // 이번 실행에서 이미 뽑은 제목 토큰(근접중복 방지)
   const picks = [];            // [{ name, items:[{title,src,url,...}] }] — URL/이미지 해석 후 문자열로 조판
-  let totalItems = 0;
+  /* 원출처 섹션을 먼저 뽑는다 — 아래 카테고리와 겹치면 이쪽이 남는다 */
+  const feedPicks = await pickFeedSections(seen, runKeys, pickedToks);
+  let totalItems = feedPicks.reduce((n, p) => n + p.items.length, 0);
 
   for (const cat of BRIEF_CATEGORIES) {
     const cand = [];
@@ -439,7 +536,7 @@ async function collectBrief() {
 
     const picked = [];
     for (const c of cand) {
-      if (seen[c.key] || runKeys.has(c.key)) continue;   // 지난 날짜 or 이번 실행 정확 중복
+      if (seen[c.key] || runKeys.has(c.key) || runKeys.has(fullTitleKey(c.title))) continue;   // 지난 날짜 or 이번 실행 정확 중복
       const toks = briefTokens(c.title);
       let dup = false;
       if (toks.length >= 3) {
@@ -472,9 +569,19 @@ async function collectBrief() {
 
   /* 뽑힌 기사에만 실제 URL 해석 + og:image 수집 (실패는 기사별 폴백) */
   await enrichBriefImages(picks);
+  await enrichFeedImages(feedPicks);
+  /* Google News 는 원문 주소를 해석한 뒤에야 안다. 같은 글이 제목만 다르게 다시 잡히면 여기서 뺀다 */
+  for (const p of picks) {
+    p.items = p.items.filter((it) => {
+      const k = "url:" + cleanUrl(it.finalUrl);
+      if (seen[k] || runKeys.has(k)) { totalItems--; return false; }
+      runKeys.add(k);
+      return true;
+    });
+  }
 
   /* 조판: "(img: og) • 제목 - 출처 (출처: 실제URL)" — og 없으면 img 마커 생략(실제 파비콘이 뜬다) */
-  const sections = picks.map((p) => {
+  const sections = [...feedPicks, ...picks].filter((p) => p.items.length).map((p) => {
     const lines = p.items.map((it) =>
       (it.img ? "(img: " + it.img + ") " : "") +
       "• " + it.title + (it.src ? " - " + it.src : "") + " (출처: " + it.finalUrl + ")");
