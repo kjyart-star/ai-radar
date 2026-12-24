@@ -194,7 +194,7 @@
       "koreanUI": true
     },
     "freepik": {
-      "name": "Freepik",
+      "name": "Magnific",
       "price": null,
       "priceMonthly": null,
       "freeStart": null,
@@ -221,14 +221,6 @@
       "name": "Civitai",
       "price": "월 $10 (Bronze)",
       "priceMonthly": 10,
-      "freeStart": null,
-      "freeNote": null,
-      "koreanUI": null
-    },
-    "magnific": {
-      "name": "Magnific",
-      "price": null,
-      "priceMonthly": null,
       "freeStart": null,
       "freeNote": null,
       "koreanUI": null
@@ -783,14 +775,6 @@
       "priceMonthly": 15,
       "freeStart": false,
       "freeNote": "30일 무료 체험",
-      "koreanUI": null
-    },
-    "relay-app": {
-      "name": "Relay.app",
-      "price": null,
-      "priceMonthly": null,
-      "freeStart": null,
-      "freeNote": null,
       "koreanUI": null
     },
     "relevance-ai": {

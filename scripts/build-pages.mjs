@@ -10,7 +10,7 @@
 //   - 슬러그는 한 번 정하면 바꾸지 않는다 (data/slugs.json 이 원본)
 //   - 데이터에서 빠진 항목의 HTML 은 지우지 않는다 (이미 색인된 주소를 404 로 만들지 않는다)
 //   - 날짜가 "미정" 이면 JSON-LD 에 날짜 필드를 아예 넣지 않는다
-//   - 자동 리다이렉트 없음. 사람이 눌러서 이동한다
+//   - 자동 리다이렉트 없음. 사람이 눌러서 이동한다 (예외: 합치거나 뺀 AI 도구의 옛 주소 — MOVED_TOOLS)
 //   - 외부 의존성 없음 (Node 20 표준 라이브러리만)
 //
 // 도메인을 옮길 때:
@@ -448,6 +448,14 @@ const contestsData = loadJson("data/contests.json");
 const overseasData = loadJson("data/overseas-contests.json");
 const pubData = loadJson("data/pub.json");
 const govData = loadJson("data/gov-pub.json");
+const briefData = loadJson("data/brief.json");
+
+// 브리핑은 화면(index.html)처럼 자체 수집분(brief.json)이 같은 날짜의 pub.json 보다 앞선다.
+// brief.json 은 하루치만 남으므로 지난 날짜는 pub.json 을 쓴다. 같은 날짜는 배열 앞선 것이 이긴다.
+const REPORTS = [
+  ...(briefData && briefData.content ? [briefData] : []),
+  ...(pubData && Array.isArray(pubData.reports) ? pubData.reports : []),
+];
 
 // priority: 접수 중인 항목을 접수 마감된 항목보다 위에 둔다
 const sitemap = []; // {path, lastmod, priority}
@@ -735,6 +743,8 @@ ${backNav("gov", "funding/", "지원사업 전체 보기")}`
 // 둘 다 같은 결과로 만든다.
 const BULLET = /^([•·*+]|-)\s+/;
 const HEADING = /^(?:■|#{1,6})\s*/;
+// 자체 브리핑은 "(img: URL) • 제목" 처럼 사진 표시가 글머리 앞에 온다. 글머리 판정 전에 떼어낸다.
+const LEAD_IMG = /^\(img:[^\n]*?\)\s*(?=[•·*+-]\s)/;
 
 // "• 제목 — 요약 (출처: URL) (img: URL)" → {title, summary, src}
 function parseBullet(line) {
@@ -762,7 +772,7 @@ function renderBriefingBody(content) {
     }
   };
   for (const raw of String(content || "").split(/\r?\n/)) {
-    const line = raw.trim();
+    const line = raw.trim().replace(LEAD_IMG, "");
     if (!line) continue;
     if (/^-{3,}$/.test(line)) continue; // 구분선
     if (HEADING.test(line)) {
@@ -805,7 +815,7 @@ function renderBriefingBody(content) {
 function briefingHeadlines(content, max = 3) {
   const heads = [];
   for (const raw of String(content || "").split(/\r?\n/)) {
-    const line = raw.trim();
+    const line = raw.trim().replace(LEAD_IMG, "");
     if (BULLET.test(line)) {
       const b = parseBullet(line);
       if (b.title) heads.push(b.title);
@@ -818,7 +828,7 @@ function briefingHeadlines(content, max = 3) {
 const briefingList = [];
 const seenBriefing = new Set();
 
-for (const r of pubData && Array.isArray(pubData.reports) ? pubData.reports : []) {
+for (const r of REPORTS) {
   const date = isoDate(r.report_date);
   if (!date) continue;
   if (seenBriefing.has(date)) continue; // 같은 날짜가 둘이면 배열 순서상 앞선 것을 쓴다
@@ -1162,6 +1172,8 @@ const CATS = {
 };
 const catOf = (t) => CATS[t.category] || { slug: "etc", label: t.category || "기타", noun: "AI 도구", intro: "", tips: [] };
 const CAT_LIST = Object.values(CATS);
+// 분야 이름이 "AI" 로 끝나면(로컬 AI) 뒤에 "AI 도구"를 붙이지 않는다
+const catTools = (c) => `${c.label}${/AI$/.test(c.label) ? "" : " AI"} 도구`;
 const toolsOfCat = (c) => TOOLS.filter((t) => t.category === c);
 const isHubCat = (c) => CATS[c];
 
@@ -1300,7 +1312,7 @@ function toolMetaText(t) {
   const nm = t.name;
   let title, desc;
   if (v === 0) {
-    title = `${nm} 요금·무료 조건 정리 — ${c.label} AI 도구`;
+    title = `${nm} 요금·무료 조건 정리 — ${catTools(c)}`;
     desc = `${nm} — ${d}. ${facts.join(" · ")}. 확인일 ${checkedOf(t)}.`;
   } else if (v === 1) {
     title = `${nm} 한눈에 보기 — 요금·한국어 지원·비슷한 도구`;
@@ -1450,7 +1462,7 @@ function emitToolHubs() {
     ld: itemListOf("AI 도구 모음", entries(TOOLS)),
     lastmod: toolsStamp, priority: "0.9", crumbs: [["AI 도구", "tools/"]],
     body: `<h1>AI 도구 ${TOOLS.length}개 모음</h1>
-<p class="sum">분야별로 AI 도구를 모아 무료로 시작할 수 있는지, 가장 싼 유료 요금이 얼마인지, 한국어 화면이 있는지를 확인일과 함께 정리했습니다. 확인되지 않은 값은 「${NEED}」으로 표시합니다.</p>
+<p class="sum">분야별로 AI 도구를 모아 무료로 시작할 수 있는지, 가장 싼 유료 요금이 얼마인지, 한국어 화면이 있는지를 확인일과 함께 정리했습니다. 확인되지 않은 값은 「${NEED}」로 표시합니다.</p>
 <p><a class="go" href="${SITE_BASE}/#tools">AI 레이더에서 골라 보기 →</a><a class="go sec" href="${U("tools/free/")}">무료로 시작 (${free.length})</a><a class="go sec" href="${U("tools/korean/")}">한국어 화면 (${ko.length})</a></p>
 <p class="src">확인일 ${esc(toolsStamp)} · 출처: 각 도구 상세 페이지에 적은 공식 요금 페이지</p>
 ${CAT_LIST.map((c) => {
@@ -1465,11 +1477,11 @@ ${CAT_LIST.map((c) => {
     const list = toolsOfCat(name);
     const nf = list.filter((t) => t.freeStart === true).length;
     emitPage({
-      path: `tools/category/${c.slug}/`, title: `${c.label} AI 도구 ${list.length}개 — 무료 시작·요금 비교`,
+      path: `tools/category/${c.slug}/`, title: `${catTools(c)} ${list.length}개 — 무료 시작·요금 비교`,
       description: `${c.label} 분야 AI 도구 ${list.length}개 중 무료로 시작할 수 있는 것은 확인된 기준 ${nf}개입니다. 가장 싼 유료 요금과 한국어 화면 지원 여부를 표로 견줍니다.`,
-      ld: itemListOf(`${c.label} AI 도구`, entries(list)), lastmod: toolsStamp, priority: "0.7",
+      ld: itemListOf(`${catTools(c)}`, entries(list)), lastmod: toolsStamp, priority: "0.7",
       crumbs: [["AI 도구", "tools/"], [c.label, `tools/category/${c.slug}/`]],
-      body: `<h1>${esc(c.label)} AI 도구 ${list.length}개</h1>
+      body: `<h1>${esc(catTools(c))} ${list.length}개</h1>
 <p class="sum">${esc(c.intro)}</p>
 <ul>${c.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 <h2>요금·무료 조건 표</h2>
@@ -1581,9 +1593,9 @@ function emitCompare() {
     const v = variant(a.id + b.id, 3);
     const title = v === 0 ? `${a.name} vs ${b.name} — 요금·무료 조건 비교` : v === 1 ? `${a.name} · ${b.name} 비교: 무료 시작과 가격 차이` : `${a.name} · ${b.name}, 무엇이 다를까 — 요금 비교`;
     const facts = [`무료 시작 ${a.name} ${freeLabel(a)} / ${b.name} ${freeLabel(b)}`, `가장 싼 유료 요금 ${priceLabel(a)} / ${priceLabel(b)}`].join(", ");
-    const description = v === 0 ? `${a.name}와 ${b.name}를 확인된 데이터로 견줍니다. ${facts}. 우열을 가리지 않고 사실만 정리했습니다.`
+    const description = v === 0 ? `${a.name} · ${b.name} 두 도구를 확인된 데이터로 견줍니다. ${facts}. 우열을 가리지 않고 사실만 정리했습니다.`
       : v === 1 ? `${facts}. ${sameCat ? catOf(a).label + " 분야의" : "서로 다른 분야의"} 두 도구를 한국어 화면 지원 여부와 함께 비교합니다.`
-      : `무료로 시작할 수 있는지, 얼마부터 유료인지, 한국어 화면이 있는지. ${a.name}과 ${b.name}의 확인된 정보를 표로 정리했습니다.`;
+      : `무료로 시작할 수 있는지, 얼마부터 유료인지, 한국어 화면이 있는지. ${a.name} · ${b.name}의 확인된 정보를 표로 정리했습니다.`;
     const row = (k, fa, fb) => `<tr><th scope="row">${esc(k)}</th><td>${fa}</td><td>${fb}</td></tr>`;
     const lnk = (t, u) => (u ? `<a href="${esc(u)}" target="_blank" rel="nofollow noopener">보기</a>` : NEED);
     emitPage({
@@ -1785,7 +1797,7 @@ const md = (iso) => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
 
 const weeklyList = [];
 function emitWeekly() {
-  const reports = pubData && Array.isArray(pubData.reports) ? pubData.reports : [];
+  const reports = REPORTS;
   const weeks = new Map();
   const ensure = (iso) => {
     const w = isoWeek(iso);
@@ -1818,7 +1830,7 @@ function emitWeekly() {
     const lastmod = w.end < today ? w.end : today;
     const range = `${md(w.start)}~${md(w.end)}`;
     const heads = reps.map((r) => {
-      const first = String(r.content || "").split(/\r?\n/).map((l) => l.trim()).find((l) => BULLET.test(l));
+      const first = String(r.content || "").split(/\r?\n/).map((l) => l.trim().replace(LEAD_IMG, "")).find((l) => BULLET.test(l));
       return { date: r.date, b: first ? parseBullet(first) : null };
     });
     weeklyList.push({ key: w.key, range, url: U(path), name: `${w.key} 주간 정리 (${range})`, lastmod });
@@ -1880,7 +1892,7 @@ function emitAbout() {
 <ul>
 <li>공모전·영화제·브리핑: 공개된 공고와 기사를 매일 아침 자동 수집·정리합니다.</li>
 <li>지원사업: 공공 데이터(K-Startup 공고)를 매일 갱신합니다.</li>
-<li>AI 도구 요금·무료 조건: 각 도구의 공식 요금 페이지를 확인한 값이며, 확인일을 함께 표기하고 확인되지 않은 값은 「${NEED}」으로 둡니다. 바뀐 내용은 <a href="${U("tools/changes/")}">변경 기록</a>에 남깁니다.</li>
+<li>AI 도구 요금·무료 조건: 각 도구의 공식 요금 페이지를 확인한 값이며, 확인일을 함께 표기하고 확인되지 않은 값은 「${NEED}」로 둡니다. 바뀐 내용은 <a href="${U("tools/changes/")}">변경 기록</a>에 남깁니다.</li>
 <li>순위: LMArena(CC BY 4.0)와 GitHub에서 가져와 기준일을 표기합니다.</li>
 </ul>
 <p>기계가 읽는 데이터 목록은 <a href="${U("api/index.json")}">api/index.json</a>, AI·검색 서비스용 안내는 <a href="${U("llms.txt")}">llms.txt</a>, 업데이트 구독은 <a href="${U("feed.xml")}">RSS</a>입니다.</p>
@@ -1929,7 +1941,7 @@ ${items.map((it) => `<item><title>${xe(it.title)}</title><link>${xe(it.url)}</li
 `;
 }
 {
-  const reps = (pubData && Array.isArray(pubData.reports) ? pubData.reports : []).map((r) => ({ date: isoDate(r.report_date), r })).filter((x) => x.date);
+  const reps = REPORTS.map((r) => ({ date: isoDate(r.report_date), r })).filter((x) => x.date);
   const seenF = new Set();
   const items = reps
     .sort((a, b) => (a.date < b.date ? 1 : -1))
@@ -1981,11 +1993,11 @@ ${items.map((it) => `<item><title>${xe(it.title)}</title><link>${xe(it.url)}</li
 
 > AI 레이더(ai-radar.kr)는 AI 영상·생성형 AI 분야의 공모전, 영화제, 정부 지원사업, 업계 브리핑과 AI 도구(${TOOLS.length}개)의 요금·무료 조건을 모아 보여 주는 한국어 공개 정보 서비스입니다. 운영: 애플시드.
 
-데이터는 매일 자동 수집·갱신됩니다. 도구 요금과 무료 조건은 공식 페이지에서 확인한 값이며 확인일을 함께 적고, 확인되지 않은 값은 「${NEED}」으로 표시합니다. 인용하실 때는 「AI 레이더(ai-radar.kr)」와 해당 페이지 주소를 출처로 밝혀 주세요. 요금·마감은 바뀔 수 있으니 원문에서 다시 확인해야 합니다.
+데이터는 매일 자동 수집·갱신됩니다. 도구 요금과 무료 조건은 공식 페이지에서 확인한 값이며 확인일을 함께 적고, 확인되지 않은 값은 「${NEED}」로 표시합니다. 인용하실 때는 「AI 레이더(ai-radar.kr)」와 해당 페이지 주소를 출처로 밝혀 주세요. 요금·마감은 바뀔 수 있으니 원문에서 다시 확인해야 합니다.
 
 ## AI 도구
 ${L("AI 도구 허브", "tools/", `${TOOLS.length}개 도구를 분야별로 정리`)}
-${CAT_LIST.map((c) => L(`${c.label} AI 도구`, `tools/category/${c.slug}/`, `${c.label} 분야 도구 목록과 요금 비교표`)).join("\n")}
+${CAT_LIST.map((c) => L(`${catTools(c)}`, `tools/category/${c.slug}/`, `${c.label} 분야 도구 목록과 요금 비교표`)).join("\n")}
 ${L("무료로 시작할 수 있는 AI 도구", "tools/free/", `무료 시작이 확인된 도구 ${freeN}개`)}
 ${L("한국어 화면을 지원하는 AI 도구", "tools/korean/", `한국어 화면 지원이 확인된 도구 ${koN}개`)}
 ${L("용도별 추천", "tools/for/students/", "학생·직장인·영상 크리에이터·소상공인용 무료 AI 도구(주소의 students 자리에 office, creators, small-business)")}
@@ -2116,6 +2128,31 @@ ${stampLine(today, "각 공고 원문(항목별 설명에 주소 표기)")}
 var calCounts = [calAll.length, calC.length, calF.length, calG.length];
 
 
+
+/* ── 합치거나 뺀 AI 도구의 옛 주소 ─────────────────────────────
+   이미 색인·공유된 /tools/{id}/ 가 404 가 되지 않게 새 주소로 넘기는 작은 페이지를 둔다. sitemap 에는 넣지 않는다.
+   도구를 tools.json 에서 뺄 때 여기에 "옛 id": "새 경로" 한 줄을 더한다. */
+const MOVED_TOOLS = {
+  magnific: "tools/freepik/", // Freepik 이 Magnific 으로 이름을 바꿔 한 항목으로 합침
+  "relay-app": "tools/category/automation/", // Relay.app 서비스 종료(2026-09)
+};
+for (const [id, to] of Object.entries(MOVED_TOOLS)) {
+  const href = esc(U(to));
+  emit(`${toolPath(id)}index.html`, `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주소가 바뀌었습니다 — ${esc(SITE_NAME)}</title>
+<meta http-equiv="refresh" content="0; url=${href}">
+<link rel="canonical" href="${href}">
+</head>
+<body>
+<p>주소가 바뀌었습니다. <a href="${href}">새 페이지로 이동하기</a></p>
+</body>
+</html>
+`);
+}
 
 /* ── 데이터에서 빠진 옛 항목 페이지도 새 틀로 ──────────────────
    원칙상 빠진 항목의 HTML 은 지우지 않는다. 대신 이번 실행에서 다시 찍지 않은 파일은

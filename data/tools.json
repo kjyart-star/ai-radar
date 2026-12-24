@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "categories": [
   "대화·검색",
   "글쓰기·문서",
@@ -30,7 +30,7 @@
   {
    "id": "runway",
    "name": "Runway",
-   "url": "https://runwayml.com",
+   "url": "https://runway.com",
    "category": "영상",
    "desc": "글이나 이미지로 영상을 만들고 편집하는 도구",
    "koreanUI": null,
@@ -45,7 +45,7 @@
   {
    "id": "kling",
    "name": "Kling AI",
-   "url": "https://klingai.com",
+   "url": "https://kling.ai",
    "category": "영상",
    "desc": "사실적인 움직임의 영상을 생성하는 중국발 서비스",
    "koreanUI": null,
@@ -105,7 +105,7 @@
   {
    "id": "google-flow",
    "name": "Google Flow",
-   "url": "https://labs.google/flow",
+   "url": "https://flow.google.com",
    "category": "영상",
    "desc": "구글의 영상 생성 모델로 장면을 만드는 도구",
    "koreanUI": null,
@@ -374,10 +374,10 @@
   },
   {
    "id": "freepik",
-   "name": "Freepik",
-   "url": "https://www.freepik.com",
+   "name": "Magnific",
+   "url": "https://www.magnific.com",
    "category": "이미지",
-   "desc": "이미지 생성과 소스 소재를 함께 제공하는 서비스",
+   "desc": "이미지 생성·업스케일과 소스 소재를 함께 제공하는 서비스(구 Freepik)",
    "koreanUI": null,
    "freeStart": null,
    "freeNote": "",
@@ -430,21 +430,6 @@
    "checkedAt": "2026-12-23",
    "source": "https://civitai.com/pricing",
    "priceMonthly": 10,
-   "priceCurrency": "USD"
-  },
-  {
-   "id": "magnific",
-   "name": "Magnific",
-   "url": "https://www.magnific.com",
-   "category": "이미지",
-   "desc": "저해상도 이미지를 디테일 살려 키워 주는 도구",
-   "koreanUI": null,
-   "freeStart": null,
-   "freeNote": "",
-   "price": "",
-   "checkedAt": "2026-12-23",
-   "source": "",
-   "priceMonthly": null,
    "priceCurrency": "USD"
   },
   {
@@ -585,7 +570,7 @@
   {
    "id": "copilot",
    "name": "Microsoft Copilot",
-   "url": "https://copilot.microsoft.com",
+   "url": "https://copilot.com",
    "category": "대화·검색",
    "desc": "마이크로소프트의 대화형 AI 비서",
    "koreanUI": null,
@@ -945,7 +930,7 @@
   {
    "id": "claude-code",
    "name": "Claude Code",
-   "url": "https://www.anthropic.com/claude-code",
+   "url": "https://claude.com/product/claude-code",
    "category": "코딩·앱 제작",
    "desc": "터미널에서 코드를 읽고 고치는 코딩 에이전트",
    "koreanUI": null,
@@ -1365,7 +1350,7 @@
   {
    "id": "ifttt",
    "name": "IFTTT",
-   "url": "https://ifttt.com",
+   "url": "https://ifttt.ai",
    "category": "업무 자동화",
    "desc": "조건이 맞으면 동작을 실행하는 간단한 자동화",
    "koreanUI": null,
@@ -1480,21 +1465,6 @@
    "checkedAt": "2026-12-23",
    "source": "https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing",
    "priceMonthly": 15,
-   "priceCurrency": "USD"
-  },
-  {
-   "id": "relay-app",
-   "name": "Relay.app",
-   "url": "https://relay.app",
-   "category": "업무 자동화",
-   "desc": "사람 승인 단계를 넣는 AI 자동화 도구",
-   "koreanUI": null,
-   "freeStart": null,
-   "freeNote": "",
-   "price": "",
-   "checkedAt": "2026-12-23",
-   "source": "",
-   "priceMonthly": null,
    "priceCurrency": "USD"
   },
   {

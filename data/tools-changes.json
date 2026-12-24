@@ -2,6 +2,15 @@
   "updatedAt": "2026-12-24",
   "changes": [
     {
+      "date": "2026-12-24",
+      "id": "relay-app",
+      "name": "Relay.app",
+      "field": "tool",
+      "before": "있음",
+      "after": null,
+      "type": "removed"
+    },
+    {
       "date": "2026-12-23",
       "id": "cookiedream",
       "name": "쿠키드림",

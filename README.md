@@ -1,15 +1,39 @@
 # AI 레이더
 
-AI 공모전 · 영화제 · 지원사업 · 뉴스 브리핑 · 유튜브 · AI 작품을 한 화면에서 봅니다.
+AI 공모전 · 영화제 · 지원사업 · 뉴스 브리핑 · AI 도구 · 유튜브 · AI 런칭 · 커뮤니티를 한 곳에서 봅니다.
 
 - 사이트: https://ai-radar.kr
 - 구성: 정적 사이트 한 장(`index.html`) + 매일 아침 수집하는 GitHub Actions(`.github/workflows/collect.yml`) + 수집 결과(`data/*.json`)
 
+### 메뉴
+
+홈 · 뉴스리포트 · 공모·지원(AI공모전 / AI영화제 / AI지원사업) · AI 도구 · 내 구독 · AI유튜브정보 · AI 런칭 · 애플시드 서비스 · 커뮤니티
+
+- 「내 구독」은 메뉴 줄이 아니라 상단 오른쪽 알약 버튼이 입구입니다.
+- 「작품소개」·「갤러리」는 메뉴에서 뺐습니다(2026-12-23). 코드와 데이터는 남아 있고, 주소로 들어오면 홈으로 갑니다.
+  아래 `works` 컬렉션 설명은 그 화면이 쓰던 것입니다.
+
+### 이 맥에서 node · firebase 를 실행할 때
+
+인증서/TLS 오류가 나면 앞에 `NODE_EXTRA_CA_CERTS=/etc/ssl/cert.pem` 을 붙입니다.
+
+```bash
+NODE_EXTRA_CA_CERTS=/etc/ssl/cert.pem node scripts/build-pages.mjs
+```
+
+### 배포
+
+| 무엇 | 어떻게 |
+| --- | --- |
+| 화면·데이터·정적 페이지 | `main` 에 푸시하면 GitHub Pages 가 1~2분 안에 반영 |
+| 정적 페이지 다시 찍기 | `node scripts/track-tool-changes.mjs` → `node scripts/build-pages.mjs` 후 생성물까지 커밋 |
+| Firestore 규칙·색인 | `firebase deploy --only firestore:rules` / `firestore:indexes` (푸시만으로는 반영되지 않습니다) |
+
 ---
 
-## 자유게시판 설정
+## 커뮤니티 설정
 
-자유게시판은 **Firebase**(구글 로그인 + Firestore)로 돌아갑니다.
+커뮤니티는 **Firebase**(구글 로그인 + Firestore)로 돌아갑니다.
 아래를 마치기 전까지 게시판 메뉴에는 "게시판 준비 중입니다" 안내만 나오고,
 **나머지 메뉴는 지금처럼 그대로 동작합니다.**
 
@@ -101,7 +125,7 @@ const firebaseConfig = {
 
 ### 다 됐는지 확인
 
-사이트에서 **자유게시판** 메뉴를 엽니다.
+사이트에서 **커뮤니티** 메뉴를 엽니다.
 
 1. 로그인 없이 피드가 보인다
 2. `Google로 시작하기` 로 로그인이 된다
@@ -246,7 +270,13 @@ GitHub Pages 에는 없는 주소를 앱으로 넘겨 주는 기능이 없어서
 ## 검색용 정적 페이지 (`scripts/build-pages.mjs`)
 
 `node scripts/build-pages.mjs` 하나로 `contests/` · `festivals/` · `funding/` · `briefing/`
-아래 상세 페이지와 허브 4장, `sitemap.xml`, `robots.txt` 를 다시 찍습니다.
+아래 상세 페이지와 허브, AI 도구(`tools/` · `compare/` · `ranking/` · `recipes/` · `subscriptions/`),
+`weekly/` · `about/` · `calendar/` · `api/`, RSS·`llms.txt`, `sitemap.xml`, `robots.txt` 를 다시 찍습니다.
+
+- 브리핑은 `data/brief.json`(자체 수집)이 있는 날짜는 그것을, 나머지 날짜는 `data/pub.json` 을 씁니다.
+  `brief.json` 은 하루치만 남아서, 날이 지나면 그 날짜 페이지는 `pub.json` 내용으로 다시 찍힙니다.
+- AI 도구를 `data/tools.json` 에서 빼거나 합치면 `build-pages.mjs` 의 `MOVED_TOOLS` 에 옛 id 를 적어
+  옛 주소가 404 가 되지 않게 합니다.
 수집 워크플로(`.github/workflows/collect.yml`)가 매일 KST 08:30 에 자동으로 돌립니다.
 
 ### 다음 행동 블록 — 막다른 길 만들지 않기

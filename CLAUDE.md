@@ -11,7 +11,8 @@
 
 ## 1. 무엇인가
 
-- AI 공모전·영화제·지원사업·뉴스 브리핑·유튜브·AI 작품·자유게시판·프로필을 한 화면에서 보는 **공개 정보 서비스 + 커뮤니티**.
+- AI 공모전·영화제·지원사업·뉴스 브리핑·AI 도구·유튜브·AI 런칭·커뮤니티·프로필을 한 곳에서 보는 **공개 정보 서비스 + 커뮤니티**.
+- 메뉴: 홈 · 뉴스리포트 · 공모·지원(AI공모전/AI영화제/AI지원사업) · AI 도구 · 내 구독 · AI유튜브정보 · AI 런칭 · 애플시드 서비스 · 커뮤니티. 작품소개·갤러리는 메뉴에서 뺐다(2026-12-23, 코드·데이터는 남김).
 - 구성: **정적 사이트 한 장(`index.html`)** + 매일 아침 수집 GitHub Actions(`.github/workflows/collect.yml`) + 수집 결과(`data/*.json`) + 게시판·프로필용 Firebase.
 - 배포: `main` 푸시 → **GitHub Pages** → 자체 도메인 **ai-radar.kr**(CNAME, HTTPS 강제).
 - 수익 관점: **정보는 미끼, 상품은 교육**(노션 BRAIN 확정). 커뮤니티는 광고가 아니라 교육·수주 모객 채널.
@@ -41,10 +42,11 @@ node -e 'const fs=require("fs");const h=fs.readFileSync("index.html","utf8");con
 curl -s "https://ai-radar.kr/index.html?cb=$(date +%s)" | grep -o '확인할문자열'
 ```
 
-- 정적 페이지 재생성: `node scripts/build-pages.mjs` (공모전·영화제·지원사업·브리핑 개별 HTML + `sitemap.xml` + `robots.txt`).
+- 정적 페이지 재생성: `node scripts/track-tool-changes.mjs` → `node scripts/build-pages.mjs` (공모전·영화제·지원사업·브리핑·AI 도구·비교·순위·레시피·주간 HTML + `sitemap.xml` + `robots.txt`). 생성물까지 커밋해야 라이브에 반영된다.
+- 이 맥에서 `node`·`firebase` 가 인증서/TLS 오류를 내면 앞에 `NODE_EXTRA_CA_CERTS=/etc/ssl/cert.pem` 을 붙인다.
 - 주소는 `scripts/build-pages.mjs`의 `SITE_ORIGIN`/`SITE_BASE` 두 줄에만 둡니다. 도메인 이전 시 여기만 고칩니다.
 
-## 4. Firebase (게시판·프로필·구독)
+## 4. Firebase (커뮤니티·프로필·구독)
 
 - 프로젝트: **`ai-radar-74be8`** (`.firebaserc`). **관리시스템 Firebase와 절대 공유 금지.** 무료(Spark) 플랜, 결제수단 없음.
 - 로그인: 구글만. Firestore: 서울(asia-northeast3). Analytics: GA4 `G-9FBZV3FKFK`.
@@ -83,6 +85,13 @@ firebase deploy --only firestore:indexes
 | `firestore.indexes.json` | 복합 인덱스 |
 | `scripts/build-pages.mjs` | 검색 노출용 정적 페이지·sitemap 생성 |
 | `scripts/collect-*.mjs` | 공모전·힉스필드 등 자체 수집 |
+| `scripts/track-tool-changes.mjs` · `track-first-seen.mjs` | 도구 변경 기록 · 처음 수집한 날 기록 |
+| `scripts/send-push.mjs` | 웹 푸시 알림 발송 (Actions, 시크릿 있을 때만) |
+| `scripts/indexnow-submit.mjs` | 검색엔진에 바뀐 주소 알림 (수동 실행) |
+| `tools/` `compare/` `ranking/` `recipes/` `subscriptions/` | AI 도구 관련 정적 페이지 (생성물) |
+| `weekly/` `about/` `calendar/` `api/` | 주간 정리 · 소개 · 마감 캘린더 · 데이터 안내 (생성물) |
+| `data/tools.json` · `rankings.json` · `recipes.json` · `services.json` | AI 도구 · 순위 · 레시피 · 애플시드 서비스 원본 |
+| `data/first-seen.json` · `tools-changes.json` | 처음 수집한 날 · 도구 변경 기록 (자동) |
 | `data/*.json` | 수집 결과(매일 Actions가 갱신) |
 | `.github/workflows/collect.yml` | 매일 08:30 KST 자동 수집 |
 | `CNAME` | `ai-radar.kr` |

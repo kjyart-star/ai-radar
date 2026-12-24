@@ -501,7 +501,7 @@ async function collectBrief() {
   return save("brief.json", brief, totalItems);
 }
 
-/* ---------- 2. 커뮤니티 (Hacker News · Reddit) ---------- */
+/* ---------- 2. 커뮤니티 (Hacker News) ---------- */
 
 async function collectCommunity() {
   log("[커뮤니티]");
@@ -519,16 +519,7 @@ async function collectCommunity() {
     log(`  · Hacker News ${got.length}건`);
   } catch (e) { log(`  ! Hacker News 실패: ${e.message}`); }
 
-  try {
-    // .json 은 403 이라 RSS 를 쓴다 (2026-08-12 실측)
-    const xml = await get("https://www.reddit.com/r/artificial/top/.rss?t=day");
-    const got = parseFeed(xml).slice(0, 20).map((x) => ({
-      title: x.title, url: x.url, date: x.date, source: "r/artificial",
-      points: null, comments: null, summary: x.summary.slice(0, 200),
-    }));
-    items.push(...got); okSources.push("r/artificial");
-    log(`  · Reddit r/artificial ${got.length}건`);
-  } catch (e) { log(`  ! Reddit 실패: ${e.message}`); }
+  // Reddit r/artificial 은 뺐다: 비로그인 RSS 가 404, old.reddit.com 은 로그인 화면으로 넘어간다 (2026-12-24 실측)
 
   items.sort((a, b) => String(b.date).localeCompare(String(a.date)));
   await attachTitleKo(items, "커뮤니티");

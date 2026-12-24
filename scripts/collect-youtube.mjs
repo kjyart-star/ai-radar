@@ -64,14 +64,14 @@ const VIBE_CAP = 40;
 
 /* ---------- 공통 ---------- */
 
-async function getOnce(url, { timeout = 45000 } = {}) {
+async function getOnce(url, { timeout = 45000, headers = {} } = {}) {
   const ac = new AbortController();
   const t = setTimeout(() => ac.abort(), timeout);
   try {
     const r = await fetch(url, {
       signal: ac.signal,
       redirect: "follow",
-      headers: { "user-agent": UA, accept: "application/atom+xml, application/xml, text/xml, */*" },
+      headers: { "user-agent": UA, accept: "application/atom+xml, application/xml, text/xml, */*", ...headers },
     });
     if (!r.ok) throw new Error("HTTP " + r.status);
     return await r.text();
@@ -82,7 +82,7 @@ async function getOnce(url, { timeout = 45000 } = {}) {
 /* 유튜브 feeds 엔드포인트는 요청이 몰리면 404/500 을 간헐적으로 뱉는다(채널ID 는 멀쩡).
    지수 백오프로 몇 번 재시도한다 — 그러면 대부분 200 으로 돌아온다. */
 async function get(url, opts) {
-  const delays = [700, 1500, 3000];
+  const delays = [1000, 3000, 9000];
   let last;
   for (let i = 0; i <= delays.length; i++) {
     try {
@@ -164,19 +164,64 @@ function parseChannelFeed(xml, channelName) {
   return out;
 }
 
+/* ---------- 대체 경로: 채널 "동영상" 탭 HTML ----------
+ * RSS 가 끝내 실패하면(Actions 에서 503) 채널 페이지에 실린 ytInitialData 에서 최신 영상을 뽑는다.
+ * 키가 필요 없다. 게시일은 "2 days ago" 같은 상대 표기뿐이라 어림값(approx)이다. */
+const UNIT_MS = { second: 1e3, minute: 6e4, hour: 36e5, day: 864e5, week: 6048e5, month: 2592e6, year: 31536e6 };
+
+function parseChannelPage(html, channelName) {
+  const m = html.match(/var ytInitialData = (\{[\s\S]*?\});<\/script>/);
+  if (!m) return [];
+  const out = [];
+  (function walk(o) {
+    if (!o || typeof o !== "object") return;
+    const v = o.lockupViewModel;
+    if (v && /^[\w-]{11}$/.test(v.contentId || "")) {
+      const meta = v.metadata?.lockupMetadataViewModel;
+      const parts = (meta?.metadata?.contentMetadataViewModel?.metadataRows || []).flatMap((r) => r.metadataParts || []);
+      const ago = parts.map((p) => String(p.accessibilityLabel || p.text?.content || "").match(/(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago/)).find(Boolean);
+      /* 게시 시점이 없는 것(예정·라이브·회원 전용)은 정렬할 수 없어 뺀다 */
+      if (ago && meta.title?.content) out.push({
+        title: meta.title.content,
+        url: "https://www.youtube.com/watch?v=" + v.contentId,
+        videoId: v.contentId,
+        channel: channelName,
+        published: new Date(Date.now() - ago[1] * UNIT_MS[ago[2]]).toISOString(),
+        thumbnail: "https://i.ytimg.com/vi/" + v.contentId + "/mqdefault.jpg",
+        approx: true,
+      });
+      return;
+    }
+    Object.values(o).forEach(walk);
+  })(JSON.parse(m[1]));
+  return out.slice(0, 15);
+}
+
+async function fetchChannel(name, cid) {
+  try {
+    const xml = await get("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid);
+    return { got: parseChannelFeed(xml, name), via: "RSS" };
+  } catch (e) {
+    const html = await getOnce("https://www.youtube.com/channel/" + cid + "/videos",
+      { headers: { accept: "text/html", "accept-language": "en-US,en", cookie: "SOCS=CAI" } });
+    const got = parseChannelPage(html, name);
+    if (!got.length) throw new Error(e.message + " · 채널 페이지에서도 0개");
+    return { got, via: "채널 페이지, RSS " + e.message };
+  }
+}
+
 async function collectGroup(label, channels, cap) {
   log("[" + label + "]");
   const items = [];
   let okCh = 0;
   for (let idx = 0; idx < channels.length; idx++) {
     const [name, cid] = channels[idx];
-    if (idx > 0) await sleep(800);   /* 연속 요청 사이 간격 — feeds 엔드포인트 rate-limit 완화 */
+    if (idx > 0) await sleep(1500);   /* 연속 요청 사이 간격 — feeds 엔드포인트 rate-limit 완화 */
     try {
-      const xml = await get("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid);
-      const got = parseChannelFeed(xml, name);
+      const { got, via } = await fetchChannel(name, cid);
       if (got.length) okCh++;
       for (const g of got) items.push(g);
-      log("  · " + name + ": " + got.length + "개");
+      log("  · " + name + ": " + got.length + "개 (" + via + ")");
     } catch (e) {
       log("  ! " + name + ": 실패 (" + e.message + ")");
     }
@@ -223,6 +268,11 @@ function readExisting() {
    한 군이 0건이 와도 기존 목록은 그대로 남고, 새로 온 것만 위에 얹힌다. */
 function mergeGroup(fresh, old, cap) {
   const seen = {}, out = [];
+  /* 채널 페이지에서 온 어림 게시일은 기존에 RSS 로 받은 정확한 값이 있으면 그것으로 되돌린다 */
+  const known = new Map((old || []).map((it) => [it.videoId, it.published]));
+  (fresh || []).forEach(function (it) {
+    if (it.approx) { it.published = known.get(it.videoId) || it.published; delete it.approx; }
+  });
   (fresh || []).concat(old || []).forEach(function (it) {
     const id = it && it.videoId;
     if (!id || seen[id]) return;

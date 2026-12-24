@@ -535,6 +535,137 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    /* ---------------- AI 런칭 ----------------
+       만든 사람이 올리고 추천으로 주간 1위를 뽑는 게시판입니다.
+       카운터(voteCount·commentCount)는 추천·댓글 문서가 **같은 요청(batch)** 에서
+       생기거나 지워질 때만 1씩 움직이고, 거꾸로 문서도 카운터 없이는 만들거나 지울 수 없습니다.
+       (문서만 먼저 만들어 두고 나중에 -1 만 반복하면 남의 표를 깎을 수 있어 양쪽을 다 묶습니다.)
+       추천은 올린 주(KST 일 00:00 ~ 토 23:59)에만 받습니다 — 지난 주 순위가 바뀌지 않게.
+       숨김(hidden)은 관리자만 켜고 끕니다.
+       ⚠️ 하루 등록 상한(2건)은 규칙이 셀 수 없어 화면에서만 확인합니다. */
+    match /launches/{id} {
+
+      /* KST 일요일 00:00 을 경계로 센 주 번호(1970-01-01 은 목요일이라 4일을 더합니다).
+         index.html 의 lcWeekIdx 와 같은 식입니다. */
+      function weekIdx(ts) { return (ts.toMillis() + 32400000 + 345600000) / 604800000; }
+      function isAdmin() { return request.auth != null && request.auth.token.email == 'kjyart@gmail.com'; }
+      function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+      function https(v, max) { return v is string && v.size() <= max && v.matches('^https://[^\\s]+$'); }
+      function shotsOk(s) {
+        return s is list && s.size() <= 4
+          && (s.size() < 1 || https(s[0], 300)) && (s.size() < 2 || https(s[1], 300))
+          && (s.size() < 3 || https(s[2], 300)) && (s.size() < 4 || https(s[3], 300));
+      }
+      function toolsOk(t) {
+        return t is list && t.size() <= 5
+          && (t.size() < 1 || str(t[0], 1, 40)) && (t.size() < 2 || str(t[1], 1, 40))
+          && (t.size() < 3 || str(t[2], 1, 40)) && (t.size() < 4 || str(t[3], 1, 40))
+          && (t.size() < 5 || str(t[4], 1, 40));
+      }
+      /* 썸네일은 게시판 첨부와 같은 방식(줄인 JPEG data URL, 350000자)이거나 https 주소입니다 */
+      function thumbOk(v) {
+        return v == '' || https(v, 1000)
+          || (v is string && v.size() <= 350000
+              && v.matches('^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$'));
+      }
+      function fieldsOk(d) {
+        return str(d.maker, 1, 40) && (d.makerPhoto == '' || https(d.makerPhoto, 1000))
+          && str(d.name, 1, 40) && str(d.tagline, 1, 80) && str(d.desc, 1, 2000)
+          && https(d.url, 300)
+          && d.category in ['영상·이미지','글·문서','음악·음성','코딩·개발','업무·자동화','교육','게임·엔터','기타']
+          && d.pricing in ['무료','부분 유료','유료','오픈소스']
+          && thumbOk(d.thumb) && shotsOk(d.shots) && toolsOk(d.toolIds);
+      }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+      allow read: if true;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid','maker','makerPhoto','name','tagline','desc','url','category','pricing','thumb','shots','toolIds','weekKey','voteCount','commentCount','createdAt','updatedAt'])
+        && request.resource.data.keys().hasAll(['uid','maker','makerPhoto','name','tagline','desc','url','category','pricing','thumb','shots','toolIds','weekKey','voteCount','commentCount','createdAt','updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && fieldsOk(request.resource.data)
+        && request.resource.data.weekKey is string
+        && request.resource.data.weekKey.matches('^[0-9]{4}-W[0-9]{2}$')
+        && request.resource.data.voteCount == 0
+        && request.resource.data.commentCount == 0
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if request.auth != null && (
+        /* (a) 작성자 — 소개 내용만. 카운터·uid·주·만든 시각·숨김은 못 바꿉니다 */
+           (resource.data.uid == request.auth.uid
+            && changed().hasOnly(['name','tagline','desc','url','category','pricing','thumb','shots','toolIds','maker','makerPhoto','updatedAt'])
+            && fieldsOk(request.resource.data)
+            && request.resource.data.updatedAt == request.time)
+        /* (b) 다른 사람의 추천(+1)·취소(-1) — 내 votes 문서와 함께 */
+        || (resource.data.uid != request.auth.uid
+            && changed().hasOnly(['voteCount'])
+            && weekIdx(request.time) == weekIdx(resource.data.createdAt)
+            && ((request.resource.data.voteCount == resource.data.voteCount + 1
+                 && !exists(/databases/$(database)/documents/launches/$(id)/votes/$(request.auth.uid))
+                 && existsAfter(/databases/$(database)/documents/launches/$(id)/votes/$(request.auth.uid)))
+             || (request.resource.data.voteCount == resource.data.voteCount - 1
+                 && request.resource.data.voteCount >= 0
+                 && exists(/databases/$(database)/documents/launches/$(id)/votes/$(request.auth.uid))
+                 && !existsAfter(/databases/$(database)/documents/launches/$(id)/votes/$(request.auth.uid)))))
+        /* (c) 댓글 수 — 어느 댓글인지 lastCommentId 에 적고, 그 문서가 같은 요청에서 생기거나 지워질 때만 */
+        || (changed().hasOnly(['commentCount','lastCommentId'])
+            && request.resource.data.lastCommentId is string
+            && ((request.resource.data.commentCount == resource.data.commentCount + 1
+                 && !exists(/databases/$(database)/documents/launches/$(id)/comments/$(request.resource.data.lastCommentId))
+                 && existsAfter(/databases/$(database)/documents/launches/$(id)/comments/$(request.resource.data.lastCommentId)))
+             || (request.resource.data.commentCount == resource.data.commentCount - 1
+                 && request.resource.data.commentCount >= 0
+                 && exists(/databases/$(database)/documents/launches/$(id)/comments/$(request.resource.data.lastCommentId))
+                 && !existsAfter(/databases/$(database)/documents/launches/$(id)/comments/$(request.resource.data.lastCommentId)))))
+        /* (d) 관리자 — 숨김 켜고 끄기 */
+        || (isAdmin() && changed().hasOnly(['hidden']) && request.resource.data.hidden is bool)
+      );
+
+      allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
+
+      /* 1인 1표. 누가 추천했는지 목록은 공개하지 않습니다(자기 것만 get, list 없음). */
+      match /votes/{uid} {
+        allow get: if request.auth != null && request.auth.uid == uid;
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['uid','createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && get(/databases/$(database)/documents/launches/$(id)).data.uid != request.auth.uid
+          && getAfter(/databases/$(database)/documents/launches/$(id)).data.voteCount
+             == get(/databases/$(database)/documents/launches/$(id)).data.voteCount + 1;
+        /* 글이 이미 지워졌으면 남은 내 표는 그냥 지울 수 있습니다 */
+        allow delete: if request.auth != null && request.auth.uid == uid
+          && (!existsAfter(/databases/$(database)/documents/launches/$(id))
+              || getAfter(/databases/$(database)/documents/launches/$(id)).data.voteCount
+                 == get(/databases/$(database)/documents/launches/$(id)).data.voteCount - 1);
+        allow update: if false;
+      }
+
+      match /comments/{cid} {
+        allow read: if true;
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasOnly(['uid','author','photo','body','createdAt'])
+          && request.resource.data.keys().hasAll(['uid','author','photo','body','createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && str(request.resource.data.author, 1, 40)
+          && (request.resource.data.photo == '' || https(request.resource.data.photo, 1000))
+          && str(request.resource.data.body, 1, 1000)
+          && request.resource.data.createdAt == request.time
+          && getAfter(/databases/$(database)/documents/launches/$(id)).data.lastCommentId == cid
+          && getAfter(/databases/$(database)/documents/launches/$(id)).data.commentCount
+             == get(/databases/$(database)/documents/launches/$(id)).data.commentCount + 1;
+        allow delete: if request.auth != null
+          && (resource.data.uid == request.auth.uid || isAdmin())
+          && (!existsAfter(/databases/$(database)/documents/launches/$(id))
+              || (getAfter(/databases/$(database)/documents/launches/$(id)).data.lastCommentId == cid
+                  && getAfter(/databases/$(database)/documents/launches/$(id)).data.commentCount
+                     == get(/databases/$(database)/documents/launches/$(id)).data.commentCount - 1));
+        allow update: if false;
+      }
+    }
+
     /* 그 밖의 모든 경로는 막습니다. */
     match /{document=**} {
       allow read, write: if false;
