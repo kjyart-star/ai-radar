@@ -171,6 +171,19 @@
       "image": "assets/covers/svc-viewer.jpg"
     },
     {
+      "id": "youtube-korean",
+      "name": "한국어 자동번역 · 음성 for YouTube",
+      "group": "보고 듣기",
+      "tagline": "유튜브 자막을 한국어로 보고 듣기",
+      "desc": "유튜브 자막을 한국어로 번역해 보여 주고, 기기의 한국어 음성으로 읽어 주는 크롬 확장 프로그램입니다.",
+      "url": "https://cookieplay.app/youtube-korean/",
+      "platforms": [
+        "크롬 확장"
+      ],
+      "badge": "무료",
+      "image": "assets/covers/svc-ytko.jpg"
+    },
+    {
       "id": "cookiefiles",
       "name": "쿠키파일",
       "group": "생산성",
