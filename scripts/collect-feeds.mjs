@@ -498,6 +498,28 @@ async function enrichFeedImages(picks) {
   log(`  · 원출처 og이미지 ${ok}/${total}건 확보`);
 }
 
+/* ---- 공식 발표 제목 번역 (MyMemory 무료 API, 키 없음) ----
+   실패·한도 초과·경고 응답이면 원문을 그대로 쓴다. 식별 파라미터(de=)는 넣지 않는다. */
+const TRANSLATE_GAP_MS = 300;
+const TRANSLATE_TIMEOUT = 10000;
+const hasHangul = (s) => /[가-힣]/.test(String(s || ""));
+
+async function translateToKo(text) {
+  try {
+    const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=en|ko";
+    const j = JSON.parse(await fetchTextTO(url, { timeout: TRANSLATE_TIMEOUT }));
+    const status = Number(j.responseStatus);
+    const out = String((j.responseData && j.responseData.translatedText) || "");
+    if (status !== 200 || !hasHangul(out) || /MYMEMORY WARNING|QUERY LENGTH/.test(out)) return text;
+    return out
+      .replace(/\s+[-—]\s+/g, " · ")
+      .replace(/[\r\n]+/g, " ")
+      .replace(/\s{2,}/g, " ")
+      .trim()
+      .replace(/\.$/, "");
+  } catch { return text; }   // 네트워크·한도 초과 — 이 항목만 원문
+}
+
 async function collectBrief() {
   log("[자체 브리핑]");
   const today = kstToday();
@@ -580,11 +602,22 @@ async function collectBrief() {
     });
   }
 
+  /* 공식 발표 영어 제목은 한국어로 번역해 표시용 제목(koTitle)에만 넣는다.
+     중복제거·seen 키는 위에서 원래 제목·URL 로 이미 끝났다. 실패·한도 초과는 원문 유지. */
+  for (const p of feedPicks) {
+    if (p.name !== "AI 공식 발표") continue;
+    for (const it of p.items) {
+      if (hasHangul(it.title)) continue;
+      it.koTitle = await translateToKo(it.title);
+      await sleep(TRANSLATE_GAP_MS);
+    }
+  }
+
   /* 조판: "(img: og) • 제목 - 출처 (출처: 실제URL)" — og 없으면 img 마커 생략(실제 파비콘이 뜬다) */
   const sections = [...feedPicks, ...picks].filter((p) => p.items.length).map((p) => {
     const lines = p.items.map((it) =>
       (it.img ? "(img: " + it.img + ") " : "") +
-      "• " + it.title + (it.src ? " - " + it.src : "") + " (출처: " + it.finalUrl + ")");
+      "• " + (it.koTitle || it.title) + (it.src ? " - " + it.src : "") + " (출처: " + it.finalUrl + ")");
     return "[" + p.name + "]\n" + lines.join("\n");
   });
 

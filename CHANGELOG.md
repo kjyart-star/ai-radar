@@ -11,6 +11,9 @@
 
 ---
 
+## v2.8.0 — 2026-12-25
+- **브리핑 `[AI 공식 발표]` 영어 제목을 한국어로 표시** — 키·가입 없는 무료 번역 API(MyMemory)로 제목만 번역(비용 0원). 중복제거·기록은 원래 제목·URL 기준 그대로이고, 번역 실패·하루 한도 초과 시 그 항목은 영어 원문으로 표시.
+
 ## v2.7.0 — 2026-12-25
 - **브리핑을 AI 1차 원출처 RSS 직접 수집으로 보강** — 다른 뉴스레터를 긁지 않고(저작권), 각 회사·매체가 직접 내는 공개 RSS만 사용. 제목·원문 링크·출처 이름만 쓰고 본문·요약은 가져오지 않음. 브리핑 맨 위에 `[AI 공식 발표]`(OpenAI·Google DeepMind·Google AI·Hugging Face·Mistral·Meta Engineering·Microsoft·NVIDIA·GitHub·Vercel, 한 출처 최대 2건)와 `[개발자·국내 소식]`(GeekNews·AI타임스) 두 섹션 추가. 기존 Google News 카테고리는 아래 유지. Google News 항목도 해석된 원문 URL로 중복제거. Anthropic은 공식 피드가 없어 제외.
 
