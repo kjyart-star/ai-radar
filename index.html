@@ -2801,6 +2801,8 @@ function fbReady(){ return !!(FB_CONFIG.apiKey && FB_CONFIG.projectId); }
    FB_SUBS_SYNC: true 면 로그인한 사람의 구독 목록(tlSubs)을 계정(subs/{uid})과 동기화한다. */
 var FB_VAPID_KEY = "";
 var FB_SUBS_SYNC = true;
+/* 구글 캘린더 자동 연동 카드. false 면 #subs?gcal=1 로 한 번 들어온 브라우저(tlGcalBeta)에만 보인다 */
+var GCAL_SYNC_PUBLIC = false;
 
 /* ============ 자기 저장소 JSON (같은 출처 — CORS 없음) ============
    Google News·TechCrunch·Reddit·Devpost·힉스필드는 CORS 헤더를 주지 않아 브라우저에서
@@ -5438,6 +5440,7 @@ function subsSave(quiet){
   try { localStorage.setItem("tlSubs", JSON.stringify(mySubs)); } catch(e){}
   subsSyncUp();
   subsChanged(quiet === true);
+  gcalTouched();
 }
 function subFind(k){
   for (var i = 0; i < mySubs.length; i++){ if (mySubs[i].k === k) return mySubs[i]; }
@@ -5536,7 +5539,7 @@ function subsUpcoming(byId, max){
 }
 
 /* ---- 캘린더 ----
-   OAuth·Calendar API 는 쓰지 않는다. 구글 캘린더의 「일정 만들기」 주소와 .ics 파일로 넘긴다. */
+   손으로 넣는 방식은 구글 캘린더의 「일정 만들기」 주소와 .ics 파일이다(자동 연동은 아래 「캘린더 자동 연동」). */
 function subRrule(s, nx){
   return s.cycle === "y" ? "FREQ=YEARLY" : ("FREQ=MONTHLY" + (nx.last ? ";BYMONTHDAY=-1" : ""));
 }
@@ -5593,6 +5596,251 @@ function subsIcs(byId){
   });
   L.push("END:VCALENDAR");
   return cnt ? L.map(icsFold).join("\r\n") + "\r\n" : "";
+}
+
+/* ---- 캘린더 자동 연동 ----
+   앱이 만든 보조 캘린더 하나에 구독 일정을 전체 대조(만들기·고치기·지우기)한다.
+   access token 은 메모리에만 둔다. 팝업은 누른 때에만 띄운다. */
+var GCAL_SCOPE = "https://www.googleapis.com/auth/calendar.app.created";
+var GCAL_API = "https://www.googleapis.com/calendar/v3";
+var GCAL_NAME = "AI 구독 결제 · AI 레이더";
+var gcalTok = null;                      /* { v:토큰, uid, exp } */
+var gcalBusy = false, gcalRev = 0, gcalTimer = null, gcalErr = "", gcalOffNote = false;
+function gcalGet(k){ try { return localStorage.getItem(k) || ""; } catch(e){ return ""; } }
+function gcalSet(k, v){ try { if (v === "") localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
+function gcalVisible(){ return GCAL_SYNC_PUBLIC || gcalGet("tlGcalBeta") === "1"; }
+function gcalOn(){ return gcalVisible() && gcalGet("tlGcalOn") === "1"; }
+function gcalTokOk(){ return !!(gcalTok && bdUser && gcalTok.uid === bdUser.uid && Date.now() < gcalTok.exp); }
+
+/* == 대조(순수 함수) == */
+function gcalHash(t){
+  var h = 5381, i;
+  for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+/* 구독 하나 → 일정 본문. 날짜가 없으면 null.
+   r 은 날짜 규칙이다. 갱신형의 시작일은 달마다 앞으로 가므로 해시에 넣지 않는다 */
+function gcalBody(s, v, nx){
+  if (!nx) return null;
+  var next = new Date(nx.d.getFullYear(), nx.d.getMonth(), nx.d.getDate() + 1);
+  var price = v.amount > 0 ? subPrice(v) : "금액 미입력";
+  var body = {
+    summary: v.name + (nx.end ? " 구독 종료" : " 구독 결제"),
+    description: "금액 " + price + " · " + (v.yearly ? "연 결제" : "월 결제") + "\n" + SITE_URL + "/#subs",
+    start: { date:subYmd(nx.d, "-"), timeZone:"Asia/Seoul" },
+    end: { date:subYmd(next, "-"), timeZone:"Asia/Seoul" },
+    transparency: "transparent",
+    reminders: { useDefault:false, overrides:[{ method:"popup", minutes:7 * 24 * 60 }, { method:"popup", minutes:24 * 60 }] }
+  };
+  var rule = nx.end ? "end:" + body.start.date
+           : subRrule(s, nx) + ":" + (s.cycle === "y" ? s.month + "-" : "") + (nx.last ? "last" : s.day);
+  if (!nx.end) body.recurrence = ["RRULE:" + subRrule(s, nx)];
+  body.extendedProperties = { "private": { src:"airadar", sk:String(s.k), r:rule,
+    h:gcalHash([body.summary, body.description, rule].join("|")) } };
+  return body;
+}
+/* 원하는 일정(bodies)과 캘린더의 일정(events)을 비교 → { create:[본문], update:[{id, body}], remove:[id] } */
+function gcalPlan(bodies, events){
+  var have = {}, plan = { create:[], update:[], remove:[] }, k;
+  events.forEach(function(ev){
+    var p = (ev.extendedProperties && ev.extendedProperties["private"]) || {};
+    if (!p.sk || ev.status === "cancelled" || ev.recurringEventId) return;
+    if (have["$" + p.sk]) plan.remove.push(ev.id);        /* 같은 구독의 겹친 일정 */
+    else have["$" + p.sk] = ev;
+  });
+  bodies.forEach(function(b){
+    var key = "$" + b.extendedProperties["private"].sk, ev = have[key], old;
+    if (!ev){ plan.create.push(b); return; }
+    delete have[key];
+    old = ev.extendedProperties["private"];
+    if (old.h === b.extendedProperties["private"].h) return;
+    /* 날짜 규칙이 그대로면 시작일을 지켜 지난 결제 기록이 사라지지 않게 한다 */
+    if (b.recurrence && old.r === b.extendedProperties["private"].r && ev.start && ev.end){
+      b.start = ev.start; b.end = ev.end;
+    }
+    plan.update.push({ id:ev.id, body:b });
+  });
+  for (k in have){ if (have.hasOwnProperty(k)) plan.remove.push(have[k].id); }
+  return plan;
+}
+
+/* == 호출 == */
+function gcalFail(code){ var e = new Error(code); e.gcal = code; return e; }
+function gcalReq(method, path, body){
+  if (!gcalOn()) return Promise.reject(gcalFail("off"));
+  if (!gcalTokOk()) return Promise.reject(gcalFail("expired"));
+  var opt = { method:method, headers:{ "Authorization":"Bearer " + gcalTok.v } };
+  if (body){ opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+  return fetch(GCAL_API + path, opt).then(function(r){
+    if (r.status === 204) return null;
+    if (r.ok) return r.json();
+    if (r.status === 404 || r.status === 410) throw gcalFail("gone");
+    if (r.status === 401) throw gcalFail("expired");
+    return r.text().then(function(t){
+      if (r.status === 403 && /accessNotConfigured|SERVICE_DISABLED/.test(t)) throw gcalFail("config");
+      if (r.status === 403 && /insufficient|PERMISSION_DENIED|forbidden/i.test(t) && !/rateLimit|quota/i.test(t)) throw gcalFail("denied");
+      throw gcalFail("server");
+    });
+  }, function(){ throw gcalFail("network"); });
+}
+function gcalMakeCal(){
+  return gcalReq("POST", "/calendars", { summary:GCAL_NAME, timeZone:"Asia/Seoul" }).then(function(c){
+    gcalSet("tlGcalId", c.id);
+    return c.id;
+  });
+}
+function gcalCal(){
+  var id = gcalGet("tlGcalId");
+  if (!id) return gcalMakeCal();
+  return gcalReq("GET", "/calendars/" + encodeURIComponent(id)).then(function(){ return id; }, function(e){
+    if (e.gcal === "gone") return gcalMakeCal();
+    throw e;
+  });
+}
+function gcalList(base, token, out){
+  return gcalReq("GET", base + "?maxResults=2500&privateExtendedProperty=" + encodeURIComponent("src=airadar") +
+    (token ? "&pageToken=" + encodeURIComponent(token) : "")).then(function(j){
+    out = out.concat((j && j.items) || []);
+    return j && j.nextPageToken ? gcalList(base, j.nextPageToken, out) : out;
+  });
+}
+function gcalRun(){
+  clearTimeout(gcalTimer);
+  if (gcalBusy || !gcalOn() || !gcalTokOk()){ gcalPaint(); return; }
+  var rev = gcalRev, bodies = [], base = "";
+  gcalBusy = true; gcalErr = ""; gcalPaint();
+  subsTools().then(function(){
+    var byId = subsById(), today = todaySeoul();
+    /* 도구 데이터를 못 받은 채로 맞추면 이름·금액이 틀린 일정으로 덮어쓴다 */
+    if (!Object.keys(byId).length && mySubs.some(function(s){ return !!s.id; })){
+      toolsData = null; subsToolsP = null;
+      throw gcalFail("network");
+    }
+    mySubs.forEach(function(s){
+      var b = gcalBody(s, subView(s, byId), subNext(s, today));
+      if (b) bodies.push(b);
+    });
+    return gcalCal();
+  }).then(function(id){
+    base = "/calendars/" + encodeURIComponent(id) + "/events";
+    return gcalList(base, "", []);
+  }).then(function(events){
+    var plan = gcalPlan(bodies, events), chain = Promise.resolve();
+    function add(method, path, body){
+      chain = chain.then(function(){
+        return gcalReq(method, path, body)["catch"](function(e){ if (method !== "DELETE" || e.gcal !== "gone") throw e; });
+      });
+    }
+    plan.remove.forEach(function(eid){ add("DELETE", base + "/" + encodeURIComponent(eid)); });
+    plan.update.forEach(function(u){ add("PUT", base + "/" + encodeURIComponent(u.id), u.body); });
+    plan.create.forEach(function(b){ add("POST", base, b); });
+    return chain;
+  }).then(function(){
+    gcalBusy = false;
+    if (!gcalOn()){ gcalPaint(); return; }
+    gcalSet("tlGcalAt", String(Date.now()));
+    gcalSet("tlGcalN", String(bodies.length));
+    if (gcalRev === rev){ gcalSet("tlGcalPending", ""); gcalPaint(); }
+    else gcalSchedule();
+  })["catch"](function(e){
+    gcalBusy = false;
+    var code = e && e.gcal;
+    if (code === "expired" || code === "denied") gcalTok = null;
+    if (gcalOn()){
+      gcalSet("tlGcalPending", "1");
+      if (code !== "expired") gcalErr = code || "server";
+    }
+    gcalPaint();
+  });
+}
+function gcalSchedule(){
+  clearTimeout(gcalTimer);
+  gcalTimer = setTimeout(gcalRun, 1500);
+  gcalPaint();
+}
+/* 구독 목록이 바뀔 때마다 부른다 */
+function gcalTouched(){
+  if (!gcalOn()) return;
+  gcalRev++;
+  gcalSet("tlGcalPending", "1");
+  if (gcalTokOk()) gcalSchedule(); else gcalPaint();
+}
+/* 누른 자리에서 바로 불러야 한다(팝업 차단). 토큰이 살아 있으면 팝업 없이 맞춘다 */
+function gcalConnect(){
+  if (!bdUser || gcalBusy) return;
+  gcalErr = ""; gcalOffNote = false;
+  if (gcalOn() && gcalTokOk()){ gcalRun(); return; }
+  var provider = new firebase.auth.GoogleAuthProvider(), p, uid = bdUser.uid;
+  provider.addScope(GCAL_SCOPE);
+  try {
+    p = bdUser.reauthenticateWithPopup ? bdUser.reauthenticateWithPopup(provider) : fbAuth.signInWithPopup(provider);
+  } catch(e){ gcalErr = "denied"; gcalPaint(); return; }
+  p.then(function(res){
+    var t = res && res.credential && res.credential.accessToken;
+    if (!t || !bdUser || bdUser.uid !== uid){ gcalErr = "denied"; gcalPaint(); return; }
+    gcalTok = { v:t, uid:uid, exp:Date.now() + 55 * 60000 };
+    gcalSet("tlGcalOn", "1");
+    gcalSet("tlGcalPending", "1");
+    gcalRun();
+  }, function(e){
+    var c = (e && e.code) || "";
+    gcalErr = c === "auth/network-request-failed" ? "network" : c === "auth/popup-blocked" ? "popup"
+            : c === "auth/user-mismatch" ? "account" : "denied";
+    gcalPaint();
+  });
+}
+function gcalOff(){
+  clearTimeout(gcalTimer);
+  gcalSet("tlGcalOn", ""); gcalSet("tlGcalPending", "");
+  gcalTok = null; gcalErr = ""; gcalOffNote = true;
+  gcalPaint();
+}
+function gcalErrText(c){
+  return c === "denied" ? "캘린더 권한을 받지 못했어요. 다시 눌러 권한을 허용해 주세요."
+    : c === "config" ? "구글 캘린더 사용 설정이 아직 안 됐어요."
+    : c === "network" ? "네트워크 연결이 원활하지 않아요. 연결을 확인하고 다시 눌러 주세요."
+    : c === "popup" ? "브라우저가 팝업을 막았어요. 팝업을 허용하고 다시 눌러 주세요."
+    : c === "account" ? "지금 로그인한 것과 같은 구글 계정을 골라 주세요."
+    : "구글 캘린더에 반영하지 못했어요. 잠시 뒤 다시 눌러 주세요.";
+}
+function gcalWhen(ms){
+  var d = new Date(ms), h = d.getHours(), m = d.getMinutes();
+  return (d.getMonth() + 1) + "." + d.getDate() + " " + (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m);
+}
+/* #subs 의 연동 카드를 다시 그리고, 홈의 대기 안내도 맞춘다 */
+function gcalPaint(){
+  if (document.getElementById("homeSubsBody")) homeSubsPaint();
+  var el = document.querySelector("[data-gcal]");
+  if (!el) return;
+  el.hidden = !gcalVisible();
+  if (el.hidden) return;
+  var msg, btns = "", at = Number(gcalGet("tlGcalAt")) || 0, dis = gcalBusy ? " disabled" : "";
+  function btn(act, label, solid){
+    return "<button type='button' class='btn" + (solid ? " solid" : "") + "' data-gc='" + act + "'" + dis + ">" + label + "</button>";
+  }
+  if (!bdUser) msg = "로그인하면 쓸 수 있어요";
+  else if (!gcalOn()){
+    msg = gcalOffNote
+      ? "캘린더에 만든 일정은 그대로 있습니다. 지우려면 구글 캘린더에서 『" + GCAL_NAME + "』 캘린더를 삭제하세요"
+      : "구독을 추가·수정하면 구글 캘린더에 자동으로 들어갑니다";
+    btns = btn("sync", "구글 캘린더 자동 연동 켜기", true);
+  } else if (gcalBusy){
+    msg = "캘린더에 반영하는 중이에요";
+    btns = btn("sync", "지금 반영") + btn("off", "끄기");
+  } else if (gcalGet("tlGcalPending") === "1" || !at){
+    msg = "바뀐 내용이 아직 캘린더에 없어요";
+    btns = btn("sync", "캘린더에 반영하기", true) + btn("off", "끄기");
+  } else {
+    msg = "마지막 반영 " + gcalWhen(at) + " · 일정 " + (Number(gcalGet("tlGcalN")) || 0) + "개";
+    btns = btn("sync", "지금 반영") + btn("off", "끄기");
+  }
+  el.innerHTML = "<div class='sc'><div class='sc-who'><h4>구글 캘린더 자동 연동</h4></div>" +
+    "<p class='sc-meta' role='status'>" + esc(msg) + "</p>" +
+    (bdUser && gcalErr ? "<p class='sc-meta' role='alert'>" + esc(gcalErrText(gcalErr)) + "</p>" : "") +
+    (btns ? "<p class='tl-fnav'>" + btns + "</p>" : "") + "</div>";
+  el.querySelectorAll("[data-gc]").forEach(function(b){
+    b.onclick = b.getAttribute("data-gc") === "off" ? gcalOff : gcalConnect;
+  });
 }
 
 /* 도구 데이터를 한 번만 받아 오게 묶는다(loadTools 는 받는 중인 요청을 기억하지 않는다) */
@@ -6037,6 +6285,7 @@ function renderTools(){
 /* ============ 내 구독 (#subs) ============
    담은 구독 카드 · 월 합계 요약 · 로고 고르기 · 다가오는 결제. 저장은 localStorage "tlSubs" 하나다. */
 function renderSubs(){
+  if (tlQuery().gcal === "1") gcalSet("tlGcalBeta", "1");
   setKicker(["내 구독", "이 브라우저에만 저장"]);
   setFacts([]);
   C.innerHTML =
@@ -6053,6 +6302,7 @@ function renderSubs(){
           "<div><span>구독 수</span><b class='tnum' data-cnt>0개</b></div></div>" +
           "<p class='tl-fnav'><button type='button' class='btn solid' data-ics>캘린더로 내보내기 (.ics)</button></p></div>" +
       "</div>" +
+      "<div data-gcal hidden></div>" +
       "<div class='sc-share'><button type='button' class='btn' data-mkcard>결과 카드 만들기</button>" +
         "<label class='sc-hide'><input type='checkbox' data-hideamt> 금액 숨기기</label>" +
         "<span class='sc-sharehint'>월 합계와 구독 로고를 이미지(PNG)로 만듭니다. 서버로 보내지 않고 이 브라우저 안에서만 처리합니다.</span>" +
@@ -6066,6 +6316,7 @@ function renderSubs(){
       "<p class='tl-note'>금액과 날짜는 직접 넣는 값이며 이 브라우저에만 저장되고 서버로 보내지 않습니다. 갱신일·마감일을 넣은 구독은 캘린더 파일(.ics)로 내려받아 구글·애플·아웃룩 캘린더에서 가져올 수 있습니다.</p>" +
     "</div></section>";
   pushMount(C.querySelector("[data-pushhost]"));
+  gcalPaint();
   var subsEl = C.querySelector("[data-subs]"), pickEl = C.querySelector("[data-pick]"), tlEl = C.querySelector("[data-tl]");
   var fxEl = C.querySelector("[data-fx]"), fxBox = C.querySelector("[data-fxbox]");
   var tools = [], cats = [], byId = {}, openEd = {};
@@ -6696,6 +6947,9 @@ function fbInit(){
           /* 내 프로필은 사람이 바뀌면 다시 확인해야 한다(undefined = 아직 모름) */
           wpMine = undefined; wkLiked = {};
           nvAuth();                                  /* 상단바는 어느 화면에서나 바뀐다 */
+          gcalErr = ""; gcalOffNote = false;
+          if (!bdUser) gcalTok = null;
+          gcalPaint();
           if (bdUser){
             wpAutoProfile();                         /* 프로필은 로그인과 함께 저절로 생긴다 */
             svLoaded = false;
@@ -10887,6 +11141,8 @@ function homeSubsPaint(){
       "<div class='hs-chips'>" + chips + "</div>" +
       "<p class='cta-row' style='margin-top:16px'><a class='btn solid' href='" + esc(go) + "'>내 구독 열기</a></p>";
   }
+  if (bdUser && gcalOn() && !gcalBusy && gcalGet("tlGcalPending") === "1")
+    html += "<p class='hs-more'><a href='" + esc(go) + "'>캘린더에 반영하기</a></p>";
   el.innerHTML = "<div class='fx'>" + html + "</div>";
   el.querySelectorAll("[data-hsub]").forEach(function(b){
     b.onclick = function(){ subToggle(b.getAttribute("data-hsub")); };
@@ -11507,6 +11763,7 @@ function subsSyncLogin(){
       mySubs = o.items.filter(function(x){ return x && typeof x === "object" && x.k; });
       try { localStorage.setItem("tlSubs", JSON.stringify(mySubs)); localStorage.setItem("tlSubsAt", String(at)); } catch(e){}
       subsChanged();
+      gcalTouched();
     } else if (local > at && mySubs.length <= 100){
       ref.set({ items: mySubs, updatedAt: local })["catch"](function(){});
     }
