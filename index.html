@@ -2221,6 +2221,169 @@
     .sp-fx button,.sc-acts a,.sc-acts button{ padding:10px 4px; }
   }
   @media (max-width:680px){ .hm-srch kbd{ display:none; } }
+
+  /* ---------- 메뉴 묶음 「공모·지원」 ---------- */
+  .nav-links a.nav-gi{ display:none; }
+  @media (max-width:760px){
+    .nav.menu-open .nav-links a.nav-gi{ display:block; }
+    .nav.menu-open .nav-links a.nav-grp{ display:none; }
+  }
+  /* ---------- AI 런칭 ---------- */
+  .lc-sec{ padding-top:calc(var(--navh) + 28px); }
+  .hm-sec.lc-sec{ padding-top:22px; }
+  .lc-hero{ position:relative; overflow:hidden; border-radius:var(--r-lg); margin-bottom:22px; }
+  .lc-hero > .cvi-box{ position:absolute; top:0; left:0; right:0; bottom:0; }
+  .lc-hero > .cvi-box::after{ background:rgba(12,12,12,.66); }
+  .lc-hero-t{ position:relative; z-index:2; padding:40px 34px 30px; word-break:keep-all; }
+  .lc-hero h1,.sv-head h1{ margin:0; font-size:clamp(28px,3.6vw,40px); font-weight:600; letter-spacing:-.02em; }
+  .lc-hero-t > p{ margin:8px 0 0; font-size:16px; color:rgba(255,255,255,.86); }
+  .lc-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:20px; }
+  .lc-acts .btn{ min-height:44px; }
+  .lc-sum{ display:flex; flex-wrap:wrap; gap:8px; }
+  .lc-sum span{ padding:4px 12px; border-radius:999px; background:rgba(255,255,255,.14); font-size:13px; }
+  .lc-sum span:empty{ display:none; }
+  .lc-ctl{ margin-bottom:14px; }
+  .lc-ctl .chips{ margin-bottom:8px; }
+  .lc-ctl .chip,.lc-box .chip,.sv-chips .chip{ min-height:40px; cursor:pointer; }
+  .lc-list{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .lc-row{ position:relative; display:grid; grid-template-columns:72px minmax(0,1fr) auto; grid-template-areas:"th main vote";
+           gap:16px; align-items:center; padding:14px 16px; border-radius:var(--r-md); background:var(--fill); }
+  .lc-row.ranked{ grid-template-columns:30px 72px minmax(0,1fr) auto; grid-template-areas:"rank th main vote"; }
+  .lc-row:hover{ background:var(--fill-2); }
+  .lc-rank{ grid-area:rank; text-align:center; font-size:15px; font-weight:600; color:var(--muted-dark); }
+  .lc-rank.top{ padding:3px 0; border-radius:999px; background:var(--fill-2); color:#fff; }
+  .lc-rank.t1{ background:var(--radar); color:#16200a; }
+  .lc-th{ grid-area:th; position:relative; display:flex; align-items:center; justify-content:center; width:72px; height:72px;
+          flex:none; overflow:hidden; border-radius:var(--r-md); background:#333; }
+  .lc-th i,.sv-img i{ font-style:normal; font-size:24px; font-weight:600; color:#bbb; }
+  .lc-th img,.sv-img img{ position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; background:#333; }
+  .lc-th.big{ width:96px; height:96px; }
+  .lc-main{ grid-area:main; min-width:0; overflow-wrap:anywhere; }
+  .lc-main h3{ margin:0; font-size:17px; font-weight:600; letter-spacing:-.015em; }
+  .lc-main h3 a::after{ content:""; position:absolute; top:0; left:0; right:0; bottom:0; border-radius:var(--r-md); }
+  .lc-tl{ margin:3px 0 0; font-size:14px; line-height:1.5; color:rgba(255,255,255,.76); }
+  .lc-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:8px 0 0; font-size:12.5px; color:var(--muted-dark); }
+  .lc-maker{ display:inline-flex; align-items:center; gap:6px; }
+  .lc-maker .bd-ava{ width:20px; height:20px; font-size:11px; }
+  .lc-logos{ display:inline-flex; align-items:center; gap:4px; line-height:0; }
+  .lc-logos small{ line-height:1; font-size:12px; }
+  .lc-vote{ grid-area:vote; position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center;
+            gap:4px; min-width:56px; min-height:60px; padding:6px 8px; border:1px solid rgba(255,255,255,.18);
+            border-radius:var(--r-md); cursor:pointer; font-size:14px; }
+  .lc-vote svg{ width:12px; height:10px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linejoin:round; }
+  .lc-vote:hover{ border-color:rgba(255,255,255,.5); }
+  .lc-vote.on{ background:#fff; border-color:#fff; color:#1a1a1a; }
+  .lc-vote.on svg{ fill:currentColor; }
+  .lc-vote.off{ opacity:.55; cursor:default; }
+  .lc-vote.big{ flex-direction:row; gap:8px; min-height:44px; padding:0 20px; border-radius:999px; }
+  .lc-week{ margin:26px 0 10px; font-size:17px; font-weight:600; }
+  .lc-week:first-child{ margin-top:0; }
+  .lc-more{ margin-top:16px; }
+  .lc-empty{ padding:40px 18px; text-align:center; border-radius:var(--r-lg); background:var(--fill); word-break:keep-all; }
+  .lc-empty h3{ margin:0; font-size:20px; font-weight:600; }
+  .lc-empty p{ color:var(--muted-dark); font-size:14px; }
+  .lc-empty ul{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 20px; padding:0; list-style:none; }
+  .lc-empty li{ padding:8px 14px; border-radius:var(--r-sm); background:var(--fill-2); font-size:13.5px; }
+  .lc-headacts{ display:flex; align-items:center; gap:8px; flex:none; }
+  .lc-headacts .btn{ min-height:40px; }
+  .lc-line{ padding:18px 20px; border-radius:var(--r-md); background:var(--fill); color:var(--muted-dark); font-size:14px; }
+  .lc-last{ margin:12px 2px 0; font-size:13.5px; color:var(--muted-dark); overflow-wrap:anywhere; }
+  .lc-last a{ color:#fff; text-decoration:underline; text-underline-offset:3px; }
+  .lc-detail{ max-width:820px; margin:0 auto; overflow-wrap:anywhere; }
+  .lc-back{ display:inline-flex; align-items:center; min-height:44px; color:var(--muted-dark); }
+  .lc-head{ display:flex; align-items:center; gap:18px; margin-top:8px; }
+  .lc-head > div{ min-width:0; }
+  .lc-head h1{ margin:0; font-size:clamp(24px,3.2vw,34px); font-weight:600; letter-spacing:-.02em; }
+  .lc-head p{ margin:6px 0 0; color:rgba(255,255,255,.76); }
+  .lc-shots{ display:flex; gap:12px; margin-top:22px; overflow-x:auto; scroll-snap-type:x mandatory; }
+  .lc-shots img{ flex:none; height:300px; max-width:86%; object-fit:contain; border-radius:var(--r-md); background:#262626; scroll-snap-align:start; }
+  .lc-desc{ margin:22px 0 0; font-size:15.5px; line-height:1.8; white-space:pre-wrap; }
+  .lc-info{ display:grid; grid-template-columns:110px minmax(0,1fr); gap:12px; align-items:center; margin:24px 0 0;
+            padding:18px 20px; border-radius:var(--r-md); background:var(--fill); font-size:14px; }
+  .lc-info dt{ color:var(--muted-dark); }
+  .lc-info dd{ margin:0; }
+  .lc-used{ display:flex; flex-wrap:wrap; gap:8px; }
+  .lc-used a{ display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:0 12px 0 8px; border-radius:999px; background:var(--fill-2); }
+  .lc-note{ padding:10px 14px; border-radius:var(--r-sm); background:var(--fill-2); font-size:13.5px; }
+  .lc-cms{ margin-top:30px; }
+  .lc-cms h2{ font-size:19px; font-weight:600; }
+  .lc-cms ul{ list-style:none; margin:0; padding:0; }
+  .lc-cms li{ display:flex; gap:12px; padding:14px 0; border-top:1px solid var(--line-dark); }
+  .lc-cms li > div{ flex:1; min-width:0; }
+  .lc-cm-h{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0; font-size:13px; }
+  .lc-cm-h span{ color:var(--muted-dark); }
+  .lc-cm-h button{ margin-left:auto; min-width:44px; min-height:32px; color:var(--muted-dark); cursor:pointer; }
+  .lc-cm-b{ margin:4px 0 0; font-size:14.5px; line-height:1.65; white-space:pre-wrap; }
+  .lc-form{ margin-top:14px; text-align:right; }
+  .lc-form textarea{ width:100%; margin-bottom:8px; resize:vertical; }
+  .lc-how{ margin:0; padding-left:18px; font-size:14px; line-height:1.8; word-break:keep-all; }
+  .fb-box.lc-box{ width:min(600px,100%); }
+  .lc-box .bd-in{ width:100%; min-height:44px; }
+  .lc-box textarea.bd-in{ resize:vertical; }
+  .lc-two{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .lc-thumbrow{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .lc-thumbrow .bd-in{ flex:1 1 200px; width:auto; }
+  .lc-thumbrow label{ display:inline-flex; align-items:center; }
+  .lc-more-f{ margin-top:12px; font-size:13px; }
+  .lc-more-f summary{ min-height:44px; line-height:44px; cursor:pointer; color:var(--muted-dark); }
+  .lc-more-f .bd-in{ margin-bottom:8px; }
+  .lc-hits,.lc-sel{ margin-top:8px; }
+  .lc-hits:empty,.lc-sel:empty{ display:none; }
+  .lc-box .lc-hits .chip,.lc-box .lc-sel .chip{ display:inline-flex; align-items:center; gap:6px; }
+  .lc-prev{ display:flex; gap:14px; align-items:center; padding:14px; border-radius:var(--r-md); background:var(--fill); overflow-wrap:anywhere; }
+  .lc-prev > div{ min-width:0; }
+  .lc-prev p{ margin:4px 0 0; font-size:13px; }
+  /* ---------- 애플시드 서비스 ---------- */
+  .sv-head p{ margin:10px 0 22px; max-width:640px; color:var(--muted-dark); line-height:1.7; word-break:keep-all; }
+  .sv-feat{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); overflow:hidden; border-radius:var(--r-lg); background:var(--fill); }
+  .sv-img{ position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:16/9; overflow:hidden; background:#333; }
+  .sv-feat-t{ align-self:center; padding:28px 30px; word-break:keep-all; }
+  .sv-feat-t h2{ margin:0; font-size:clamp(24px,2.8vw,32px); font-weight:600; letter-spacing:-.02em; }
+  .sv-feat-t p{ margin:10px 0 20px; color:rgba(255,255,255,.8); }
+  .sv-feat-t .btn{ min-height:44px; }
+  .sv-own{ margin:14px 2px 22px; font-size:13.5px; color:var(--muted-dark); }
+  .sv-chips{ margin-bottom:16px; }
+  .sv-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .sv-card{ position:relative; display:flex; flex-direction:column; overflow:hidden; border-radius:var(--r-md); background:var(--fill); }
+  .sv-card:hover{ background:var(--fill-2); }
+  .sv-bd{ flex:1; display:flex; flex-direction:column; align-items:flex-start; padding:16px 18px 18px; word-break:keep-all; overflow-wrap:anywhere; }
+  .sv-badge{ margin-bottom:8px; padding:2px 10px; border-radius:999px; background:var(--fill-2); font-size:12px; }
+  .sv-bd h3{ margin:0; font-size:18px; font-weight:600; }
+  .sv-tl{ margin:4px 0 0; font-size:14px; }
+  .sv-desc{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin:8px 0 0;
+            font-size:13.5px; line-height:1.6; color:var(--muted-dark); }
+  .sv-pf{ display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 14px; }
+  .sv-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:auto; }
+  .sv-acts .btn{ min-height:44px; }
+  .sv-card .sv-go::after{ content:""; position:absolute; top:0; left:0; right:0; bottom:0; }
+  .sv-sub{ position:relative; z-index:2; display:inline-flex; align-items:center; min-height:44px; font-size:13px;
+           color:var(--muted-dark); text-decoration:underline; text-underline-offset:3px; }
+  .sv-foot{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px 24px; margin-top:34px; }
+  .sv-foot a{ display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:960px){ .sv-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } .sv-feat{ grid-template-columns:1fr; } }
+  @media (max-width:680px){
+    .lc-sec{ padding-top:calc(var(--navh) + 14px); }
+    .lc-headacts .hm-all{ display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; }
+    .lc-headacts .btn{ padding:9px 14px; }
+    .hm-head-l:has(+ .lc-headacts) .hm-th{ display:none; }
+    .hm-head-l:has(+ .lc-headacts) h2{ word-break:keep-all; }
+    .hm-sec.lc-sec{ padding-top:16px; }
+    .lc-hero-t{ padding:28px 20px 22px; }
+    .sv-grid{ grid-template-columns:1fr; }
+    .sv-feat-t{ padding:20px; }
+    .lc-two{ grid-template-columns:1fr; }
+    .lc-row,.lc-row.ranked{ grid-template-columns:56px minmax(0,1fr) auto; gap:10px; padding:12px; }
+    .lc-row.ranked{ grid-template-areas:"th main vote"; }
+    .lc-rank{ grid-area:auto; position:absolute; top:6px; left:6px; z-index:1; min-width:22px; border-radius:999px; background:#111; font-size:12px; }
+    .lc-rank.top{ background:#111; }
+    .lc-rank.t1{ background:var(--radar); }
+    .lc-th{ width:56px; height:56px; align-self:start; }
+    .lc-th.big{ width:72px; height:72px; }
+    .lc-vote{ min-width:48px; }
+    .lc-ctl .chip,.lc-box .chip,.sv-chips .chip,.lc-headacts .btn,.lc-used a{ min-height:44px; }
+    .lc-shots img{ height:200px; }
+    .lc-info{ grid-template-columns:90px minmax(0,1fr); }
+  }
   /* =========================================================================
      게시판(말머리·제목 줄 목록) · 새로 올라온 것 · 관심 분야 · 정보 제보 · 홈 화면 추가 · 알림
      테마 덮어쓰기 블록 뒤에 둔다 — 중립 짙은 회색·둥근 면·알약 버튼, 라임은 해결됨·새 글 점에만.
@@ -2675,7 +2838,7 @@ var AD_BANNERS = [
 ];
 /* 화면마다 배너 하나. 목록 화면에서는 본문 맨 아래에 붙는다(render 가 자리를 채운다) */
 var AD_SLOTS = { home:"cookieplay", newsrep:"dream", contests:"cut", festivals:"cinema", gov:"cookieplay", tools:"dream",
-                 youtube:"cinema", board:"enter", subs:"music", plan:"photo", prof:"photo" };
+                 youtube:"cinema", board:"enter", subs:"music", plan:"photo", prof:"photo", launch:"dream" };
 function adFind(id){
   var b = null;
   AD_BANNERS.forEach(function(x){ if (x && x.id === id) b = x; });
@@ -2709,7 +2872,8 @@ function adFloors(){
   }).join("");
   if (!cards) return "";
   return "<section class='section paper hm-sec'><div class='inner'><div class='hm-head'><div class='hm-head-l'><h2>쿠키플레이 층별 안내</h2>" +
-    "<span class='ad-flag-i'>광고 · 운영사 서비스</span></div></div><div class='af-grid'>" + cards + "</div></div></section>";
+    "<span class='ad-flag-i'>광고 · 운영사 서비스</span></div><a class='hm-all' href='" + esc(BASE + "#apps") + "'>서비스 전체 보기</a></div>" +
+    "<div class='af-grid'>" + cards + "</div></div></section>";
 }
 /* 한 구역으로 감싼 자리. 배너가 없으면 구역도 만들지 않는다 */
 function adSection(pos){
@@ -3107,6 +3271,8 @@ var MENU = [
   ["gov","AI지원사업","FUNDING"],
   ["tools","AI 도구","TOOLS"],
   ["youtube","AI유튜브정보","WATCH"],
+  ["launch","AI 런칭","LAUNCH"],
+  ["apps","애플시드 서비스","SERVICES"],
   /* AI작품소개(aivideo)·작품 갤러리(gallery)는 메뉴에서 뺐다(대표 지시 2026-12-23).
      렌더 함수(renderAiVideo·renderGallery)와 CSS 는 남겨 두었다 — 주소로 들어오면 홈으로 보낸다. */
   /* 아홉 번째. 작품소개(우리가 고른 것)와 갤러리(여기 사람들이 올린 것)를 갈랐다
@@ -3147,8 +3313,13 @@ function buildNav(){
   document.getElementById("navLinks").innerHTML = MENU.map(function(it){
     /* it[1] = 한글 라벨. it[2](영문)는 히어로 제목 전용이다 */
     var dd = it[0] === "tools";
-    var a = "<a class='"+(it[0]===cur?"on":"")+"' href='"+esc(menuHref(it[0]))+"'"+
-      (it[0]===cur?" aria-current='page'":"")+(dd ? " data-dd aria-haspopup='true' aria-expanded='false'" : "")+">"+esc(it[1])+lvNavDot(it[0])+"</a>";
+    var grouped = NV_GROUP.indexOf(it[0]) >= 0;   /* 데스크톱에서는 「공모·지원 ▾」 하나로 묶는다 */
+    var a = "<a class='"+(grouped?"nav-gi ":"")+(it[0]===cur?"on":"")+"' href='"+esc(menuHref(it[0]))+"'"+
+      (it[0]===cur?" aria-current='page'":"")+(dd ? " data-dd='tools' aria-haspopup='true' aria-expanded='false'" : "")+">"+esc(it[1])+lvNavDot(it[0])+"</a>";
+    if (it[0] === NV_GROUP[0]){
+      a = "<a class='nav-grp"+(NV_GROUP.indexOf(cur)>=0?" on":"")+"' href='"+esc(menuHref(it[0]))+"' data-dd='biz' aria-haspopup='true' aria-expanded='false'>공모·지원"+
+        (NV_GROUP.map(lvNavDot).filter(Boolean)[0] || "")+"</a>" + a;
+    }
     /* AI 도구의 하위 메뉴: 모바일 햄버거에서는 들여쓴 줄로 항상 펼쳐 보인다(데스크톱에서는 숨고 드롭다운이 대신한다) */
     if (dd) a += TL_TABS.map(function(x){
       return "<a class='nav-si' href='"+esc(tlTabHref(x[0]))+"'>"+esc(x[2])+"</a>";
@@ -3156,24 +3327,32 @@ function buildNav(){
     return a;
   }).join("");
   var ddEl = document.getElementById("navDd");
-  if (ddEl){
-    ddEl.hidden = true;
-    ddEl.innerHTML = TL_TABS.map(function(x){
-      return "<a href='"+esc(tlTabHref(x[0]))+"'><b>"+esc(x[2])+"</b><span>"+esc(x[3])+"</span></a>";
-    }).join("") + "<a href='"+esc(BASE+"#subs")+"'><b>내 구독 →</b><span>쓰는 구독의 월 비용과 갱신일</span></a>";
-  }
+  if (ddEl) ddEl.hidden = true;
   var brand = document.querySelector(".brand");
   if (brand) brand.setAttribute("href", menuHref(DEFAULT_ROUTE));
   nvSubLink();       /* 모바일 메뉴 맨 위에 「내 구독」 줄 */
   nvBurgerClose();   /* 화면이 바뀌면(메뉴 항목 클릭 등) 열려 있던 모바일 메뉴를 닫는다 */
   smClose();         /* 통합 검색이 열려 있었다면 화면이 바뀔 때 같이 닫는다 */
 }
-/* ---- 「AI 도구」 드롭다운(데스크톱): 마우스를 올리거나 누르면 열린다 ---- */
+/* ---- 「AI 도구」·「공모·지원」 드롭다운(데스크톱): 마우스를 올리거나 누르면 열린다 ---- */
 var nvDdTimer = null;
-function nvDdOpen(){
+var NV_GROUP = ["contests","festivals","gov"];
+var NV_GROUP_DESC = { contests:"마감이 가까운 순 공모전", festivals:"접수 기간과 상금", gov:"지금 신청할 수 있는 공고" };
+function nvDdHtml(key){
+  function item(href, b, s){ return "<a href='"+esc(href)+"'><b>"+esc(b)+"</b><span>"+esc(s)+"</span></a>"; }
+  if (key === "biz") return NV_GROUP.map(function(r){ return item(menuHref(r), TITLES[r], NV_GROUP_DESC[r]); }).join("");
+  return TL_TABS.map(function(x){ return item(tlTabHref(x[0]), x[2], x[3]); }).join("") +
+    item(BASE+"#subs", "내 구독 →", "쓰는 구독의 월 비용과 갱신일");
+}
+function nvDdOpen(a){
   clearTimeout(nvDdTimer);
-  var dd = document.getElementById("navDd"), a = document.querySelector("#navLinks a[data-dd]"), nav = document.querySelector(".nav");
+  var dd = document.getElementById("navDd"), nav = document.querySelector(".nav");
   if (!dd || !a || !nav || window.innerWidth <= 760) return;
+  if (dd.hidden || dd.getAttribute("data-key") !== a.getAttribute("data-dd")){
+    nvDdClose();
+    dd.innerHTML = nvDdHtml(a.getAttribute("data-dd"));
+    dd.setAttribute("data-key", a.getAttribute("data-dd"));
+  }
   var r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
   dd.style.left = Math.max(8, Math.round(r.left - n.left)) + "px";
   dd.hidden = false;
@@ -3181,17 +3360,19 @@ function nvDdOpen(){
 }
 function nvDdClose(){
   clearTimeout(nvDdTimer);
-  var dd = document.getElementById("navDd"), a = document.querySelector("#navLinks a[data-dd]");
+  var dd = document.getElementById("navDd");
   if (dd) dd.hidden = true;
-  if (a) a.setAttribute("aria-expanded", "false");
+  Array.prototype.forEach.call(document.querySelectorAll("#navLinks a[data-dd]"), function(a){ a.setAttribute("aria-expanded", "false"); });
 }
 function nvDdLater(){ clearTimeout(nvDdTimer); nvDdTimer = setTimeout(nvDdClose, 200); }
 function nvDdBind(){
   var links = document.getElementById("navLinks"), dd = document.getElementById("navDd");
   if (!links || !dd) return;
   links.addEventListener("mouseover", function(e){
-    if (e.target && e.target.closest && e.target.closest("a[data-dd]")) nvDdOpen();
+    var a = e.target && e.target.closest ? e.target.closest("a[data-dd]") : null;
+    if (a) nvDdOpen(a);
   });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !dd.hidden) nvDdClose(); });
   links.addEventListener("mouseout", function(e){
     if (e.target && e.target.closest && e.target.closest("a[data-dd]")) nvDdLater();
   });
@@ -3202,7 +3383,8 @@ function nvDdBind(){
     var a = e.target && e.target.closest ? e.target.closest("a[data-dd]") : null;
     if (!a || window.innerWidth <= 760) return;
     var touch = window.matchMedia && window.matchMedia("(hover: none)").matches;
-    if (touch && dd.hidden){ e.preventDefault(); nvDdOpen(); }
+    /* 묶음 메뉴는 갈 화면이 따로 없어 누르면 늘 펼친다 */
+    if (a.getAttribute("data-dd") === "biz" || (touch && (dd.hidden || dd.getAttribute("data-key") !== "tools"))){ e.preventDefault(); nvDdOpen(a); }
   });
   dd.addEventListener("click", function(){ nvDdClose(); });
   document.addEventListener("click", function(e){
@@ -3223,7 +3405,9 @@ var SM_FEATS = [
   ["AI 순위", "tools", "rank", "대화 이미지 영상 오픈소스 순위 리더보드 TOP"],
   ["조합 레시피", "tools", "recipe", "목적별 도구 조합 쇼츠 만들기 워크플로"],
   ["도구 목록", "tools", "list", "분야별 AI 도구 디렉토리 무료 한국어"],
-  ["내 구독 · 구독료 계산기", "subs", "", "구독료 계산 월 비용 갱신일 캘린더 환율"]
+  ["내 구독 · 구독료 계산기", "subs", "", "구독료 계산 월 비용 갱신일 캘린더 환율"],
+  ["AI 런칭", "launch", "", "런칭 추천 투표 주간 1위 명예의 전당 내 서비스 작품 올리기"],
+  ["애플시드 서비스", "apps", "", "서비스 쿠키플레이 자사 도구 바로 쓰기"]
 ];
 var SM_ALIAS = { claude:"클로드", chatgpt:"챗지피티 챗gpt 지피티", gemini:"제미나이", perplexity:"퍼플렉시티", midjourney:"미드저니",
   cursor:"커서", notion:"노션", canva:"캔바", runway:"런웨이", elevenlabs:"일레븐랩스", suno:"수노", kling:"클링", capcut:"캡컷",
@@ -3240,8 +3424,12 @@ function smNorm(s){
 }
 function smBuild(){
   if (smIdxP) return smIdxP;
-  smIdxP = Promise.all([nvBuildIndex()["catch"](function(){ return []; }), loadTools()]).then(function(r){
+  smIdxP = Promise.all([nvBuildIndex()["catch"](function(){ return []; }), loadTools(), loadServices()["catch"](function(){ return null; })]).then(function(r){
     var out = [], d = r[1] || {}, tl = (d.tools && d.tools.tools instanceof Array) ? d.tools.tools : [];
+    ((r[2] && r[2].services) || []).forEach(function(s){
+      if (s && s.name) out.push({ g:"애플시드 서비스", kind:"feat", q:s.name, sub:s.tagline || "", r:"apps", tab:"",
+        s:smNorm(s.name + " " + s.id + " " + (s.tagline || "")) });
+    });
     tl.forEach(function(t){
       if (!t || !t.id) return;
       out.push({ g:"AI 도구", kind:"tool", t:t, q:t.name || t.id, sub:t.category || "",
@@ -3265,7 +3453,7 @@ function smBuild(){
   smIdxP["catch"](function(){ smIdxP = null; });
   return smIdxP;
 }
-var SM_GROUPS = ["AI 도구", "기능", "뉴스", "공모전·영화제·지원사업", "레시피"];
+var SM_GROUPS = ["AI 도구", "기능", "애플시드 서비스", "뉴스", "공모전·영화제·지원사업", "레시피"];
 function smFind(q){
   var n = smNorm(q);
   if (!n || !smIdx) return [];
@@ -3315,7 +3503,7 @@ function smBindChips(){
 }
 function smHref(it){
   if (it.kind === "tool") return BASE + "#tools?tab=list";
-  if (it.kind === "feat") return it.r === "subs" ? BASE + "#subs" : tlTabHref(it.tab);
+  if (it.kind === "feat") return it.r === "tools" ? tlTabHref(it.tab) : BASE + "#" + it.r;
   if (it.kind === "recipe") return BASE + "#tools?recipe=" + encodeURIComponent(it.id || "");
   return BASE + "#" + it.r;
 }
@@ -3445,8 +3633,8 @@ function buildFoot(){
       col("정보", [["뉴스리포트", menuHref("newsrep")], ["AI공모전", menuHref("contests")], ["AI영화제", menuHref("festivals")],
                   ["AI지원사업", menuHref("gov")], ["AI유튜브정보", menuHref("youtube")]]) +
       col("AI 도구", TL_TABS.map(function(x){ return [x[2], tlTabHref(x[0])]; }).concat([["내 구독", BASE + "#subs"]])) +
-      col("커뮤니티", [["커뮤니티", menuHref("board")], ["내 계획", BASE + "#plan"], ["프로필 · 로그인", profUrl("")]]) +
-      col("안내", [["AI 레이더 소개", "/about/"], ["마감 캘린더", "/calendar/"], ["도구 변경 기록", "/tools/changes/"],
+      col("커뮤니티", [["커뮤니티", menuHref("board")], ["AI 런칭", BASE + "#launch"], ["내 계획", BASE + "#plan"], ["프로필 · 로그인", profUrl("")]]) +
+      col("안내", [["AI 레이더 소개", "/about/"], ["애플시드 서비스", BASE + "#apps"],["마감 캘린더", "/calendar/"], ["도구 변경 기록", "/tools/changes/"],
                   ["주간 브리핑", "/weekly/"], ["RSS 구독", "/feed.xml"],
                   ["이용약관", "/terms/"], ["개인정보 처리방침", "/privacy/"]]);
   }
@@ -3482,6 +3670,8 @@ var HERO = {
   join:{ latin:"JOIN", ko:"시작하기",
     copy:"구글 계정 하나면 됩니다. 따로 적을 것도, 외울 비밀번호도 없습니다." },
   subs:{ latin:"SUBSCRIPTIONS", ko:"내 구독", copy:"쓰는 AI 구독의 월·연 비용과 갱신일을 한곳에서 챙깁니다." },
+  launch:{ latin:"LAUNCH", ko:"AI 런칭", copy:"" },
+  apps:{ latin:"SERVICES", ko:"애플시드 서비스", copy:"" },
   plan:{ latin:"MY PLAN", ko:"내 계획",
     copy:"담아 두신 공모전·영화제·지원사업을 마감이 가까운 순으로 보여 드립니다." }
 };
@@ -3535,7 +3725,7 @@ function drawHero(route){
        (startHeroSlide)도 이제 켜지 않는다 — 함수는 남겨 두었다. */
     hero.classList.remove("has-photo");
     stopHeroSlide();
-    if (route === "home" || route === "tools" || route === "subs") hero.classList.add("is-home"); else hero.classList.remove("is-home");
+    if (route === "home" || route === "tools" || route === "subs" || route === "launch" || route === "apps") hero.classList.add("is-home"); else hero.classList.remove("is-home");
   }
   /* 홈만 한글 문장 제목이라 라틴 대문자 조판(-.075em·uppercase)을 쓰면 글자가 뭉개진다.
      문구에 든 <br> 은 한글 줄바꿈을 손으로 잡아 둔 것이라 그대로 넣는다 —
@@ -5382,8 +5572,8 @@ function tlQuery(){
   return out;
 }
 /* 공유: 기기 공유 창이 있으면 그것을, 없으면 주소를 복사하고 잠깐 알린다 */
-function tlShare(query, title){
-  var url = SITE_URL + "/#tools?" + query;
+function tlShare(query, title, route){
+  var url = SITE_URL + "/#" + (route || "tools") + "?" + query;
   if (navigator.share){
     try { navigator.share({ title:title || "AI 레이더 AI 도구", url:url })["catch"](function(){}); return; } catch(e){}
   }
@@ -6412,6 +6602,7 @@ function fbInit(){
             else if (r==="gallery") renderGallery();
             else if (r==="aivideo") renderAiVideo();   /* 관리자 삭제 버튼이 로그인 즉시 뜨게 */
             else if (r==="join") renderJoin();        /* 로그인했으면 홈으로 비켜 준다 */
+            else if (r==="launch") render();          /* 추천 상태·작성자 버튼 */
           } else {
             wpAuto = false; svMine = {}; svLoaded = false;
             pushRefresh();
@@ -7601,6 +7792,7 @@ function bdAsideHtml(){
     ["내게 맞는 AI 찾기", "질문 세 개로 맞는 도구 고르기", tlTabHref("find")],
     ["도구 비교", "두세 개를 나란히 비교", tlTabHref("compare")],
     ["내 구독", "쓰는 구독의 월 비용과 갱신일", BASE + "#subs"],
+    ["AI 런칭", "만든 것을 올리고 주간 1위 뽑기", BASE + "#launch"],
     ["마감 캘린더", "공모전·지원사업 마감을 달력으로", BASE + "calendar/"]
   ];
   return "<div class='bd-side'><h3>바로 써보기</h3>" + go.map(function(g){
@@ -9235,7 +9427,9 @@ function renderPlan(){
     sectionHead("My plan","담아 둔 것을<br>한자리에.","마감이 가까운 순입니다.","")+
     "<div data-planbody>"+emptyNote("불러오는 중입니다.")+"</div>"+
     "</div></section>"+
+    "<section class='section paper hm-sec lc-sec'><div class='inner'><div data-mylaunch></div></div></section>"+
     "<section class='section paper hm-sec'><div class='inner'><div data-mysubs></div></div></section>";
+  lcFillMine(C.querySelector("[data-mylaunch]"));
   subsFillCard(C.querySelector("[data-mysubs]"));
   pushMount(C.querySelector("[data-mysubs]").parentNode);
   var host = C.querySelector("[data-planbody]");
@@ -10628,6 +10822,13 @@ function renderHome(){
     adSection("home") +
 
     "<section class='section paper hm-sec'><div class='inner'>" +
+      "<div class='hm-head'><div class='hm-head-l'><span class='hm-th cvi-box lt'>" + tlCvImg("feat-rank") + "</span><h2>이번 주 AI 런칭</h2></div>" +
+        "<div class='lc-headacts'><button type='button' class='btn' data-lcnew>런칭하기</button>" +
+        "<a class='hm-all' href='" + esc(BASE + "#launch") + "'>전체 보기</a></div></div>" +
+      "<div id='homeLaunch'>" + emptyNote("불러오는 중입니다.") + "</div>" +
+    "</div></section>" +
+
+    "<section class='section paper hm-sec'><div class='inner'>" +
       homeHead("AI 기능 바로가기", tlTabHref("list"), "도구 전체 보기", "tools") +
       "<div class='hm-feat'>" + homeFeatHtml() + "</div>" +
     "</div></section>" +
@@ -10758,6 +10959,7 @@ function renderHome(){
   homeIntPaint();                         /* 로그인·미선택 안내는 마감 데이터를 안 기다린다 */
   homeFillTools();
   homeFillYoutube();
+  homeFillLaunch();
 }
 
 /* ============ 새로 올라온 것 · 관심 분야 · 정보 제보 · 홈 화면 추가 ============
@@ -11150,13 +11352,732 @@ function subsSyncLogin(){
   }, function(){});
 }
 
+/* ============ AI 런칭 (#launch) ============
+   만든 사람이 자기 서비스·작품·도구를 올리고 추천으로 주간 1위를 뽑는다.
+   launches/{id} + votes/{uid} + comments/{cid}. 카운터는 규칙이 문서 생성·삭제와 묶어 확인하므로
+   반드시 batch 로 함께 쓴다(firestore.rules 의 launches 블록).
+   주는 KST 일요일 00:00 ~ 토요일 23:59. 추천은 올린 주에만 된다(규칙도 같은 계산). */
+var LC_CATS = ["영상·이미지","글·문서","음악·음성","코딩·개발","업무·자동화","교육","게임·엔터","기타"];
+var LC_PRICES = ["무료","부분 유료","유료","오픈소스"];
+var LC_DAY_MAX = 2;          /* 하루 등록 상한 — 화면에서만 센다(규칙은 셀 수 없다) */
+var LC_PAGE = 30;
+var LC_PREP = "준비 중이에요. 곧 열립니다.";
+var LC_KST = 32400000, LC_DAY = 86400000;
+var lcTab = "week", lcSort = "votes", lcCat = "전체", lcPrice = "전체";
+var lcItems = {}, lcVoted = {}, lcVotedUid = "", lcBusy = {}, lcSeq = 0, lcDraft = null;
+
+/* ---- 주 계산 ---- */
+function lcWeekStart(ms){
+  var d = new Date(ms + LC_KST);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - d.getUTCDay() * LC_DAY;
+}
+/* 일~토 한 주의 목요일이 속한 해를 그 주의 해로 본다 */
+function lcWeekKey(ms){
+  var thu = new Date(lcWeekStart(ms) + 4 * LC_DAY), y = thu.getUTCFullYear();
+  var n = Math.floor((thu.getTime() - Date.UTC(y, 0, 1)) / LC_DAY / 7) + 1;
+  return y + "-W" + (n < 10 ? "0" : "") + n;
+}
+function lcWeekIdx(ms){ return Math.floor((ms + LC_KST + 4 * LC_DAY) / (7 * LC_DAY)); }
+function lcDaysLeft(){ return 6 - new Date(Date.now() + LC_KST).getUTCDay(); }
+function lcMd(ms){ var d = new Date(ms); return (d.getUTCMonth() + 1) + "." + d.getUTCDate(); }
+function lcDate(ms){ var d = new Date(ms + LC_KST); return d.getUTCFullYear() + "." + (d.getUTCMonth() + 1) + "." + d.getUTCDate(); }
+
+/* ---- 데이터 ---- */
+function lcCol(){ return fbDb.collection("launches"); }
+function lcData(doc){
+  var o = doc.data() || {}, ms = bdMs(o.createdAt);
+  o.id = doc.id;
+  o.ms = isNaN(ms) ? Date.now() : ms;
+  o.voteCount = Number(o.voteCount) || 0;
+  o.commentCount = Number(o.commentCount) || 0;
+  lcItems[o.id] = o;
+  return o;
+}
+function lcMine(o){ return !!(bdUser && o.uid === bdUser.uid); }
+function lcVisible(o){ return !o.hidden || lcMine(o) || bdAdmin(); }
+/* weekKey 는 화면이 적는 값이라, 올린 시각과 어긋나는 것(지어낸 주)은 주간 목록에서 뺀다. 경계 오차 1시간 */
+function lcRealWeek(o){
+  return o.weekKey === lcWeekKey(o.ms) || o.weekKey === lcWeekKey(o.ms - 3600000) || o.weekKey === lcWeekKey(o.ms + 3600000);
+}
+function lcOpen(o){ return lcWeekIdx(Date.now()) === lcWeekIdx(o.ms); }
+function lcByVotes(a, b){ return (b.voteCount - a.voteCount) || (a.ms - b.ms); }
+function lcDocs(snap){ var out = []; snap.forEach(function(d){ out.push(lcData(d)); }); return out; }
+function lcWeekQuery(key, order, limit){
+  return lcCol().where("weekKey", "==", key).orderBy(order, "desc").limit(limit).get().then(function(s){
+    return lcDocs(s).filter(function(o){ return lcVisible(o) && lcRealWeek(o); });
+  });
+}
+function lcReady(){
+  if (!fbReady()) return Promise.reject({ code:"permission-denied" });
+  return fbInit();
+}
+/* 규칙·색인을 배포하기 전에는 읽기가 거절된다 — 그때는 에러가 아니라 「준비 중」이다 */
+function lcFail(host, e, retry){
+  var c = (e && e.code) ? String(e.code) : "";
+  if (c === "permission-denied" || c === "failed-precondition"){ host.innerHTML = "<div class='bd-empty'><p>" + LC_PREP + "</p></div>"; return; }
+  host.innerHTML = "<div class='bd-empty'><p>불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>" +
+    (retry ? "<button type='button' class='btn' data-lcretry>다시 시도</button>" : "") + "</div>";
+  var b = host.querySelector("[data-lcretry]");
+  if (b) b.onclick = retry;
+}
+
+/* ---- 조각 ---- */
+function lcHref(id){ return BASE + "#launch?p=" + encodeURIComponent(id); }
+function lcThumb(o, cls){
+  var u = wpSafePhoto(o.thumb || "");
+  return "<span class='lc-th " + (cls || "") + "'><i aria-hidden='true'>" + esc(wpIni(o.name)) + "</i>" +
+    (u ? "<img src='" + esc(u) + "' alt='' referrerpolicy='no-referrer' onerror=\"this.style.display='none'\">" : "") + "</span>";
+}
+function lcToolList(ids){
+  var m = tlToolMap(toolsData);
+  return (ids instanceof Array ? ids : []).map(function(id){ return m.hasOwnProperty(id) ? m[id] : null; }).filter(Boolean);
+}
+function lcLogos(ids){
+  var l = lcToolList(ids);
+  if (!l.length) return "";
+  return "<span class='lc-logos'>" + l.slice(0, 3).map(function(t){
+    return "<span title='" + esc(t.name) + "'>" + tlLogoBox(t.id, t.name, 20) + "</span>";
+  }).join("") + (l.length > 3 ? "<small>+" + (l.length - 3) + "</small>" : "") + "</span>";
+}
+function lcVoteHtml(o, big){
+  var on = !!lcVoted[o.id], off = lcMine(o) || !lcOpen(o);
+  return "<button type='button' class='lc-vote" + (on ? " on" : "") + (off ? " off" : "") + (big ? " big" : "") +
+    "' data-lcvote='" + esc(o.id) + "' aria-pressed='" + on + "' aria-label='추천 " + o.voteCount + "'" +
+    (lcMine(o) ? " title='내 런칭은 추천할 수 없어요'" : (!lcOpen(o) ? " title='추천이 마감됐어요'" : "")) + ">" +
+    "<svg viewBox='0 0 12 10' aria-hidden='true'><path d='M6 1l5 8H1z'/></svg>" +
+    (big ? "<span>추천</span>" : "") + "<b class='tnum'>" + o.voteCount + "</b></button>";
+}
+function lcPaintVote(id){
+  var o = lcItems[id];
+  if (!o) return;
+  C.querySelectorAll("[data-lcvote]").forEach(function(b){
+    if (b.getAttribute("data-lcvote") !== id) return;
+    var on = !!lcVoted[id];
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", "추천 " + o.voteCount);
+    b.querySelector("b").textContent = o.voteCount;
+  });
+}
+function lcRowHtml(o, rank){
+  return "<li class='lc-row" + (rank ? " ranked" : "") + "'>" +
+    (rank ? "<span class='lc-rank tnum" + (rank <= 3 && o.voteCount > 0 ? " top t" + rank : "") + "'>" + rank + "</span>" : "") +
+    lcThumb(o) +
+    "<div class='lc-main'><h3><a href='" + esc(lcHref(o.id)) + "'>" + esc(o.name) + "</a>" +
+      (o.hidden ? " <span class='tag'>숨김</span>" : "") + "</h3>" +
+      "<p class='lc-tl'>" + esc(o.tagline) + "</p>" +
+      "<p class='lc-meta'><span class='tag'>" + esc(o.category) + "</span><span class='tag'>" + esc(o.pricing) + "</span>" +
+        lcLogos(o.toolIds) +
+        "<span class='lc-maker'>" + wpAva("bd-ava", o.makerPhoto, o.maker) + "<span>" + esc(o.maker) + "</span></span>" +
+        "<span>댓글 " + o.commentCount + "</span></p></div>" +
+    lcVoteHtml(o) + "</li>";
+}
+function lcListHtml(list, ranks){
+  return "<ul class='lc-list'>" + list.map(function(o){ return lcRowHtml(o, ranks ? ranks[o.id] : 0); }).join("") + "</ul>";
+}
+function lcEmptyHtml(){
+  return "<div class='lc-empty'><h3>첫 런칭을 기다리고 있어요</h3>" +
+    "<p>직접 만들었다면 작아도 괜찮아요. 이런 것을 올릴 수 있습니다.</p>" +
+    "<ul><li>내가 만든 AI 서비스</li><li>AI 로 만든 영상·작품</li><li>직접 만든 프롬프트·워크플로</li></ul>" +
+    "<button type='button' class='btn solid' data-lcnew>런칭하기</button></div>";
+}
+/* 내가 추천한 것만 한 건씩 확인한다(목록 읽기는 규칙이 막는다) */
+function lcLoadVoted(list){
+  if (!bdUser || !fbDb) return;
+  var uid = bdUser.uid;
+  if (lcVotedUid !== uid){ lcVotedUid = uid; lcVoted = {}; }
+  list.forEach(function(o){
+    if (lcMine(o)) return;
+    if (lcVoted[o.id] !== undefined){ lcPaintVote(o.id); return; }
+    lcCol().doc(o.id).collection("votes").doc(uid).get().then(function(d){
+      if (lcVotedUid !== uid || lcVoted[o.id] !== undefined) return;
+      lcVoted[o.id] = d.exists; lcPaintVote(o.id);
+    }, function(){});
+  });
+}
+function lcVote(id){
+  var o = lcItems[id];
+  if (!o) return;
+  if (!bdUser || !fbDb){ bdToast("로그인하면 추천할 수 있어요"); bdLogin(); return; }
+  if (lcMine(o)){ bdToast("내 런칭은 추천할 수 없어요"); return; }
+  if (!lcOpen(o)){ bdToast("추천이 마감된 런칭이에요"); return; }
+  if (lcBusy[id]) return;
+  var uid = bdUser.uid, ref = lcCol().doc(id), vref = ref.collection("votes").doc(uid);
+  if (lcVotedUid !== uid){ lcVotedUid = uid; lcVoted = {}; }
+  if (lcVoted[id] === undefined){
+    lcBusy[id] = true;
+    vref.get().then(function(d){ lcBusy[id] = false; lcVoted[id] = d.exists; lcVote(id); },
+      function(){ lcBusy[id] = false; bdToast("지금은 추천할 수 없어요"); });
+    return;
+  }
+  var was = lcVoted[id], step = was ? -1 : 1, batch = fbDb.batch();
+  lcBusy[id] = true;
+  lcVoted[id] = !was; o.voteCount += step; lcPaintVote(id);
+  if (was) batch["delete"](vref);
+  else batch.set(vref, { uid:uid, createdAt:firebase.firestore.FieldValue.serverTimestamp() });
+  batch.update(ref, { voteCount:firebase.firestore.FieldValue.increment(step) });
+  batch.commit().then(function(){ lcBusy[id] = false; }, function(){
+    lcBusy[id] = false; lcVoted[id] = was;
+    var cur = lcItems[id]; if (cur === o) o.voteCount -= step;
+    lcPaintVote(id);
+    bdToast("추천을 저장하지 못했어요");
+  });
+}
+
+/* ---- 화면 ---- */
+function lcHeroHtml(){
+  return "<div class='lc-hero'><div class='cvi-box'>" + tlCvImg("feat-rank") + "</div><div class='lc-hero-t'>" +
+    "<h1>AI 런칭</h1><p>만든 AI 서비스와 작품을 올리고, 이번 주 1위를 함께 뽑아요</p>" +
+    "<div class='lc-acts'><button type='button' class='btn solid' data-lcnew>런칭하기</button>" +
+    "<button type='button' class='btn' data-lchow>이용 방법</button></div>" +
+    "<p class='lc-sum'><span data-lccount></span><span>마감까지 " + (lcDaysLeft() ? "D-" + lcDaysLeft() : "D-day") + "</span></p></div></div>";
+}
+function renderLaunch(){
+  var q = tlQuery();
+  lcSeq++;
+  if (q.p){ lcDetail(q.p); return; }
+  if (q.tab === "week" || q.tab === "all" || q.tab === "hall") lcTab = q.tab;
+  C.innerHTML = "<section class='section paper lc-sec'><div class='inner'>" + lcHeroHtml() +
+    "<div class='bl-tabs' role='tablist'></div><div class='lc-ctl'></div><div class='lc-body'>" +
+    emptyNote("불러오는 중입니다.") + "</div></div></section>";
+  lcDrawTabs();
+  lcLoadList();
+}
+function lcDrawTabs(){
+  var t = C.querySelector(".lc-sec .bl-tabs"), c = C.querySelector(".lc-ctl");
+  if (!t || !c) return;
+  t.innerHTML = [["week","이번 주"],["all","전체"],["hall","명예의 전당"]].map(function(x){
+    var on = lcTab === x[0];
+    return "<button type='button' role='tab' class='bl-tab" + (on ? " on" : "") + "' aria-selected='" + on + "' data-lctab='" + x[0] + "'>" + x[1] + "</button>";
+  }).join("");
+  function chips(attr, list, cur){
+    return "<div class='chips'>" + list.map(function(x){
+      return "<button type='button' class='chip" + (cur === x[0] ? " on" : "") + "' aria-pressed='" + (cur === x[0]) + "' " +
+        attr + "='" + esc(x[0]) + "'>" + esc(x[1]) + "</button>";
+    }).join("") + "</div>";
+  }
+  function same(x){ return [x, x]; }
+  c.innerHTML = lcTab === "week" ? chips("data-lcsort", [["votes","추천순"],["new","최신순"]], lcSort)
+    : lcTab === "all" ? chips("data-lccat", ["전체"].concat(LC_CATS).map(same), lcCat) +
+        chips("data-lcprice", [["전체","모든 가격"]].concat(LC_PRICES.map(same)), lcPrice)
+    : "";
+}
+function lcLoadList(){
+  var body = C.querySelector(".lc-body"), seq = ++lcSeq;
+  if (!body) return;
+  body.innerHTML = emptyNote("불러오는 중입니다.");
+  function alive(){ return seq === lcSeq && curRoute() === "launch" && C.contains(body); }
+  function fail(e){ if (alive()) lcFail(body, e, lcLoadList); }
+  Promise.all([lcReady(), loadTools()]).then(function(){
+    if (!alive()) return;
+    var week = lcWeekQuery(lcWeekKey(Date.now()), "voteCount", 100).then(function(list){
+      var n = C.querySelector("[data-lccount]");
+      if (n && alive()) n.textContent = "이번 주 런칭 " + list.length + (list.length >= 100 ? "+" : "") + "개";
+      return list.sort(lcByVotes);
+    });
+    if (lcTab === "week"){
+      return week.then(function(top){
+        var ranks = {};
+        top.forEach(function(o, i){ ranks[o.id] = i + 1; });
+        var next = lcSort === "new" ? lcWeekQuery(lcWeekKey(Date.now()), "createdAt", 100) : Promise.resolve(top);
+        return next.then(function(list){
+          if (!alive()) return;
+          body.innerHTML = list.length ? lcListHtml(list, ranks) : lcEmptyHtml();
+          lcLoadVoted(list);
+        });
+      });
+    }
+    week["catch"](function(){});          /* 요약 칩용 — 실패는 아래 본 목록이 알린다 */
+    if (lcTab === "hall") return lcLoadHall(body, alive);
+    return lcLoadAll(body, alive);
+  })["catch"](fail);
+}
+function lcLoadAll(body, alive){
+  var base = lcCol(), got = [], cursor = null, more = false;
+  if (lcCat !== "전체") base = base.where("category", "==", lcCat);
+  base = base.orderBy("createdAt", "desc");
+  function page(){
+    var q = cursor ? base.startAfter(cursor) : base;
+    return q.limit(LC_PAGE).get().then(function(s){
+      if (!alive()) return;
+      var add = lcDocs(s).filter(lcVisible);
+      got = got.concat(add);
+      more = s.docs.length === LC_PAGE;
+      if (s.docs.length) cursor = s.docs[s.docs.length - 1];
+      draw();
+      lcLoadVoted(add);
+    });
+  }
+  function draw(){
+    var list = got.filter(function(o){ return lcPrice === "전체" || o.pricing === lcPrice; });
+    body.innerHTML = (list.length ? lcListHtml(list) :
+        (lcCat === "전체" && lcPrice === "전체" && !more ? lcEmptyHtml() : emptyNote("조건에 맞는 런칭이 없어요."))) +
+      (more ? "<p class='cta-row lc-more'><button type='button' class='btn' data-lcmore>더 보기</button></p>" : "");
+    var b = body.querySelector("[data-lcmore]");
+    if (b) b.onclick = function(){ b.disabled = true; page()["catch"](function(){ b.disabled = false; bdToast("더 불러오지 못했어요"); }); };
+  }
+  return page();
+}
+function lcLoadHall(body, alive){
+  var weeks = [], i;
+  for (i = 1; i <= 8; i++) weeks.push(Date.now() - i * 7 * LC_DAY);
+  return Promise.all(weeks.map(function(ms){ return lcWeekQuery(lcWeekKey(ms), "voteCount", 6); })).then(function(res){
+    if (!alive()) return;
+    var html = "", all = [];
+    res.forEach(function(list, n){
+      var top = list.filter(function(o){ return !o.hidden && o.voteCount > 0; }).sort(lcByVotes).slice(0, 3);
+      if (!top.length) return;
+      var ranks = {}, s = lcWeekStart(weeks[n]);
+      top.forEach(function(o, k){ ranks[o.id] = k + 1; });
+      all = all.concat(top);
+      html += "<h3 class='lc-week'>" + lcMd(s) + " ~ " + lcMd(s + 6 * LC_DAY) + "</h3>" + lcListHtml(top, ranks);
+    });
+    body.innerHTML = html || "<div class='bd-empty'><p>아직 지난 주 결과가 없어요. 첫 주가 끝나면 1~3위가 여기에 남습니다.</p></div>";
+    lcLoadVoted(all);
+  });
+}
+
+/* ---- 상세 ---- */
+function lcDetail(id){
+  var seq = lcSeq;
+  C.innerHTML = "<section class='section paper lc-sec'><div class='inner'><div class='lc-detail'>" +
+    "<a class='lc-back' href='" + esc(BASE + "#launch") + "'>← AI 런칭</a><div class='lc-body'>" +
+    emptyNote("불러오는 중입니다.") + "</div></div></div></section>";
+  var body = C.querySelector(".lc-body");
+  function alive(){ return seq === lcSeq && curRoute() === "launch" && C.contains(body); }
+  function none(){ body.innerHTML = "<div class='bd-empty'><p>런칭을 찾을 수 없어요.</p></div>"; }
+  if (!/^[A-Za-z0-9_-]{1,60}$/.test(id)){ none(); return; }
+  Promise.all([lcReady(), loadTools()]).then(function(){
+    if (!alive()) return;
+    return lcCol().doc(id).get().then(function(d){
+      if (!alive()) return;
+      var o = d.exists ? lcData(d) : null;
+      if (!o || !lcVisible(o)){ none(); return; }
+      lcDrawDetail(body, o);
+      lcLoadVoted([o]);
+      lcLoadComments(o, body.querySelector("[data-lccms]"), alive);
+    });
+  })["catch"](function(e){ if (alive()) lcFail(body, e, function(){ render(); }); });
+}
+function lcDrawDetail(body, o){
+  var url = tlHttps(o.url), tools = lcToolList(o.toolIds);
+  var shots = (o.shots instanceof Array ? o.shots : []).map(tlHttps).filter(Boolean).slice(0, 4);
+  document.title = o.name + " — AI 레이더";
+  body.innerHTML =
+    (o.hidden ? "<p class='lc-note'>운영자가 숨긴 런칭입니다. 만든 사람과 운영자에게만 보여요.</p>" : "") +
+    "<div class='lc-head'>" + lcThumb(o, "big") + "<div><h1>" + esc(o.name) + "</h1><p>" + esc(o.tagline) + "</p></div></div>" +
+    "<div class='lc-acts'>" +
+      (url ? "<a class='btn solid' href='" + esc(url) + "' target='_blank' rel='noopener nofollow ugc'>서비스 열기</a>" : "") +
+      lcVoteHtml(o, true) + "<button type='button' class='btn' data-lcshare='" + esc(o.id) + "'>공유</button></div>" +
+    (shots.length ? "<div class='lc-shots' tabindex='0' aria-label='스크린샷'>" + shots.map(function(s, i){
+        return "<img src='" + esc(s) + "' alt='스크린샷 " + (i + 1) + "' loading='lazy' referrerpolicy='no-referrer' onerror=\"this.style.display='none'\">";
+      }).join("") + "</div>" : "") +
+    "<p class='lc-desc'>" + esc(o.desc) + "</p>" +
+    "<dl class='lc-info'><dt>분야</dt><dd>" + esc(o.category) + "</dd><dt>가격</dt><dd>" + esc(o.pricing) + "</dd>" +
+      "<dt>런칭일</dt><dd>" + lcDate(o.ms) + "</dd><dt>만든 사람</dt><dd><span class='lc-maker'>" +
+      wpAva("bd-ava", o.makerPhoto, o.maker) + "<span>" + esc(o.maker) + "</span></span></dd>" +
+      (tools.length ? "<dt>사용한 AI 도구</dt><dd class='lc-used'>" + tools.map(function(t){
+        return "<a href='" + esc(BASE + "tools/" + encodeURIComponent(t.id) + "/") + "'>" + tlLogoBox(t.id, t.name, 20) + "<span>" + esc(t.name) + "</span></a>";
+      }).join("") + "</dd>" : "") + "</dl>" +
+    (lcMine(o) || bdAdmin() ? "<div class='lc-acts lc-own'>" +
+      (lcMine(o) ? "<button type='button' class='btn' data-lcedit='" + esc(o.id) + "'>수정</button>" : "") +
+      (bdAdmin() ? "<button type='button' class='btn' data-lchide='" + esc(o.id) + "'>" + (o.hidden ? "숨김 해제" : "숨기기") + "</button>" : "") +
+      "<button type='button' class='btn' data-lcdel='" + esc(o.id) + "'>삭제</button></div>" : "") +
+    "<div class='lc-cms' data-lccms></div>";
+}
+function lcLoadComments(o, host, alive){
+  if (!host) return;
+  host.innerHTML = "<h2>댓글</h2><div data-list>" + emptyNote("불러오는 중입니다.") + "</div>" +
+    (bdUser ? "<form class='lc-form'><textarea class='bd-in' rows='3' maxlength='1000' aria-label='댓글' placeholder='써 본 느낌이나 궁금한 점을 남겨 주세요'></textarea>" +
+        "<button type='submit' class='btn solid'>댓글 남기기</button></form>"
+      : "<p class='cta-row'><button type='button' class='btn' data-login>로그인하고 댓글 쓰기</button></p>");
+  var listEl = host.querySelector("[data-list]"), ref = lcCol().doc(o.id), form = host.querySelector("form");
+  function load(){
+    ref.collection("comments").orderBy("createdAt", "asc").limit(300).get().then(function(s){
+      if (!alive()) return;
+      var html = "";
+      s.forEach(function(d){
+        var c = d.data() || {}, ms = bdMs(c.createdAt);
+        html += "<li>" + wpAva("bd-ava", c.photo, c.author) + "<div><p class='lc-cm-h'><b>" + esc(c.author) + "</b><span>" +
+          (isNaN(ms) ? "" : lcDate(ms)) + "</span>" +
+          (bdUser && (c.uid === bdUser.uid || bdAdmin()) ? "<button type='button' data-cdel='" + esc(d.id) + "'>삭제</button>" : "") +
+          "</p><p class='lc-cm-b'>" + esc(c.body) + "</p></div></li>";
+      });
+      listEl.innerHTML = html ? "<ul>" + html + "</ul>" : emptyNote("아직 댓글이 없어요.");
+    }, function(e){ if (alive()) lcFail(listEl, e, load); });
+  }
+  function write(cid, step, apply){
+    var batch = fbDb.batch(), cref = ref.collection("comments").doc(cid);
+    apply(batch, cref);
+    batch.update(ref, { commentCount:firebase.firestore.FieldValue.increment(step), lastCommentId:cid });
+    return batch.commit();
+  }
+  listEl.onclick = function(e){
+    var b = e.target.closest ? e.target.closest("[data-cdel]") : null;
+    if (!b || !window.confirm("이 댓글을 삭제할까요?")) return;
+    b.disabled = true;
+    write(b.getAttribute("data-cdel"), -1, function(batch, cref){ batch["delete"](cref); })
+      .then(load, function(){ b.disabled = false; bdToast("삭제하지 못했어요"); });
+  };
+  if (form) form.onsubmit = function(e){
+    e.preventDefault();
+    var ta = form.querySelector("textarea"), btn = form.querySelector("button"), text = String(ta.value || "").trim().slice(0, 1000);
+    if (!text || btn.disabled || !bdUser) return;
+    btn.disabled = true;
+    wpMineLoad().then(function(pf){
+      var who = lcWho(pf);
+      return write(ref.collection("comments").doc().id, 1, function(batch, cref){
+        batch.set(cref, { uid:bdUser.uid, author:who.name, photo:who.photo, body:text,
+                          createdAt:firebase.firestore.FieldValue.serverTimestamp() });
+      });
+    }).then(function(){ ta.value = ""; btn.disabled = false; load(); },
+            function(){ btn.disabled = false; bdToast("댓글을 저장하지 못했어요"); });
+  };
+  load();
+}
+/* 표시 이름과 사진. 규칙이 사진은 https 주소나 빈 값만 받는다(업로드한 data 이미지는 쓰지 않는다) */
+function lcWho(pf){
+  var ph = [pf && pf.photoURL, bdUser && bdUser.photoURL].map(tlHttps).filter(function(u){
+    return u && u.length <= 1000 && !/\s/.test(u);
+  })[0] || "";
+  return { name:String((pf && pf.nick) || (bdUser && bdUser.displayName) || "익명").slice(0, 40), photo:ph };
+}
+
+/* ---- 이용 방법 ---- */
+function lcHow(){
+  fbShell("이용 방법",
+    "<ul class='lc-how'><li>주간 집계는 일요일 00:00부터 토요일 23:59까지(한국 시각)이고, 추천 수만으로 순위를 정해요.</li>" +
+    "<li>한 사람이 한 런칭에 한 번 추천할 수 있고, 내 것은 추천할 수 없어요. 그 주 안에는 취소할 수 있어요.</li>" +
+    "<li>추천은 올린 주에만 받아요. 1위는 명예의 전당과 홈에 소개돼요.</li></ul>" +
+    "<div class='fb-acts'><button type='button' class='btn solid' data-fbclose>닫기</button></div>");
+}
+
+/* ---- 런칭하기 · 수정 ---- */
+function lcBlank(){
+  return { name:"", tagline:"", url:"", category:"", pricing:"", thumb:"", desc:"", shots:["","","",""], toolIds:[] };
+}
+function lcOpenForm(o){
+  if (!bdUser){
+    var lb = fbShell("런칭하기",
+      "<p class='fb-sub'>로그인하면 런칭을 올릴 수 있어요. 본인이 만들었거나 운영하는 것을 소개해 주세요.</p>" +
+      "<div class='fb-acts'><button type='button' class='btn' data-fbclose>닫기</button>" +
+      "<button type='button' class='btn solid' data-fblogin>로그인</button></div>");
+    lb.className += " lc-box";
+    return;
+  }
+  var D, i;
+  if (o){
+    D = lcBlank();
+    ["name","tagline","url","category","pricing","thumb","desc"].forEach(function(k){ D[k] = o[k] || ""; });
+    D.toolIds = (o.toolIds || []).slice(0, 5);
+    for (i = 0; i < 4; i++) D.shots[i] = (o.shots || [])[i] || "";
+  } else {
+    D = lcDraft = lcDraft || lcBlank();
+  }
+  function input(k, label, max, type, ph){
+    return "<label class='fb-lb' for='lc_" + k + "'>" + label + "</label><input class='bd-in' id='lc_" + k + "' data-k='" + k +
+      "' type='" + type + "' maxlength='" + max + "' autocomplete='off' placeholder='" + esc(ph || "") + "' value='" + esc(D[k]) + "'>";
+  }
+  function select(k, label, list){
+    return "<div><label class='fb-lb' for='lc_" + k + "'>" + label + "</label><select class='bd-in fb-sel' id='lc_" + k + "' data-k='" + k + "'>" +
+      "<option value=''>선택</option>" + list.map(function(x){
+        return "<option" + (D[k] === x ? " selected" : "") + " value='" + esc(x) + "'>" + esc(x) + "</option>";
+      }).join("") + "</select></div>";
+  }
+  var box = fbShell(o ? "런칭 수정" : "런칭하기",
+    "<p class='fb-sub'>본인이 만들었거나 운영하는 것만 올려 주세요. 광고·도배·남의 서비스 무단 등록은 숨김 처리됩니다.</p>" +
+    "<form novalidate>" +
+    input("name", "이름", 40, "text") +
+    input("tagline", "한 줄 소개", 80, "text") +
+    input("url", "주소", 300, "url", "https://") +
+    "<div class='lc-two'>" + select("category", "분야", LC_CATS) + select("pricing", "가격", LC_PRICES) + "</div>" +
+    "<span class='fb-lb'>썸네일 (선택)</span><div class='lc-thumbrow'>" +
+      "<label class='chip'>사진 올리기<input type='file' accept='image/*' data-file class='sr'></label>" +
+      "<input class='bd-in' data-thumburl type='url' maxlength='1000' aria-label='썸네일 이미지 주소' placeholder='또는 이미지 주소 https://' value='" +
+        esc(tlHttps(D.thumb)) + "'>" +
+      "<button type='button' class='chip' data-thumbx>지우기</button></div>" +
+    "<label class='fb-lb' for='lc_desc'>소개</label><textarea class='bd-in' id='lc_desc' data-k='desc' rows='5' maxlength='2000' " +
+      "placeholder='무엇을 하는 서비스인지, 어떻게 만들었는지 적어 주세요'>" + esc(D.desc) + "</textarea>" +
+    "<details class='lc-more-f'" + (D.shots.join("") ? " open" : "") + "><summary>스크린샷 주소 (선택, 4장까지)</summary>" +
+      D.shots.map(function(s, n){
+        return "<input class='bd-in' type='url' maxlength='300' data-shot='" + n + "' aria-label='스크린샷 주소 " + (n + 1) +
+          "' placeholder='https://' value='" + esc(s) + "'>";
+      }).join("") + "</details>" +
+    "<label class='fb-lb' for='lcToolQ'>사용한 AI 도구 (선택, 5개까지)</label>" +
+    "<input class='bd-in' id='lcToolQ' type='search' autocomplete='off' placeholder='도구 이름 검색'>" +
+    "<div class='chips lc-hits'></div><div class='chips lc-sel'></div>" +
+    "<span class='fb-lb'>미리보기</span><div class='lc-prev'></div>" +
+    "<div class='fb-acts'><button type='button' class='btn' data-fbclose>취소</button>" +
+    "<button type='submit' class='btn solid'>" + (o ? "저장" : "런칭하기") + "</button></div></form>");
+  box.className += " lc-box";
+  var form = box.querySelector("form"), prev = box.querySelector(".lc-prev"),
+      toolQ = box.querySelector("#lcToolQ"), hits = box.querySelector(".lc-hits"), sel = box.querySelector(".lc-sel");
+  function preview(){
+    prev.innerHTML = lcThumb({ thumb:D.thumb, name:D.name || "?" }) + "<div><b>" + esc(D.name || "이름") + "</b><p>" +
+      esc(D.tagline || "한 줄 소개") + "</p><p class='lc-meta'>" +
+      (D.category ? "<span class='tag'>" + esc(D.category) + "</span>" : "") +
+      (D.pricing ? "<span class='tag'>" + esc(D.pricing) + "</span>" : "") + lcLogos(D.toolIds) + "</p></div>";
+  }
+  function drawSel(){
+    sel.innerHTML = lcToolList(D.toolIds).map(function(t){
+      return "<button type='button' class='chip on' data-trm='" + esc(t.id) + "' aria-label='" + esc(t.name) + " 빼기'>" +
+        tlLogoBox(t.id, t.name, 20) + " " + esc(t.name) + " ×</button>";
+    }).join("");
+    preview();
+  }
+  function drawHits(){
+    var n = smNorm(toolQ.value), m = tlToolMap(toolsData), out = [], k;
+    if (n){
+      for (k in m){
+        if (!m.hasOwnProperty(k) || D.toolIds.indexOf(k) >= 0) continue;
+        if (smNorm((m[k].name || "") + " " + k + " " + (SM_ALIAS[k] || "")).indexOf(n) >= 0) out.push(m[k]);
+      }
+    }
+    hits.innerHTML = out.slice(0, 8).map(function(t){
+      return "<button type='button' class='chip' data-tadd='" + esc(t.id) + "'>" + tlLogoBox(t.id, t.name, 20) + " " + esc(t.name) + "</button>";
+    }).join("");
+  }
+  form.oninput = form.onchange = function(e){
+    var t = e.target, k = t.getAttribute("data-k");
+    if (k) D[k] = t.value;
+    if (t.hasAttribute("data-shot")) D.shots[Number(t.getAttribute("data-shot"))] = t.value;
+    if (t.hasAttribute("data-thumburl")) D.thumb = String(t.value || "").trim();
+    if (t === toolQ) drawHits();
+    preview();
+  };
+  box.querySelector("[data-file]").onchange = function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    bdResizeImage(f, function(err, data){
+      if (err){ bdToast(err); return; }
+      D.thumb = data; box.querySelector("[data-thumburl]").value = ""; preview();
+    });
+  };
+  box.querySelector("[data-thumbx]").onclick = function(){
+    D.thumb = ""; box.querySelector("[data-thumburl]").value = ""; box.querySelector("[data-file]").value = ""; preview();
+  };
+  hits.onclick = function(e){
+    var b = e.target.closest ? e.target.closest("[data-tadd]") : null;
+    if (!b) return;
+    if (D.toolIds.length >= 5){ bdToast("도구는 5개까지 고를 수 있어요"); return; }
+    D.toolIds.push(b.getAttribute("data-tadd")); toolQ.value = ""; drawHits(); drawSel(); toolQ.focus();
+  };
+  sel.onclick = function(e){
+    var b = e.target.closest ? e.target.closest("[data-trm]") : null;
+    if (!b) return;
+    D.toolIds.splice(D.toolIds.indexOf(b.getAttribute("data-trm")), 1); drawSel();
+  };
+  toolQ.onkeydown = function(e){ if (e.key === "Enter") e.preventDefault(); };
+  form.onsubmit = function(e){ e.preventDefault(); lcSubmit(o, D, form.querySelector("[type=submit]")); };
+  loadTools().then(drawSel);
+  drawSel();
+}
+function lcSubmit(o, D, btn){
+  function https(u){ return /^https:\/\/[^\s]+$/.test(u); }
+  function t(v){ return String(v || "").trim(); }
+  var v = { name:t(D.name).slice(0, 40), tagline:t(D.tagline).slice(0, 80), url:t(D.url), desc:t(D.desc).slice(0, 2000),
+            category:D.category, pricing:D.pricing, thumb:t(D.thumb),
+            shots:D.shots.map(t).filter(Boolean), toolIds:D.toolIds.slice(0, 5) };
+  var err = !v.name ? "이름을 적어 주세요" : !v.tagline ? "한 줄 소개를 적어 주세요"
+    : (!https(v.url) || v.url.length > 300) ? "주소는 https:// 로 시작해야 해요"
+    : !v.category ? "분야를 골라 주세요" : !v.pricing ? "가격을 골라 주세요"
+    : (v.thumb && !/^data:image\/(png|jpeg|webp);base64,/.test(v.thumb) && !(https(v.thumb) && v.thumb.length <= 1000)) ? "썸네일 주소는 https:// 로 시작해야 해요"
+    : !v.desc ? "소개를 적어 주세요"
+    : v.shots.filter(function(s){ return !https(s) || s.length > 300; }).length ? "스크린샷 주소는 https:// 로 시작해야 해요" : "";
+  if (err){ bdToast(err); return; }
+  if (btn.disabled) return;
+  btn.disabled = true;
+  function failed(e){
+    btn.disabled = false;
+    var c = e && e.code;
+    bdToast(c === "permission-denied" || c === "failed-precondition" ? LC_PREP : "저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  }
+  lcReady().then(function(){
+    var stamp = firebase.firestore.FieldValue.serverTimestamp();
+    if (o){
+      v.maker = o.maker; v.makerPhoto = o.makerPhoto || ""; v.updatedAt = stamp;
+      return lcCol().doc(o.id).update(v).then(function(){
+        fbClose(); bdToast("저장했어요"); render();
+      });
+    }
+    var uid = bdUser.uid;
+    return lcCol().where("uid", "==", uid).get().then(function(s){
+      var today = Math.floor((Date.now() + LC_KST) / LC_DAY), n = 0;
+      s.forEach(function(d){
+        var ms = bdMs((d.data() || {}).createdAt);
+        if (!isNaN(ms) && Math.floor((ms + LC_KST) / LC_DAY) === today) n++;
+      });
+      if (n >= LC_DAY_MAX){ btn.disabled = false; bdToast("런칭은 하루 " + LC_DAY_MAX + "건까지 올릴 수 있어요"); return; }
+      return wpMineLoad().then(function(pf){
+        var who = lcWho(pf), ref = lcCol().doc();
+        v.uid = uid; v.maker = who.name; v.makerPhoto = who.photo;
+        v.weekKey = lcWeekKey(Date.now()); v.voteCount = 0; v.commentCount = 0;
+        v.createdAt = stamp; v.updatedAt = stamp;
+        return ref.set(v).then(function(){
+          lcDraft = null; fbClose(); bdToast("런칭했어요"); smGo(lcHref(ref.id));
+        });
+      });
+    });
+  })["catch"](failed);
+}
+
+/* ---- 홈 · 내 계획 ---- */
+function homeFillLaunch(){
+  var el = document.getElementById("homeLaunch");
+  if (!el) return;
+  function line(t){ return "<div class='lc-line'><span>" + esc(t) + "</span></div>"; }
+  Promise.all([lcReady(), loadTools()]).then(function(){
+    if (!C.contains(el)) return;
+    return lcWeekQuery(lcWeekKey(Date.now()), "voteCount", 10).then(function(list){
+      if (!C.contains(el)) return;
+      var top = list.filter(function(o){ return !o.hidden; }).sort(lcByVotes).slice(0, 3), ranks = {};
+      top.forEach(function(o, i){ ranks[o.id] = i + 1; });
+      el.innerHTML = (top.length ? lcListHtml(top, ranks) : line("첫 런칭을 기다리고 있어요")) + "<div data-lclast></div>";
+      lcLoadVoted(top);
+      return lcWeekQuery(lcWeekKey(Date.now() - 7 * LC_DAY), "voteCount", 6).then(function(prev){
+        var w = prev.filter(function(o){ return !o.hidden && o.voteCount > 0; }).sort(lcByVotes)[0];
+        var box = el.querySelector("[data-lclast]");
+        if (w && box) box.innerHTML = "<p class='lc-last'>지난주 1위 <a href='" + esc(lcHref(w.id)) + "'>" + esc(w.name) + "</a> · " + esc(w.tagline) + "</p>";
+      });
+    });
+  })["catch"](function(){ if (C.contains(el) && !el.querySelector(".lc-list")) el.innerHTML = line(LC_PREP); });
+}
+function lcFillMine(el){
+  if (!el || !bdUser) return;
+  el.innerHTML = "<h2 class='lc-week'>내 런칭</h2><div class='lc-body'>" + emptyNote("불러오는 중입니다.") + "</div>";
+  var body = el.querySelector(".lc-body"), uid = bdUser.uid;
+  Promise.all([lcReady(), loadTools()]).then(function(){
+    return lcCol().where("uid", "==", uid).get().then(function(s){
+      if (!C.contains(body)) return;
+      var list = lcDocs(s).sort(function(a, b){ return b.ms - a.ms; });
+      body.innerHTML = list.length ? lcListHtml(list)
+        : "<div class='bd-empty'><p>아직 올린 런칭이 없어요.</p><button type='button' class='btn' data-lcnew>런칭하기</button></div>";
+    });
+  })["catch"](function(e){ if (C.contains(body)) lcFail(body, e); });
+}
+C.addEventListener("click", function(e){
+  var t = e.target, el, o;
+  if (!t || !t.closest) return;
+  if ((el = t.closest("[data-lcvote]"))){ lcVote(el.getAttribute("data-lcvote")); return; }
+  if (t.closest("[data-lcnew]")){ lcOpenForm(null); return; }
+  if (t.closest("[data-lchow]")){ lcHow(); return; }
+  if ((el = t.closest("[data-lctab]"))){ lcTab = el.getAttribute("data-lctab"); lcDrawTabs(); lcLoadList(); return; }
+  if ((el = t.closest("[data-lcsort]"))){ lcSort = el.getAttribute("data-lcsort"); lcDrawTabs(); lcLoadList(); return; }
+  if ((el = t.closest("[data-lccat]"))){ lcCat = el.getAttribute("data-lccat"); lcDrawTabs(); lcLoadList(); return; }
+  if ((el = t.closest("[data-lcprice]"))){ lcPrice = el.getAttribute("data-lcprice"); lcDrawTabs(); lcLoadList(); return; }
+  if ((el = t.closest("[data-lcshare]"))){
+    o = lcItems[el.getAttribute("data-lcshare")];
+    if (o) tlShare("p=" + encodeURIComponent(o.id), o.name + " — AI 런칭", "launch");
+    return;
+  }
+  if ((el = t.closest("[data-lcedit]"))){ o = lcItems[el.getAttribute("data-lcedit")]; if (o) lcOpenForm(o); return; }
+  if ((el = t.closest("[data-lchide]"))){
+    o = lcItems[el.getAttribute("data-lchide")];
+    if (o && bdAdmin()) lcCol().doc(o.id).update({ hidden:!o.hidden }).then(function(){ render(); }, function(){ bdToast("처리하지 못했어요"); });
+    return;
+  }
+  if ((el = t.closest("[data-lcdel]"))){
+    o = lcItems[el.getAttribute("data-lcdel")];
+    if (o && window.confirm("이 런칭을 삭제할까요? 되돌릴 수 없어요.")){
+      lcCol().doc(o.id)["delete"]().then(function(){ bdToast("삭제했어요"); smGo(BASE + "#launch"); }, function(){ bdToast("삭제하지 못했어요"); });
+    }
+  }
+});
+window.addEventListener("hashchange", function(){ if (document.querySelector(".lc-box")) fbClose(); });
+
+/* ============ 애플시드 서비스 (#apps) ============
+   자사 서비스 소개. 목록은 data/services.json 만 고치면 된다. */
+var SVC_SNAP = BASE + "data/services.json";
+var svcData = null, svcGroup = "전체";
+function loadServices(){
+  if (svcData) return Promise.resolve(svcData);
+  return tlFetch(SVC_SNAP).then(function(d){
+    if (d && d.services instanceof Array && d.services.length) svcData = d;
+    return svcData;
+  });
+}
+function svcHref(s){
+  if (s.self) return BASE + "#home";
+  var u = tlHttps(s.url);
+  if (!u) return "";
+  var parts = u.split("#");
+  return parts[0] + (parts[0].indexOf("?") < 0 ? "?" : "&") + "utm_source=ai-radar&utm_medium=apps&utm_campaign=" +
+    encodeURIComponent(s.id) + (parts.length > 1 ? "#" + parts.slice(1).join("#") : "");
+}
+function svcGo(s, cls, label){
+  var h = svcHref(s);
+  if (!h) return "";
+  return "<a class='" + cls + "' href='" + esc(h) + "'" + (s.self ? "" : " target='_blank' rel='noopener'") +
+    " data-svc='" + esc(s.id) + "' aria-label='" + esc(s.name + " " + label) + "'>" + label + "</a>";
+}
+function svcImg(s){
+  var src = /^assets\/[A-Za-z0-9_\/.-]+$/.test(String(s.image || "")) ? BASE + s.image : tlHttps(s.image);
+  return "<span class='sv-img'><i aria-hidden='true'>" + esc(wpIni(s.name)) + "</i>" +
+    (src ? "<img src='" + esc(src) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "") + "</span>";
+}
+function svcCard(s){
+  return "<article class='sv-card'>" + svcImg(s) + "<div class='sv-bd'>" +
+    (s.badge ? "<span class='sv-badge'>" + esc(s.badge) + "</span>" : "") +
+    "<h3>" + esc(s.name) + "</h3><p class='sv-tl'>" + esc(s.tagline) + "</p><p class='sv-desc'>" + esc(s.desc) + "</p>" +
+    "<p class='sv-pf'>" + (s.platforms || []).map(function(p){ return "<span class='tag'>" + esc(p) + "</span>"; }).join("") + "</p>" +
+    "<div class='sv-acts'>" + svcGo(s, "btn sv-go", "바로 쓰기") +
+      (s.toolId ? "<a class='sv-sub' href='" + esc(tlTabHref("list")) + "' data-svctool='" + esc(s.name) + "'>도구 정보 보기</a>" : "") +
+    "</div></div></article>";
+}
+function renderApps(){
+  C.innerHTML = "<section class='section paper lc-sec'><div class='inner' data-apps>" + emptyNote("불러오는 중입니다.") + "</div></section>";
+  var el = C.querySelector("[data-apps]");
+  loadServices().then(function(d){
+    if (!C.contains(el)) return;
+    if (!d){ el.innerHTML = "<div class='bd-empty'><p>준비 중이에요.</p></div>"; return; }
+    var all = d.services.filter(function(s){ return s && s.id && s.name; });
+    var feat = all.filter(function(s){ return s.featured; })[0];
+    var groups = ["전체"].concat(d.groups instanceof Array ? d.groups : []);
+    if (groups.indexOf(svcGroup) < 0) svcGroup = "전체";
+    el.innerHTML = "<div class='sv-head'><h1>" + esc((d.company || "") + " 서비스") + "</h1><p>" + esc(d.intro || "") + "</p></div>" +
+      (feat ? "<div class='sv-feat'>" + svcImg(feat) + "<div class='sv-feat-t'><h2>" + esc(feat.name) + "</h2><p>" + esc(feat.tagline) + "</p>" +
+        svcGo(feat, "btn solid sv-go", "바로 쓰기") + "</div></div>" : "") +
+      "<p class='sv-own'>" + esc(d.company || "애플시드") + "가 직접 만들어 운영하는 서비스입니다</p>" +
+      "<div class='chips sv-chips'></div><div class='sv-grid'></div>" +
+      "<div class='sv-foot'><a href='" + esc(menuHref("board")) + "'>새 소식은 커뮤니티에서</a>" +
+        "<a href='" + esc(homeMail("[AI 레이더] 서비스 문의")) + "'>문의하기</a></div>";
+    var chips = el.querySelector(".sv-chips"), grid = el.querySelector(".sv-grid");
+    function draw(){
+      chips.innerHTML = groups.map(function(g){
+        return "<button type='button' class='chip" + (g === svcGroup ? " on" : "") + "' aria-pressed='" + (g === svcGroup) +
+          "' data-svg='" + esc(g) + "'>" + esc(g) + "</button>";
+      }).join("");
+      grid.innerHTML = all.filter(function(s){ return svcGroup === "전체" || s.group === svcGroup; }).map(svcCard).join("");
+    }
+    chips.onclick = function(e){
+      var b = e.target.closest ? e.target.closest("[data-svg]") : null;
+      if (b){ svcGroup = b.getAttribute("data-svg"); draw(); }
+    };
+    draw();
+  });
+}
+C.addEventListener("click", function(e){
+  var t = e.target, el;
+  if (!t || !t.closest) return;
+  if ((el = t.closest("[data-svc]"))){
+    if (typeof window.gtag === "function"){ try { window.gtag("event", "app_click", { app_id:el.getAttribute("data-svc") }); } catch(err){} }
+    return;
+  }
+  if ((el = t.closest("[data-svctool]"))){
+    toolsQ = el.getAttribute("data-svctool"); toolsCat = "전체"; toolsFree = false; toolsKo = false; toolsSubOnly = false; toolsShown = 24;
+    /* 주소에 ?값이 붙어 들어온 방문에서도 새로고침 없이 넘어가야 검색어가 남는다 */
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey){ e.preventDefault(); smGo(el.getAttribute("href")); }
+  }
+});
+
 /* ============ 라우팅 ============ */
 var ROUTES = {
   home:renderHome,
   contests:renderContests, festivals:renderFestivals, gov:renderGov, tools:renderTools,
   newsrep:renderReports, youtube:renderYoutube,
   board:renderBoard, prof:renderProfile, join:renderJoin,
-  plan:renderPlan, subs:renderSubs
+  plan:renderPlan, subs:renderSubs,
+  launch:renderLaunch, apps:renderApps
 };
 /* 공개 목록 API(action=pub) 데이터가 필요한 화면 */
 var NEEDS_PUB = { newsrep:1, youtube:1 };

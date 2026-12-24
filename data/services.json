@@ -1,0 +1,143 @@
+{
+  "updatedAt": "2026-12-24",
+  "company": "애플시드",
+  "intro": "애플시드가 직접 만들어 운영하는 AI 서비스입니다. 설치 없이 브라우저에서 바로 써 볼 수 있어요.",
+  "groups": ["만들기", "편집하기", "보고 듣기", "정보"],
+  "services": [
+    {
+      "id": "cookieplay",
+      "name": "쿠키플레이",
+      "group": "만들기",
+      "tagline": "젊고 창의적이며 즐거운 AI 놀이터",
+      "desc": "만들고, 편집하고, 듣고, 보는 것까지 한곳에 모은 AI 창작 공간입니다. 아래 서비스들이 모두 이 안에 있습니다.",
+      "url": "https://cookieplay.app/",
+      "platforms": ["웹"],
+      "badge": "대표",
+      "image": "assets/covers/banner-cookieplay.jpg",
+      "featured": true
+    },
+    {
+      "id": "cookiedream",
+      "name": "쿠키드림",
+      "group": "만들기",
+      "tagline": "한 줄 설명으로 이미지와 영상을",
+      "desc": "여러 이미지·영상 생성 모델을 골라 바로 만들어 볼 수 있습니다. 쓰던 AI 채팅에 연결해 말로 만드는 방법도 지원합니다.",
+      "url": "https://cookieplay.app/cookiedream/app",
+      "platforms": ["웹", "MCP 연결"],
+      "badge": "",
+      "image": "assets/covers/banner-dream.jpg",
+      "toolId": "cookiedream"
+    },
+    {
+      "id": "cookiemusic-studio",
+      "name": "쿠키뮤직 스튜디오",
+      "group": "만들기",
+      "tagline": "가사와 분위기를 적으면 노래가 됩니다",
+      "desc": "가사와 원하는 분위기를 적어 AI 음악을 만듭니다.",
+      "url": "https://cookieplay.app/music/studio",
+      "platforms": ["웹"],
+      "badge": "",
+      "image": "assets/covers/banner-music.jpg"
+    },
+    {
+      "id": "cookiephoto",
+      "name": "쿠키포토 스튜디오",
+      "group": "만들기",
+      "tagline": "프로필 사진을 여러 분위기로",
+      "desc": "이력서 사진, 프로필 헤드샷, SNS 프로필, 인생네컷, 캐릭터 변신까지 한 장의 사진으로 만듭니다.",
+      "url": "https://cookieplay.app/photo",
+      "platforms": ["웹"],
+      "badge": "",
+      "image": "assets/covers/banner-photo.jpg"
+    },
+    {
+      "id": "cookiecut",
+      "name": "쿠키컷",
+      "group": "편집하기",
+      "tagline": "설치 없이 브라우저에서 영상 편집",
+      "desc": "브라우저에서 돌아가는 영상 편집 도구입니다. 자막 자동 생성부터 내보내기까지 내 기기에서 처리합니다.",
+      "url": "https://cookieplay.app/cookiecut",
+      "platforms": ["웹"],
+      "badge": "무료",
+      "image": "assets/covers/banner-cut.jpg"
+    },
+    {
+      "id": "cookiepix",
+      "name": "쿠키픽스",
+      "group": "편집하기",
+      "tagline": "이미지 편집과 배경 제거",
+      "desc": "사진을 다듬고 배경을 지우는 이미지 편집 도구입니다.",
+      "url": "https://cookieplay.app/cookiepix",
+      "platforms": ["웹"],
+      "badge": "무료",
+      "image": "assets/covers/svc-pix.jpg"
+    },
+    {
+      "id": "cookieeffect",
+      "name": "쿠키이펙트",
+      "group": "편집하기",
+      "tagline": "모션 그래픽과 합성",
+      "desc": "영상에 모션 그래픽을 얹고 합성하는 도구입니다.",
+      "url": "https://cookieplay.app/cookieeffect",
+      "platforms": ["웹"],
+      "badge": "무료",
+      "image": "assets/covers/svc-effect.jpg"
+    },
+    {
+      "id": "cookieillust",
+      "name": "쿠키일러스트",
+      "group": "편집하기",
+      "tagline": "브라우저에서 그리는 벡터 드로잉",
+      "desc": "벡터 그림을 그리고 다듬는 드로잉 도구입니다.",
+      "url": "https://cookieplay.app/cookieillust",
+      "platforms": ["웹"],
+      "badge": "무료",
+      "image": "assets/covers/svc-illust.jpg"
+    },
+    {
+      "id": "cookiecinema",
+      "name": "쿠키시네마",
+      "group": "보고 듣기",
+      "tagline": "AI로 만든 영화를 보는 곳",
+      "desc": "다른 사람이 만든 AI 영화를 감상하는 상영관입니다.",
+      "url": "https://cookieplay.app/cookiemovie/app",
+      "platforms": ["웹"],
+      "badge": "무료",
+      "image": "assets/covers/banner-cinema.jpg"
+    },
+    {
+      "id": "cookiemusic",
+      "name": "쿠키뮤직",
+      "group": "보고 듣기",
+      "tagline": "AI 음악을 차트로 듣고, 내 곡도 올리고",
+      "desc": "AI 음악을 차트로 듣고 내가 만든 곡을 올릴 수 있습니다.",
+      "url": "https://cookieplay.app/cookiemusic",
+      "platforms": ["웹"],
+      "badge": "무료",
+      "image": "assets/covers/banner-music.jpg"
+    },
+    {
+      "id": "cookieenter",
+      "name": "쿠키엔터",
+      "group": "보고 듣기",
+      "tagline": "AI 연습생 오디션, 응원하러 오세요",
+      "desc": "AI 연습생들의 이야기를 피드로 보고 응원하는 오디션 공간입니다.",
+      "url": "https://cookieplay.app/debut",
+      "platforms": ["웹"],
+      "badge": "",
+      "image": "assets/covers/banner-enter.jpg"
+    },
+    {
+      "id": "ai-radar",
+      "name": "AI 레이더",
+      "group": "정보",
+      "tagline": "오늘 필요한 AI 정보를 한 화면에",
+      "desc": "AI 뉴스, 공모전·지원사업 마감, 도구와 순위를 모아 보는 AI 정보 포털입니다. 지금 보고 계신 사이트입니다.",
+      "url": "https://ai-radar.kr/",
+      "platforms": ["웹"],
+      "badge": "",
+      "image": "assets/covers/band-radar.jpg",
+      "self": true
+    }
+  ]
+}
