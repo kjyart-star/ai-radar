@@ -144,6 +144,20 @@
       "image": "assets/covers/banner-cinema.jpg"
     },
     {
+      "id": "cookiecinema-tv",
+      "name": "쿠키시네마 TV",
+      "group": "보고 듣기",
+      "tagline": "거실 TV에서 리모컨으로 보는 쿠키시네마",
+      "desc": "쿠키시네마의 AI 영화와 시리즈를 큰 화면에서 리모컨 하나로 골라 봅니다. Android TV·Google TV용 시험판을 내려받아 설치하거나 TV 브라우저로 엽니다.",
+      "url": "https://cookieplay.app/tv",
+      "platforms": [
+        "Android TV",
+        "Google TV"
+      ],
+      "badge": "시험판",
+      "image": "assets/covers/svc-cinematv.jpg"
+    },
+    {
       "id": "cookiemusic",
       "name": "쿠키뮤직",
       "group": "보고 듣기",
