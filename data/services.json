@@ -264,6 +264,19 @@
       "image": "assets/covers/svc-focus.jpg"
     },
     {
+      "id": "dateuleo",
+      "name": "다틀어",
+      "group": "생산성",
+      "tagline": "화면 하나로 매장, 광고판, 방송까지",
+      "desc": "메뉴판, 광고, 방송 자막을 화면에 담으면 주소가 하나 생깁니다. 매장 모니터나 광고판, 방송 프로그램에서 그 주소만 열면 됩니다.",
+      "url": "",
+      "platforms": [
+        "웹"
+      ],
+      "badge": "준비 중",
+      "image": "assets/covers/svc-dateuleo.jpg"
+    },
+    {
       "id": "ai-radar",
       "name": "AI 레이더",
       "group": "정보",
