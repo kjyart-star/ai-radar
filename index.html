@@ -2037,6 +2037,14 @@
     .pn-subs .hs-row{ max-width:none; }
     .pn-subs .hs-more{ text-align:left; }
   }
+  .to-top{ position:fixed; right:20px; bottom:20px; z-index:80; width:46px; height:46px; display:flex; align-items:center; justify-content:center;
+    padding:0; border:1px solid rgba(255,255,255,.16); border-radius:999px; background:rgba(34,34,34,.92); color:#fff; cursor:pointer;
+    opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .2s ease,transform .2s ease,visibility .2s,background .2s ease; }
+  .to-top.on{ opacity:1; visibility:visible; transform:none; }
+  .to-top:hover{ background:#3a3a3a; }
+  .to-top svg{ width:20px; height:20px; }
+  @media (max-width:720px){ .to-top{ right:14px; bottom:14px; } }
+  @media (prefers-reduced-motion:reduce){ .to-top{ transition:none; } }
   .hs-pk{ margin-top:18px; }
   .hs-intro{ position:relative; overflow:hidden; border-radius:var(--r-card); min-height:120px; display:flex; align-items:flex-end; background:#2d2d2d; }
   .hs-intro .cvi-box{ position:absolute; top:0; left:0; right:0; bottom:0; }
@@ -12753,6 +12761,26 @@ function airTrackVisit(){
   }, 600000);
 })();
 
+})();
+
+/* ---- 위로 가기 버튼: 화면 한 장쯤 내려가면 오른쪽 아래에 나타난다 ---- */
+(function(){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "to-top"; b.setAttribute("aria-label", "맨 위로"); b.title = "맨 위로";
+  b.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 19V5M5 12l7-7 7 7'/></svg>";
+  document.body.appendChild(b);
+  var on = false;
+  function chk(){
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var want = y > 600;
+    if (want !== on){ on = want; b.className = on ? "to-top on" : "to-top"; }
+  }
+  b.onclick = function(){
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { window.scrollTo({ top:0, behavior: calm ? "auto" : "smooth" }); } catch(e){ window.scrollTo(0, 0); }
+  };
+  window.addEventListener("scroll", chk, { passive:true });
+  chk();
 })();
 </script>
 </body>
