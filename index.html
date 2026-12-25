@@ -12514,13 +12514,9 @@ function renderApps(){
     if (!C.contains(el)) return;
     if (!d){ el.innerHTML = "<div class='bd-empty'><p>준비 중이에요.</p></div>"; return; }
     var all = d.services.filter(function(s){ return s && s.id && s.name; });
-    var feat = all.filter(function(s){ return s.featured; })[0];
     var groups = ["전체"].concat(d.groups instanceof Array ? d.groups : []);
     if (groups.indexOf(svcGroup) < 0) svcGroup = "전체";
     el.innerHTML = "<div class='sv-head'><h1>" + esc((d.company || "") + " 서비스") + "</h1><p>" + esc(d.intro || "") + "</p></div>" +
-      (feat ? "<div class='sv-feat'>" + svcImg(feat) + "<div class='sv-feat-t'><h2>" + esc(feat.name) + "</h2><p>" + esc(feat.tagline) + "</p>" +
-        svcGo(feat, "btn solid sv-go", "바로 쓰기") + "</div></div>" : "") +
-      "<p class='sv-own'>" + esc(d.company || "애플시드") + "가 직접 만들어 운영하는 서비스입니다</p>" +
       "<div class='chips sv-chips'></div><div class='sv-grid'></div>" +
       "<div class='sv-foot'><a href='" + esc(menuHref("board")) + "'>새 소식은 커뮤니티에서</a>" +
         "<a href='" + esc(homeMail("[AI 레이더] 서비스 문의")) + "'>문의하기</a></div>";
