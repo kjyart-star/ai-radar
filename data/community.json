@@ -1,57 +1,107 @@
 {
- "generated": "2026-12-25T03:17:35.381Z",
+ "generated": "2026-12-26T03:14:29.478Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+   "date": "2026-12-25T17:35:19.000Z",
+   "source": "Hacker News",
+   "points": 54,
+   "comments": 2,
+   "summary": "",
+   "titleKo": "Google이 ADK 및 MCP를 사용하여 데이터 센터 공급망 AI 플랫폼을 구축하는 방법"
+  },
+  {
+   "title": "AI Is an Anti-Tool",
+   "url": "https://jairajdevadiga.com/ai-is-an-anti-tool/",
+   "date": "2026-12-25T16:21:01.000Z",
+   "source": "Hacker News",
+   "points": 57,
+   "comments": 41,
+   "summary": "",
+   "titleKo": "AI는 반도구입니다."
+  },
+  {
+   "title": "The Grug Brained AI-Developer: An LLM Appendix (2025)",
+   "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+   "date": "2026-12-25T14:59:14.000Z",
+   "source": "Hacker News",
+   "points": 69,
+   "comments": 13,
+   "summary": "",
+   "titleKo": "구석기 시대 수준의 AI 개발자: LLM 부록(2025)"
+  },
+  {
+   "title": "Silicon Valley Is Debating Whether AI Should Rule Us",
+   "url": "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
+   "date": "2026-12-24T18:55:36.000Z",
+   "source": "Hacker News",
+   "points": 55,
+   "comments": 30,
+   "summary": "",
+   "titleKo": "실리콘밸리에서 AI가 우리를 지배해야 하는지에 대한 논쟁이 벌어지고 있습니다."
+  },
+  {
    "title": "Meta Has Created a Circular Dead Internet of AI Advertising Hell",
    "url": "https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/",
    "date": "2026-12-24T17:17:48.000Z",
    "source": "Hacker News",
-   "points": 61,
-   "comments": 18,
+   "points": 77,
+   "comments": 22,
    "summary": "",
-   "titleKo": "Meta는 AI 광고 지옥의 순환적 죽은 인터넷을 만들었습니다."
+   "titleKo": "Meta는 AI 광고 지옥의 순환적 데드 인터넷을 만들었습니다."
   },
   {
    "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
    "url": "https://news.ycombinator.com/item?id=51039208",
    "date": "2026-12-24T15:58:39.000Z",
    "source": "Hacker News",
-   "points": 121,
-   "comments": 122,
+   "points": 133,
+   "comments": 130,
    "summary": "",
    "titleKo": "HN에 질문하기: Apple Studio M5 Ultra 256GB RAM을 리스하는 것이 최고의 AI 구독일까요?"
+  },
+  {
+   "title": "I'm an AI Researcher. I Had AI Psychosis",
+   "url": "https://thewalrus.ca/ai-psychosis/",
+   "date": "2026-12-24T15:18:54.000Z",
+   "source": "Hacker News",
+   "points": 51,
+   "comments": 50,
+   "summary": "",
+   "titleKo": "저는 AI 연구원입니다. 저는 AI 정신병을 앓았습니다."
   },
   {
    "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
    "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
    "date": "2026-12-24T11:33:09.000Z",
    "source": "Hacker News",
-   "points": 1110,
-   "comments": 680,
+   "points": 1270,
+   "comments": 748,
    "summary": "",
-   "titleKo": "젠슨 황은 이제 Nvidia가 최첨단 AI 모델 기업이 될 것이라고 말합니다."
+   "titleKo": "젠슨 황은 이제 Nvidia가 선도적인 AI 모델 기업이 될 것이라고 말합니다."
   },
   {
    "title": "Anthropic's \"shadow company\" of AI agents",
    "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
    "date": "2026-12-23T20:58:30.000Z",
    "source": "Hacker News",
-   "points": 101,
+   "points": 102,
    "comments": 93,
    "summary": "",
-   "titleKo": "Anthropic의 AI 에이전트 '섀도우 컴퍼니'"
+   "titleKo": "Anthropic의 '섀도우 회사' AI 에이전트"
   },
   {
    "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
    "date": "2026-12-23T19:56:25.000Z",
    "source": "Hacker News",
-   "points": 212,
-   "comments": 104,
+   "points": 217,
+   "comments": 108,
    "summary": "",
    "titleKo": "AI 에이전트 샌드박스용 Firecracker vs. GVisor"
   },
@@ -60,18 +110,18 @@
    "url": "https://gpumart.com/listings",
    "date": "2026-12-23T19:34:22.000Z",
    "source": "Hacker News",
-   "points": 61,
+   "points": 63,
    "comments": 99,
    "summary": "",
-   "titleKo": "중고 GPU 시장의 호황이 AI 수요가 정체되고 있다는 신호인가요?"
+   "titleKo": "중고 GPU 시장의 호황은 AI 수요가 정체되고 있다는 신호일까요?"
   },
   {
    "title": "Open-source AI backers are organizing for a Washington fight",
    "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
    "date": "2026-12-23T19:17:45.000Z",
    "source": "Hacker News",
-   "points": 1132,
-   "comments": 401,
+   "points": 1899,
+   "comments": 683,
    "summary": "",
    "titleKo": "오픈소스 AI 지지자들이 워싱턴에서의 싸움을 준비하고 있습니다."
   },
@@ -81,7 +131,7 @@
    "date": "2026-12-23T18:20:05.000Z",
    "source": "Hacker News",
    "points": 64,
-   "comments": 36,
+   "comments": 37,
    "summary": "",
    "titleKo": "아직 보안 현상금을 받은 사람이나 AI는 없습니다."
   },
@@ -90,28 +140,28 @@
    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "date": "2026-12-23T17:46:50.000Z",
    "source": "Hacker News",
-   "points": 487,
-   "comments": 241,
+   "points": 492,
+   "comments": 244,
    "summary": "",
-   "titleKo": "Show HN: AI 랩과 그 모델에 대한 HN 여론 추적"
+   "titleKo": "HN 게시물: AI 랩과 그 모델에 대한 HN 여론 추적"
   },
   {
    "title": "The great AI freakout is coming",
    "url": "https://www.fortressofdoors.com/the-great-ai-freakout-is-coming/",
    "date": "2026-12-23T13:24:42.000Z",
    "source": "Hacker News",
-   "points": 209,
-   "comments": 341,
+   "points": 213,
+   "comments": 345,
    "summary": "",
-   "titleKo": "AI에 대한 대대적인 공포가 다가오고 있습니다"
+   "titleKo": "AI에 대한 대대적인 공포가 다가오고 있습니다."
   },
   {
    "title": "A Former Student Tricked Me for a NYT Story About AI. He Missed the Point",
    "url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
    "date": "2026-12-23T12:35:09.000Z",
    "source": "Hacker News",
-   "points": 183,
-   "comments": 130,
+   "points": 193,
+   "comments": 139,
    "summary": "",
    "titleKo": "한 전직 학생이 AI에 관한 뉴욕타임스 기사를 위해 저를 속였습니다. 그는 요점을 놓쳤습니다."
   },
@@ -120,10 +170,10 @@
    "url": "https://news.ycombinator.com/item?id=51020354",
    "date": "2026-12-23T08:57:45.000Z",
    "source": "Hacker News",
-   "points": 533,
-   "comments": 438,
+   "points": 537,
+   "comments": 442,
    "summary": "",
-   "titleKo": "HN에 질문하기: 'AI 안전 및 가드레일'이 궁극적으로 디스토피아로 이어질까요?"
+   "titleKo": "HN에 질문하기: \"AI 안전 및 가드레일\"이 궁극적으로 디스토피아로 이어질까요?"
   },
   {
    "title": "Ask HN: AI Labs, are there adults in the room?",
@@ -131,19 +181,19 @@
    "date": "2026-12-23T02:26:06.000Z",
    "source": "Hacker News",
    "points": 86,
-   "comments": 135,
+   "comments": 137,
    "summary": "",
-   "titleKo": "HN에 질문하기: AI 랩에 성인이 있나요?"
+   "titleKo": "HN에 질문하기: AI 연구소에 성인은 있나요?"
   },
   {
    "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
    "url": "https://news.ycombinator.com/item?id=51016411",
    "date": "2026-12-23T00:28:03.000Z",
    "source": "Hacker News",
-   "points": 837,
-   "comments": 114,
+   "points": 839,
+   "comments": 116,
    "summary": "",
-   "titleKo": "Cloudflare의 책임 있는 AI 페이지에서 더 이상 사용자의 데이터로 LLM을 훈련시키지 않는다고 명시하지 않음"
+   "titleKo": "Cloudflare의 책임 있는 AI 페이지에서 더 이상 사용자의 데이터를 사용하여 LLM을 훈련시키지 않는다고 명시하지 않음"
   },
   {
    "title": "Making AI represent knowledge more accurately using less space",
@@ -154,56 +204,6 @@
    "comments": 14,
    "summary": "",
    "titleKo": "더 적은 공간을 사용하여 AI가 지식을 더 정확하게 표현하도록 하기"
-  },
-  {
-   "title": "AI is worse for the climate than previously known",
-   "url": "https://skepticalscience.com/ai-worse-for-climate.html",
-   "date": "2026-12-22T21:02:33.000Z",
-   "source": "Hacker News",
-   "points": 247,
-   "comments": 166,
-   "summary": "",
-   "titleKo": "AI는 이전에 알려진 것보다 기후에 더 나쁜 영향을 미칩니다."
-  },
-  {
-   "title": "I do not consent to be governed by AI corporations",
-   "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
-   "date": "2026-12-22T19:28:08.000Z",
-   "source": "Hacker News",
-   "points": 505,
-   "comments": 261,
-   "summary": "",
-   "titleKo": "저는 AI 기업의 지배를 받는 데 동의하지 않습니다."
-  },
-  {
-   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-   "url": "https://mistral.ai/news/mistral-discovery/",
-   "date": "2026-12-22T15:58:09.000Z",
-   "source": "Hacker News",
-   "points": 1583,
-   "comments": 335,
-   "summary": "",
-   "titleKo": "Mistral Discovery: 과학자들이 활용하는 최첨단 AI"
-  },
-  {
-   "title": "US hospitals are pushing AI. Nurses say it makes everything worse",
-   "url": "https://www.theguardian.com/technology/2026/dec/22/hospitals-ai-nurses-concerns",
-   "date": "2026-12-22T15:33:22.000Z",
-   "source": "Hacker News",
-   "points": 89,
-   "comments": 115,
-   "summary": "",
-   "titleKo": "미국 병원들이 AI를 밀어붙이고 있습니다. 간호사들은 AI가 모든 것을 더 악화시킨다고 말합니다."
-  },
-  {
-   "title": "Please Stop Talking to Me with AI",
-   "url": "https://www.404media.co/please-stop-talking-to-me-with-ai/",
-   "date": "2026-12-22T14:13:17.000Z",
-   "source": "Hacker News",
-   "points": 79,
-   "comments": 32,
-   "summary": "",
-   "titleKo": "AI와 대화하는 것을 중단해 주세요."
   }
  ]
 }
