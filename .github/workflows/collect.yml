@@ -75,6 +75,12 @@ jobs:
         continue-on-error: true
         run: node scripts/track-first-seen.mjs
 
+      - name: AI 순위 수집
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/collect-rankings.mjs
+
       - name: 검색용 정적 페이지 생성
         continue-on-error: true
         run: node scripts/build-pages.mjs
