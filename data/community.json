@@ -1,17 +1,67 @@
 {
- "generated": "2026-12-26T03:14:29.478Z",
+ "generated": "2026-12-27T02:43:22.351Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "US bill would require identity checks to download certain AI models",
+   "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+   "date": "2026-12-26T23:38:35.000Z",
+   "source": "Hacker News",
+   "points": 98,
+   "comments": 38,
+   "summary": "",
+   "titleKo": "미국 법안, 특정 AI 모델 다운로드 시 신원 확인 의무화"
+  },
+  {
+   "title": "Ask HN: How are you hoping to build a business in the AI era?",
+   "url": "https://news.ycombinator.com/item?id=51063812",
+   "date": "2026-12-26T17:23:59.000Z",
+   "source": "Hacker News",
+   "points": 163,
+   "comments": 218,
+   "summary": "",
+   "titleKo": "HN에 질문하기: AI 시대에 어떻게 비즈니스를 구축하고자 하십니까?"
+  },
+  {
+   "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "date": "2026-12-26T16:19:19.000Z",
+   "source": "Hacker News",
+   "points": 806,
+   "comments": 340,
+   "summary": "",
+   "titleKo": "프론티어 AI는 약 11개월 후 노트북 크기의 오픈 모델로 출시됩니다."
+  },
+  {
+   "title": "Ask HN: When was last time AI answered you honestly \"I Don't know\"",
+   "url": "https://news.ycombinator.com/item?id=51060903",
+   "date": "2026-12-26T13:37:46.000Z",
+   "source": "Hacker News",
+   "points": 54,
+   "comments": 102,
+   "summary": "",
+   "titleKo": "HN에 질문하기: AI가 마지막으로 '모릅니다'라고 솔직하게 답변한 것이 언제였나요?"
+  },
+  {
+   "title": "Building a Private AI Homelab",
+   "url": "https://www.warman.life/blog/2026-12-25-private-ai-homelab/",
+   "date": "2026-12-25T19:46:29.000Z",
+   "source": "Hacker News",
+   "points": 62,
+   "comments": 21,
+   "summary": "",
+   "titleKo": "개인 AI 홈랩 구축"
+  },
+  {
    "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
    "date": "2026-12-25T17:35:19.000Z",
    "source": "Hacker News",
-   "points": 54,
-   "comments": 2,
+   "points": 80,
+   "comments": 9,
    "summary": "",
    "titleKo": "Google이 ADK 및 MCP를 사용하여 데이터 센터 공급망 AI 플랫폼을 구축하는 방법"
   },
@@ -20,8 +70,8 @@
    "url": "https://jairajdevadiga.com/ai-is-an-anti-tool/",
    "date": "2026-12-25T16:21:01.000Z",
    "source": "Hacker News",
-   "points": 57,
-   "comments": 41,
+   "points": 60,
+   "comments": 44,
    "summary": "",
    "titleKo": "AI는 반도구입니다."
   },
@@ -30,8 +80,8 @@
    "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
    "date": "2026-12-25T14:59:14.000Z",
    "source": "Hacker News",
-   "points": 69,
-   "comments": 13,
+   "points": 76,
+   "comments": 14,
    "summary": "",
    "titleKo": "구석기 시대 수준의 AI 개발자: LLM 부록(2025)"
   },
@@ -40,8 +90,8 @@
    "url": "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
    "date": "2026-12-24T18:55:36.000Z",
    "source": "Hacker News",
-   "points": 55,
-   "comments": 30,
+   "points": 57,
+   "comments": 31,
    "summary": "",
    "titleKo": "실리콘밸리에서 AI가 우리를 지배해야 하는지에 대한 논쟁이 벌어지고 있습니다."
   },
@@ -50,7 +100,7 @@
    "url": "https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/",
    "date": "2026-12-24T17:17:48.000Z",
    "source": "Hacker News",
-   "points": 77,
+   "points": 78,
    "comments": 22,
    "summary": "",
    "titleKo": "Meta는 AI 광고 지옥의 순환적 데드 인터넷을 만들었습니다."
@@ -60,7 +110,7 @@
    "url": "https://news.ycombinator.com/item?id=51039208",
    "date": "2026-12-24T15:58:39.000Z",
    "source": "Hacker News",
-   "points": 133,
+   "points": 137,
    "comments": 130,
    "summary": "",
    "titleKo": "HN에 질문하기: Apple Studio M5 Ultra 256GB RAM을 리스하는 것이 최고의 AI 구독일까요?"
@@ -80,10 +130,10 @@
    "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
    "date": "2026-12-24T11:33:09.000Z",
    "source": "Hacker News",
-   "points": 1270,
-   "comments": 748,
+   "points": 1281,
+   "comments": 755,
    "summary": "",
-   "titleKo": "젠슨 황은 이제 Nvidia가 선도적인 AI 모델 기업이 될 것이라고 말합니다."
+   "titleKo": "젠슨 황은 이제 엔비디아가 최첨단 AI 모델 기업이 될 것이라고 말합니다."
   },
   {
    "title": "Anthropic's \"shadow company\" of AI agents",
@@ -93,15 +143,15 @@
    "points": 102,
    "comments": 93,
    "summary": "",
-   "titleKo": "Anthropic의 '섀도우 회사' AI 에이전트"
+   "titleKo": "Anthropic의 AI 에이전트 '섀도우 회사'"
   },
   {
    "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
    "date": "2026-12-23T19:56:25.000Z",
    "source": "Hacker News",
-   "points": 217,
-   "comments": 108,
+   "points": 220,
+   "comments": 109,
    "summary": "",
    "titleKo": "AI 에이전트 샌드박스용 Firecracker vs. GVisor"
   },
@@ -113,15 +163,15 @@
    "points": 63,
    "comments": 99,
    "summary": "",
-   "titleKo": "중고 GPU 시장의 호황은 AI 수요가 정체되고 있다는 신호일까요?"
+   "titleKo": "중고 GPU 시장의 호황이 AI 수요가 정체되고 있다는 신호인가요?"
   },
   {
    "title": "Open-source AI backers are organizing for a Washington fight",
    "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
    "date": "2026-12-23T19:17:45.000Z",
    "source": "Hacker News",
-   "points": 1899,
-   "comments": 683,
+   "points": 1998,
+   "comments": 729,
    "summary": "",
    "titleKo": "오픈소스 AI 지지자들이 워싱턴에서의 싸움을 준비하고 있습니다."
   },
@@ -133,77 +183,27 @@
    "points": 64,
    "comments": 37,
    "summary": "",
-   "titleKo": "아직 보안 현상금을 받은 사람이나 AI는 없습니다."
+   "titleKo": "아직 보안 취약점 신고 포상금을 받은 사람이나 AI는 없습니다."
   },
   {
    "title": "Show HN: Tracking HN sentiment on AI labs and their models",
    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "date": "2026-12-23T17:46:50.000Z",
    "source": "Hacker News",
-   "points": 492,
-   "comments": 244,
+   "points": 494,
+   "comments": 247,
    "summary": "",
-   "titleKo": "HN 게시물: AI 랩과 그 모델에 대한 HN 여론 추적"
+   "titleKo": "Show HN: AI 랩과 그 모델에 대한 HN 여론 추적"
   },
   {
    "title": "The great AI freakout is coming",
    "url": "https://www.fortressofdoors.com/the-great-ai-freakout-is-coming/",
    "date": "2026-12-23T13:24:42.000Z",
    "source": "Hacker News",
-   "points": 213,
-   "comments": 345,
+   "points": 216,
+   "comments": 347,
    "summary": "",
    "titleKo": "AI에 대한 대대적인 공포가 다가오고 있습니다."
-  },
-  {
-   "title": "A Former Student Tricked Me for a NYT Story About AI. He Missed the Point",
-   "url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
-   "date": "2026-12-23T12:35:09.000Z",
-   "source": "Hacker News",
-   "points": 193,
-   "comments": 139,
-   "summary": "",
-   "titleKo": "한 전직 학생이 AI에 관한 뉴욕타임스 기사를 위해 저를 속였습니다. 그는 요점을 놓쳤습니다."
-  },
-  {
-   "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
-   "url": "https://news.ycombinator.com/item?id=51020354",
-   "date": "2026-12-23T08:57:45.000Z",
-   "source": "Hacker News",
-   "points": 537,
-   "comments": 442,
-   "summary": "",
-   "titleKo": "HN에 질문하기: \"AI 안전 및 가드레일\"이 궁극적으로 디스토피아로 이어질까요?"
-  },
-  {
-   "title": "Ask HN: AI Labs, are there adults in the room?",
-   "url": "https://news.ycombinator.com/item?id=51017485",
-   "date": "2026-12-23T02:26:06.000Z",
-   "source": "Hacker News",
-   "points": 86,
-   "comments": 137,
-   "summary": "",
-   "titleKo": "HN에 질문하기: AI 연구소에 성인은 있나요?"
-  },
-  {
-   "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
-   "url": "https://news.ycombinator.com/item?id=51016411",
-   "date": "2026-12-23T00:28:03.000Z",
-   "source": "Hacker News",
-   "points": 839,
-   "comments": 116,
-   "summary": "",
-   "titleKo": "Cloudflare의 책임 있는 AI 페이지에서 더 이상 사용자의 데이터를 사용하여 LLM을 훈련시키지 않는다고 명시하지 않음"
-  },
-  {
-   "title": "Making AI represent knowledge more accurately using less space",
-   "url": "https://arxiv.org/abs/2612.32595",
-   "date": "2026-12-22T21:20:14.000Z",
-   "source": "Hacker News",
-   "points": 66,
-   "comments": 14,
-   "summary": "",
-   "titleKo": "더 적은 공간을 사용하여 AI가 지식을 더 정확하게 표현하도록 하기"
   }
  ]
 }
