@@ -1741,8 +1741,10 @@
   .hm-bento{ display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:16px; }
   .hm-b-main .ft{ position:relative; display:block; min-height:430px; border-radius:var(--r-lg); overflow:hidden; background:#2d2d2d; }
   .hm-b-main .ft .cv{ position:absolute; top:0; left:0; width:100%; height:100%; aspect-ratio:auto; border-radius:0; }
-  .hm-b-main .ft-txt{ position:absolute; left:0; right:0; bottom:0; padding:90px 30px 28px; z-index:2;
-    background:linear-gradient(to top,rgba(8,8,8,.92),rgba(8,8,8,.62) 55%,rgba(8,8,8,0)); }
+  /* 배경 사진 속 글자가 제목과 겹치지 않게, 글자 영역(왼쪽 66%) 뒤는 거의 가리고 사진은 오른쪽에서만 드러낸다 */
+  .hm-b-main .ft-txt{ position:absolute; top:0; left:0; right:0; bottom:0; padding:60px 34% 28px 30px; z-index:2;
+    display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start;
+    background:linear-gradient(to right,#080808,#080808 66%,rgba(8,8,8,0) 92%); }
   .hm-b-main .ft-meta{ color:rgba(255,255,255,.78); font-size:14px; margin-bottom:10px; }
   .hm-b-main .section .ft-title,.hm-b-main .ft-title{ font-size:clamp(24px,2.7vw,32px); }
   .hm-b-main .ft-desc{ color:rgba(255,255,255,.84); font-size:15.5px; margin:12px 0 18px; -webkit-line-clamp:2; }
@@ -1777,7 +1779,7 @@
   .pn-hd .hm-all{ background:#111; color:#fff; }
   .lc-hero .btn:not(.solid){ background:#111; color:#fff; }
   /* 대표 카드는 글·버튼이 아래에 깔리므로 출처 칩은 위로 */
-  .hm-b-main .ft .cv-lab{ top:12px; bottom:auto; }
+  .hm-b-main .ft .cv-lab{ top:12px; bottom:auto; z-index:3; }
   .pn-bd{ padding:18px 24px 24px; }
   /* 순위 */
   .rk-tabs{ display:flex; flex-wrap:wrap; gap:8px; }
@@ -2100,7 +2102,9 @@
     .hm-ft-t b{ font-size:16px; }
     .hm-ft-t span{ font-size:13px; }
     .hm-b-main .ft{ min-height:360px; border-radius:var(--r-lg); }
-    .hm-b-main .ft-txt{ padding:70px 20px 22px; }
+    /* 좁은 화면은 글자가 카드 폭 전체라 아래에서부터 폭 전체를 가린다 */
+    .hm-b-main .ft-txt{ top:auto; padding:70px 20px 22px;
+      background:linear-gradient(to top,#080808,#080808 calc(100% - 70px),rgba(8,8,8,0)); }
     .hm-b-side .pc{ grid-template-columns:38% minmax(0,1fr); }
     .hm-free,.tc-grid,.tc-grid.four{ grid-template-columns:1fr; }
     .hm-th{ width:40px; height:40px; border-radius:var(--r-sm); }
@@ -2300,6 +2304,14 @@
   @media (max-width:680px){ .hm-srch kbd{ display:none; } }
 
   /* ---------- 메뉴 묶음 「공모·지원」 ---------- */
+  /* ---------- AI 게임 (gm-) ---------- */
+  .gm-fold{ align-items:center; padding:18px 0; }
+  .gm-h{ font-size:clamp(17px,1.8vw,21px); font-weight:600; line-height:1.4; word-break:keep-all; }
+  .gm-r{ display:flex; align-items:center; gap:14px; flex:none; }
+  .gm-body{ max-width:760px; font-size:15px; line-height:1.8; color:var(--muted-dark); word-break:keep-all; overflow-wrap:anywhere; }
+  .gm-body p{ margin:0 0 12px; }
+  .gm-body ol{ margin:0 0 16px; padding-left:22px; list-style:decimal; }
+  .gm-body li{ margin-bottom:6px; }
   .nav-links a.nav-gi{ display:none; }
   @media (max-width:1024px){
     .nav.menu-open .nav-links a.nav-gi{ display:block; }
@@ -3359,6 +3371,7 @@ var MENU = [
   ["festivals","AI영화제","FESTIVALS"],
   ["gov","AI지원사업","FUNDING"],
   ["tools","AI 도구","TOOLS"],
+  ["game","AI 게임","GAME"],
   ["youtube","AI유튜브정보","WATCH"],
   ["launch","AI 런칭","LAUNCH"],
   ["apps","애플시드 서비스","SERVICES"],
@@ -3492,9 +3505,10 @@ var smIdx = null, smIdxP = null, smHits = [], smSel = -1, smOn = false;
 var SM_FEATS = [
   ["내게 맞는 AI 찾기", "tools", "find", "질문 세 개로 맞는 도구 고르기 추천 찾기"],
   ["도구 비교", "tools", "compare", "두세 개 도구 나란히 비교 가격"],
-  ["AI 순위", "tools", "rank", "대화 이미지 영상 오픈소스 순위 리더보드 TOP"],
+  ["AI 순위", "tools", "rank", "대화 이미지 영상 오픈소스 AI 게임 쿠키뮤직 순위 리더보드 TOP"],
   ["조합 레시피", "tools", "recipe", "목적별 도구 조합 쇼츠 만들기 워크플로"],
   ["도구 목록", "tools", "list", "분야별 AI 도구 디렉토리 무료 한국어"],
+  ["AI 게임", "game", "", "게임 제작 퍼블리싱 출시 스팀 steam itch 깃허브 github 엔진 유니티 고도"],
   ["내 구독 · 구독료 계산기", "subs", "", "구독료 계산 월 비용 갱신일 캘린더 환율"],
   ["AI 런칭", "launch", "", "런칭 추천 투표 주간 1위 명예의 전당 내 서비스 작품 올리기"],
   ["애플시드 서비스", "apps", "", "서비스 쿠키플레이 자사 도구 바로 쓰기"]
@@ -3737,7 +3751,7 @@ function buildFoot(){
     ft.innerHTML =
       "<div class='fz-b'><div class='footer-brand'>AI RADAR</div><p>AI 정보 포털 — 뉴스 · 공모전 · 영화제 · 지원사업 · 도구</p></div>" +
       col("정보", [["뉴스리포트", menuHref("newsrep")], ["AI공모전", menuHref("contests")], ["AI영화제", menuHref("festivals")],
-                  ["AI지원사업", menuHref("gov")], ["AI유튜브정보", menuHref("youtube")]]) +
+                  ["AI지원사업", menuHref("gov")], ["AI 게임", menuHref("game")], ["AI유튜브정보", menuHref("youtube")]]) +
       col("AI 도구", TL_TABS.map(function(x){ return [x[2], tlTabHref(x[0])]; }).concat([["내 구독", BASE + "#subs"]])) +
       col("커뮤니티", [["커뮤니티", menuHref("board")], ["AI 런칭", BASE + "#launch"], ["내 계획", BASE + "#plan"], ["프로필 · 로그인", profUrl("")]]) +
       col("안내", [["AI 레이더 소개", "/about/"], ["애플시드 서비스", BASE + "#apps"],["마감 캘린더", "/calendar/"], ["도구 변경 기록", "/tools/changes/"],
@@ -3760,13 +3774,15 @@ var HERO = {
     copy:"지금 신청할 수 있는 AI 관련 창업지원 공고를 모았습니다. 마감이 임박한 것부터 보실 수 있습니다." },
   tools:{ latin:"TOOLS", ko:"AI 도구",
     copy:"분야별 AI 도구와 순위, 조합 레시피를 모았습니다. 무료로 시작할 수 있는지, 한국어 화면이 있는지 바로 보실 수 있습니다." },
+  game:{ latin:"GAME", ko:"AI 게임",
+    copy:"혼자 AI로 게임을 만들고 출시할 때 필요한 정보를 모았습니다. 제작 가이드, 플랫폼별 출시 순서, 깃허브 저장소를 보실 수 있습니다." },
   newsrep:{ latin:"BRIEFING", ko:"뉴스리포트",
     copy:"밤사이 나온 AI 소식을 아침에 한 번 정리했습니다. 요약만 훑어도 하루 흐름이 잡힙니다." },
   /* 두 영상 화면이 어떻게 다른지 각자의 첫 문장에서 바로 말한다.
      작품소개는 AI로 만든 영상 작품, AI유튜브는 소식과 개발이다.
      "왜 메뉴가 두 개지"가 나오면 둘 중 하나는 안 쓰이게 된다. */
   youtube:{ latin:"WATCH", ko:"AI 유튜브",
-    copy:"AI 소식과 바이브코딩 영상을 한자리에 모았습니다. 오늘 것이 위에, 지난 날짜는 아래에서 보실 수 있습니다." },
+    copy:"AI 소식과 바이브코딩, AI 게임 영상을 한자리에 모았습니다. 오늘 것이 위에, 지난 날짜는 아래에서 보실 수 있습니다." },
   board:{ latin:"COMMUNITY", ko:"커뮤니티",
     copy:"AI를 쓰다 막힌 것은 질문하고, 써 본 것은 후기와 정보로 남기는 게시판입니다. 읽는 건 누구나, 쓰는 건 로그인 후에 하실 수 있습니다." },
   /* 프로필은 메뉴에 없다 — 주소(/u/{슬러그})로만 들어온다. 그래도 히어로는 있어야
@@ -4385,13 +4401,77 @@ function ytFetchSelf(){
     .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
     .then(function(j){
       var hasNews = j && j.news && j.news.length, hasVibe = j && j.vibe && j.vibe.length;
-      if (!hasNews && !hasVibe) throw new Error("empty");
+      var hasGame = j && j.game && j.game.length;
+      if (!hasNews && !hasVibe && !hasGame) throw new Error("empty");
       return j;
     });
 }
+/* ============ AI 게임 (data/game-guide.json · game-repos.json) ============
+   두 파일 중 하나가 실패해도 나머지는 그린다(tlFetch 는 실패하면 null). */
+function gmFold(title, count, body, open){
+  return "<div data-foldsec" + (open ? "" : " class='collapsed'") + ">" +
+    "<button type='button' class='fold-head gm-fold' data-fold aria-expanded='" + !!open + "'>" +
+      "<span class='gm-h'>" + esc(title) + "</span>" +
+      "<span class='gm-r'>" + (count ? "<span class='count'>" + esc(count) + "</span>" : "") + "<span class='fold-sign'></span></span>" +
+    "</button><div class='fold-body'>" + body + "</div></div>";
+}
+function gmSection(cls, inner){ return "<section class='section " + cls + "'><div class='inner'>" + inner + "</div></section>"; }
+function gmGuideBody(s){
+  var links = (s.links || []).map(function(l){
+    var u = ctSafeUrl(l.url);
+    return u ? "<a class='chip' href='" + esc(u) + "' target='_blank' rel='noopener noreferrer'>" + esc(l.label || u) + " ↗</a>" : "";
+  }).join("");
+  return "<div class='gm-body'>" +
+    (s.body || []).map(function(t){ return "<p>" + esc(t) + "</p>"; }).join("") +
+    (s.steps && s.steps.length ? "<ol>" + s.steps.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>" : "") +
+    (links ? "<div class='chips'>" + links + "</div>" : "") + "</div>";
+}
+function gmRepoRow(x){
+  var n = Number(x.stars) || 0;
+  return row({ dd:n >= 1000 ? Math.round(n / 1000) + "k" : String(n), title:x.name, url:x.url,
+    meta:["★ " + n.toLocaleString("ko-KR"), x.lang ? esc(x.lang) : "", x.updated ? "최근 갱신 " + esc(x.updated) : ""],
+    sum:x.desc });
+}
+function renderGame(){
+  setKicker(["AI 게임", "제작·출시 정보"]);
+  setFacts([["—","가이드"],["—","깃허브 저장소"]]);
+  C.innerHTML = gmSection("paper", emptyNote("불러오는 중입니다."));
+  var wrap = C.firstChild;
+  Promise.all([tlFetch(BASE + "data/game-guide.json"), tlFetch(BASE + "data/game-repos.json")]).then(function(r){
+    if (curRoute() !== "game" || !C.contains(wrap)) return;
+    var g = r[0], guides = (g && g.guides) || [], groups = (r[1] && r[1].groups) || [];
+    var total = 0;
+    groups.forEach(function(gr){ total += (gr.items || []).length; });
+    setFacts([[guides.length ? String(guides.length) : "—","가이드"],[total ? String(total) : "—","깃허브 저장소"]]);
+    var go = [["뉴스리포트", menuHref("newsrep")], ["AI유튜브정보", menuHref("youtube")],
+      ["AI 도구 · 게임", tlTabHref("list") + "&cat=" + encodeURIComponent("게임")],
+      ["AI 게임 순위", tlTabHref("rank") + "&rk=game"], ["AI 런칭", menuHref("launch")]];
+    var html = gmSection("paper",
+      (g && g.checked ? "<p class='note'>확인일 " + esc(g.checked) + " · 비용과 규정은 바뀔 수 있으니 공식 안내를 함께 확인하세요</p>" : "") +
+      "<div class='chips'>" + go.map(function(x){ return "<a class='chip' href='" + esc(x[1]) + "'>" + esc(x[0]) + " →</a>"; }).join("") + "</div>");
+    var n = 0;
+    function cls(){ return (n++ % 2) ? "paper" : "dark"; }
+    if (!guides.length) html += gmSection(cls(), emptyNote("제작 가이드를 불러오지 못했습니다."));
+    guides.forEach(function(x){
+      html += gmSection(cls(), sectionHead("", esc(x.title), esc(x.summary || ""), "") +
+        (x.sections || []).map(function(s){ return gmFold(s.h, "", gmGuideBody(s)); }).join(""));
+    });
+    html += gmSection(cls(), groups.length
+      ? sectionHead("", "깃허브<br>게임 제작 저장소", "AI 제작 도구, 게임 엔진, 배우는 자료를 별 수와 함께 모았습니다.", "") +
+        groups.map(function(gr, i){
+          var items = gr.items || [];
+          return gmFold(gr.name, items.length + "개", "<div class='rows'>" + items.map(gmRepoRow).join("") + "</div>", i === 0);
+        }).join("")
+      : emptyNote("깃허브 저장소 목록을 불러오지 못했습니다."));
+    C.innerHTML = html;
+    bindFold(C);
+    observeReveal();
+  });
+}
+
 function renderYoutube(){
-  setKicker(["유튜브 검색", "뉴스·바이브코딩"]);
-  setFacts([["—","AI 뉴스"],["—","바이브코딩"],["—","브리핑 수집"]]);
+  setKicker(["유튜브 검색", "뉴스·바이브코딩·AI게임"]);
+  setFacts([["—","AI 뉴스"],["—","바이브코딩"],["—","AI게임"],["—","브리핑 수집"]]);
   C.innerHTML = "<section class='section paper'><div class='inner'>"+
     emptyNote("영상을 불러오는 중입니다.")+"</div></section>";
 
@@ -4401,20 +4481,25 @@ function renderYoutube(){
     .catch(function(){ return null; })
     .then(function(j){
     if (curRoute()!=="youtube") return;
-    var news = (j && j.news) || [], vibe = (j && j.vibe) || [];
+    var news = (j && j.news) || [], vibe = (j && j.vibe) || [], game = (j && j.game) || [];
     /* 새 영상이 매일 위로 오도록 최신 업로드순으로 세운다(대표 2026-08-17). 관리시스템은
        조회수 위주라 옛 인기영상이 위에 남았다. 업로드일이 없는 것은 뒤로. 더 많은 새 영상
        확보(수집 폭)는 관리시스템 몫이라 여기선 있는 영상 안에서 신선한 것을 앞세운다. */
     function byNew(a,b){ return String(b.published||"").localeCompare(String(a.published||"")); }
-    news = news.slice().sort(byNew); vibe = vibe.slice().sort(byNew);
+    news = news.slice().sort(byNew); vibe = vibe.slice().sort(byNew); game = game.slice().sort(byNew);
+    /* AI게임에 있는 영상은 News·Vibe 에서 뺀다 */
+    var _gid = {}, _g;
+    for (_g = 0; _g < game.length; _g++){ if (game[_g].videoId) _gid[game[_g].videoId] = 1; }
+    function notGame(v){ return !(v.videoId && _gid[v.videoId]); }
+    news = news.filter(notGame); vibe = vibe.filter(notGame);
     /* News 에 이미 나온 영상은 Vibe 에서 뺀다 — 두 군에 같은 영상이 겹쳐 뜨지 않게 */
     var _nid = {}, _k;
     for (_k = 0; _k < news.length; _k++){ if (news[_k].videoId) _nid[news[_k].videoId] = 1; }
     vibe = vibe.filter(function(v){ return !(v.videoId && _nid[v.videoId]); });
 
-    if (!news.length && !vibe.length){
+    if (!news.length && !vibe.length && !game.length){
       setKicker(["대기 중"]);
-      setFacts([["—","AI 뉴스"],["—","바이브코딩"],["—","전체 영상"]]);
+      setFacts([["—","AI 뉴스"],["—","바이브코딩"],["—","AI게임"],["—","전체 영상"]]);
       C.innerHTML = "<section class='section paper'><div class='inner'>"+
         sectionHead("Watch","아직 모인 영상이<br>없습니다.",
           "아직 모인 영상이 없습니다. 내일 아침에 다시 확인해 주세요.","")+
@@ -4423,13 +4508,14 @@ function renderYoutube(){
     }
 
     var kick = [];
-    if (j) kick.push("유튜브 검색", "뉴스·바이브코딩");
-    kick.push((news.length + vibe.length) + "편");
+    if (j) kick.push("유튜브 검색", "뉴스·바이브코딩·AI게임");
+    kick.push((news.length + vibe.length + game.length) + "편");
     setKicker(kick);
     setFacts([
       [j ? String(news.length) : "—", "AI 뉴스"],
       [j ? String(vibe.length) : "—", "바이브코딩"],
-      [j ? String(news.length + vibe.length) : "—", "전체 영상"]
+      [j ? String(game.length) : "—", "AI게임"],
+      [j ? String(news.length + vibe.length + game.length) : "—", "전체 영상"]
     ]);
 
     /* 배경은 섹션이 나올 때마다 paper·dark 를 번갈아 쓴다 — 이 사이트의 기존 규칙 */
@@ -4443,6 +4529,7 @@ function renderYoutube(){
     if (j){
       html += videoSection(bg(),"News","AI 소식을<br>영상으로.", news, (j.queries||{}).news, j.generated)+
               videoSection(bg(),"Vibe Coding","바이브코딩<br>지금 뭐가 되나.", vibe, (j.queries||{}).vibe, j.generated);
+      if (game.length) html += videoSection(bg(),"AI Game","AI로 게임<br>만들기.", game, (j.queries||{}).game, j.generated);
     }
     C.innerHTML = html;
     bindFold(C);
@@ -5133,17 +5220,17 @@ var TL_TABS = [
     "질문 세 개에 답하면 맞는 도구를 골라 드립니다."],
   ["compare","도구 비교","도구 비교","두세 개를 나란히 비교","feat-compare","도구 비교",
     "도구를 두세 개 골라 가격·무료 조건·한국어 화면을 나란히 봅니다."],
-  ["rank","AI 순위","AI 순위","대화·이미지·영상·오픈소스 TOP 8","feat-rank","AI 순위",
-    "대화·이미지·영상·오픈소스 부문 TOP 8입니다. 출처와 기준일을 함께 적습니다."],
+  ["rank","AI 순위","AI 순위","대화·이미지·영상·오픈소스·AI 게임·쿠키뮤직 TOP 10","feat-rank","AI 순위",
+    "대화·이미지·영상·오픈소스·AI 게임·쿠키뮤직 부문 TOP 10입니다. 출처와 기준일을 함께 적습니다."],
   ["recipe","조합 레시피","조합 레시피","목적별로 도구를 엮어 쓰는 법","feat-recipe","조합 레시피",
     "하고 싶은 일을 도구 여러 개로 나눠 끝내는 순서를 모았습니다."]
 ];
 var TL_SUBS_HERO = ["calc","내 구독","내 구독","","feat-calc","내 구독 · 구독료 계산기",
   "쓰는 AI 구독을 담으면 월·연 비용과 갱신일을 한곳에서 챙길 수 있습니다. 로그인하면 다른 기기에서도 이어집니다."];
 var TL_CAT_COVER = { "영상":"feat-find", "이미지":"feat-compare", "대화·검색":"newsrep", "음성·음악":"community",
-                     "코딩·앱 제작":"tools", "글쓰기·문서":"gov", "업무 자동화":"contests", "로컬 AI":"feat-list" };
+                     "코딩·앱 제작":"tools", "글쓰기·문서":"gov", "업무 자동화":"contests", "로컬 AI":"feat-list", "게임":"youtube" };
 var TL_CAT_COLOR = { "대화·검색":"#5aa9ff", "글쓰기·문서":"#f2b34a", "이미지":"#ff7d8f", "영상":"#8a7dff",
-                     "음성·음악":"#b79cff", "코딩·앱 제작":"#3fd6a2", "업무 자동화":"#4fd0ea", "로컬 AI":"#c7d36a" };
+                     "음성·음악":"#b79cff", "코딩·앱 제작":"#3fd6a2", "업무 자동화":"#4fd0ea", "로컬 AI":"#c7d36a", "게임":"#ff9a5a" };
 var TL_POP = ["chatgpt","claude","gemini","perplexity","midjourney","cursor","notion","canva","runway","capcut","elevenlabs","suno"];
 function tlCatColor(c){ return TL_CAT_COLOR[c] || "#a3a8ae"; }
 function tlTabHref(k){ return BASE + "#tools?tab=" + k; }
@@ -6338,7 +6425,10 @@ function renderTools(){
       toolsFind = { step:1, cat:q.cat, free:false, ko:false };
     }
     function repaintRecipes(){ tlRecipeDraw(recipeEl, D, { open:true, grid:true, hit:q.recipe }); }
-    drawSum(); drawFind(); drawCmp(); tlRankDraw(rankEl, D, 8); repaintRecipes(); drawCats(); drawList();
+    /* 다른 화면에서 분류(?cat=)·순위 판(?rk=)을 지정해 넘어온 경우 */
+    if (q.tab === "list" && q.cat) toolsCat = q.cat;
+    if (q.rk) toolsRank = q.rk;
+    drawSum(); drawFind(); drawCmp(); tlRankDraw(rankEl, D, 10); repaintRecipes(); drawCats(); drawList();
     tlSubsHook = function(){ if (curRoute() !== "tools") return; drawList(); drawFind(); drawCmp(); repaintRecipes(); };
     if (q.recipe != null){
       var rc = recipeEl.querySelector("[data-rcid='" + String(q.recipe).replace(/[^A-Za-z0-9_-]/g, "") + "']");
@@ -6900,7 +6990,7 @@ function avPickView(host, formHost){
    실제로 막는 것은 firestore.rules 다. 아래 상수는 그 파일과 같은 값이어야 한다 —
    어긋나면 화면에서는 통과한 글이 서버에서 조용히 거부된다.
    ============================================================================ */
-var BD_TAGS = ["생성형AI","바이브코딩","AI정보"];   /* Firestore 가 비어도 늘 보이는 기본 태그 */
+var BD_TAGS = ["생성형AI","바이브코딩","AI정보","AI게임"];   /* Firestore 가 비어도 늘 보이는 기본 태그 */
 var BD_PAGE = 20;
 var BD_BODY_MAX = 2000;    /* rules: body.size() <= 2000 */
 var BD_TAG_MAX = 3;        /* rules: tags.size() <= 3 */
@@ -7444,7 +7534,7 @@ function bdLogout(){
 var BD_HIDE_AT = 3;
 var BD_HIDE_TEXT = "신고가 접수되어 가려진 글입니다";
 var BD_REASONS = ["광고·도배", "욕설·비방", "개인정보 노출", "기타"];
-var FB_AREAS = ["홈", "뉴스리포트", "공모전·지원사업", "AI 도구", "내 구독", "커뮤니티", "기타"];
+var FB_AREAS = ["홈", "뉴스리포트", "공모전·지원사업", "AI 도구", "AI 게임", "내 구독", "커뮤니티", "기타"];
 var FB_FAIL = "지금은 보낼 수 없어요. 잠시 후 다시 시도해 주세요.";
 function bdAdmin(){ return !!(bdUser && bdUser.email === "kjyart@gmail.com"); }
 function bdHidden(p){ return !!p && Number(p.reportCount || 0) >= BD_HIDE_AT && !bdAdmin(); }
@@ -10231,6 +10321,7 @@ function nvBuildIndex(){
       nvAdd(out, "뉴스", "newsrep", it.titleKo || it.title, it.source);
     });
     nvAdd(out, "메뉴", "tools", "AI 도구", "도구 순위 레시피 무료 한국어");
+    nvAdd(out, "메뉴", "game", "AI 게임", "게임 제작 퍼블리싱 출시 깃허브");
     sortedReports().forEach(function(rp){ nvAdd(out, "브리핑", "newsrep", rp.title, ""); });
     nvIdx = out;
     return out;
@@ -11014,14 +11105,16 @@ var HOME_MENU_CARDS = [
   ["festivals", "AI 영화제", "영화제"],
   ["gov", "AI 지원사업", "지원사업"],
   ["tools", "AI 도구", ""],
+  ["game", "AI 게임", ""],
   ["newsrep", "뉴스리포트", ""],
   ["youtube", "AI 유튜브", ""],
   ["board", "커뮤니티", ""]
 ];
 var HOME_MENU_DESC = {
   tools:"AI 도구 순위와 조합 레시피",
+  game:"게임 제작·출시 정보",
   newsrep:"매일 아침 정리한 AI 소식",
-  youtube:"AI 소식과 바이브코딩 영상",
+  youtube:"AI 소식·바이브코딩·AI 게임 영상",
   board:"쓰면서 알게 된 것을 나누는 곳"
 };
 function homeFillMenu(){
@@ -11106,7 +11199,7 @@ function homeFillFeature(){
 var HM_FEAT = [
   ["find", "내게 맞는 AI 찾기", "질문 세 개로 맞는 도구 찾기", "feat-find", "#5aa9ff"],
   ["subs", "구독료 계산기", "쓰는 구독의 월·연 비용과 갱신일", "feat-calc", "#b6ff3f"],
-  ["rank", "AI 순위", "대화·이미지·영상·오픈소스 TOP 8", "feat-rank", "#f2b34a"],
+  ["rank", "AI 순위", "대화·이미지·영상·오픈소스·AI 게임·쿠키뮤직 TOP 10", "feat-rank", "#f2b34a"],
   ["recipe", "조합 레시피", "목적별로 도구를 엮어 쓰는 법", "feat-recipe", "#ff7d8f"],
   ["compare", "도구 비교", "두세 개 도구를 나란히 비교", "feat-compare", "#b79cff"],
   ["list", "도구 목록", "분야별 AI 도구를 한눈에", "feat-list", "#3fd6a2"]
@@ -11309,7 +11402,7 @@ function renderHome(){
     "</div></section>" +
 
     "<section class='section paper hm-sec'><div class='inner'><div class='hm-two'>" +
-      "<div class='pn'><div class='pn-hd'><div class='cvi-box'>" + tlCvImg("feat-rank") + "</div><div><h3>AI 순위 TOP 8</h3><p>대화·이미지·영상·오픈소스 부문</p></div>" +
+      "<div class='pn'><div class='pn-hd'><div class='cvi-box'>" + tlCvImg("feat-rank") + "</div><div><h3>AI 순위 TOP 8</h3><p>대화·이미지·영상·오픈소스·AI 게임·쿠키뮤직 부문</p></div>" +
         "<a class='hm-all' href='" + esc(tlTabHref("rank")) + "'>순위 전체</a></div>" +
         "<div class='pn-bd' id='homeRank'>" + emptyNote("불러오는 중입니다.") + "</div></div>" +
       "<div class='pn'><div class='pn-hd'><div class='cvi-box'>" + tlCvImg("feat-recipe") + "</div><div><h3>조합 레시피</h3><p>도구 여러 개로 일을 끝내는 순서</p></div>" +
@@ -12503,7 +12596,7 @@ function svcCard(s){
     (s.badge ? "<span class='sv-badge'>" + esc(s.badge) + "</span>" : "") +
     "<h3>" + esc(s.name) + "</h3><p class='sv-tl'>" + esc(s.tagline) + "</p><p class='sv-desc'>" + esc(s.desc) + "</p>" +
     "<p class='sv-pf'>" + (s.platforms || []).map(function(p){ return "<span class='tag'>" + esc(p) + "</span>"; }).join("") + "</p>" +
-    "<div class='sv-acts'>" + svcGo(s, "btn sv-go", "바로 쓰기") +
+    "<div class='sv-acts'>" + svcGo(s, "btn sv-go", s.badge === "준비 중" ? "페이지 보기" : "바로 쓰기") +
       (s.toolId ? "<a class='sv-sub' href='" + esc(tlTabHref("list")) + "' data-svctool='" + esc(s.name) + "'>도구 정보 보기</a>" : "") +
     "</div></div></article>";
 }
@@ -12553,7 +12646,7 @@ C.addEventListener("click", function(e){
 var ROUTES = {
   home:renderHome,
   contests:renderContests, festivals:renderFestivals, gov:renderGov, tools:renderTools,
-  newsrep:renderReports, youtube:renderYoutube,
+  newsrep:renderReports, youtube:renderYoutube, game:renderGame,
   board:renderBoard, prof:renderProfile, join:renderJoin,
   plan:renderPlan, subs:renderSubs,
   launch:renderLaunch, apps:renderApps

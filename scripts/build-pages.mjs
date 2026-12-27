@@ -1169,6 +1169,11 @@ const CATS = {
     intro: "내 컴퓨터에 설치해 인터넷 없이도 돌리는 AI 도구와 공개 모델입니다. 입력한 내용이 밖으로 나가지 않고 사용량 제한이 없는 대신, 컴퓨터 사양(특히 그래픽카드 메모리)이 쓸 수 있는 모델의 크기를 정합니다.",
     tips: ["내 그래픽카드 메모리와 저장 공간으로 돌릴 수 있는 모델 크기부터 확인하세요.", "모델마다 라이선스가 달라 상업적으로 쓸 수 있는지 공식 페이지에서 확인하세요.", "처음에는 설치가 쉬운 앱형 도구로 시작하고, 익숙해지면 세부 설정이 많은 도구로 옮기세요."],
   },
+  "게임": {
+    slug: "game", label: "게임", noun: "게임 제작 AI",
+    intro: "게임 만들기, 게임용 그림·3D 모델 같은 에셋 생성, 캐릭터 목소리처럼 게임 제작 일을 돕는 도구입니다. 말로 설명해 게임을 만드는 도구와 기존 게임 엔진이나 제작 과정에 붙여 쓰는 도구는 필요한 지식과 결과물의 범위가 다릅니다.",
+    tips: ["게임 자체를 만들 도구인지, 그림·3D·목소리 같은 에셋을 만들 도구인지 먼저 정하세요.", "쓰고 있는 게임 엔진(Unity, Unreal, Roblox 등)에서 결과물을 가져다 쓸 수 있는지 확인하세요.", "만든 게임이나 에셋을 상업적으로 배포할 수 있는지 약관에서 확인하세요."],
+  },
 };
 const catOf = (t) => CATS[t.category] || { slug: "etc", label: t.category || "기타", noun: "AI 도구", intro: "", tips: [] };
 const CAT_LIST = Object.values(CATS);
@@ -1458,7 +1463,7 @@ function emitToolHubs() {
   // 허브
   emitPage({
     path: "tools/", title: `AI 도구 ${TOOLS.length}개 모음 — 분야별 요금·무료 조건`,
-    description: `대화·글쓰기·이미지·영상·음성·코딩·업무 자동화 AI 도구 ${TOOLS.length}개를 분야별로 모았습니다. 무료 시작 여부, 가장 싼 유료 요금, 한국어 화면 지원을 확인일과 함께 봅니다.`,
+    description: `대화·글쓰기·이미지·영상·음성·코딩·업무 자동화·게임 AI 도구 ${TOOLS.length}개를 분야별로 모았습니다. 무료 시작 여부, 가장 싼 유료 요금, 한국어 화면 지원을 확인일과 함께 봅니다.`,
     ld: itemListOf("AI 도구 모음", entries(TOOLS)),
     lastmod: toolsStamp, priority: "0.9", crumbs: [["AI 도구", "tools/"]],
     body: `<h1>AI 도구 ${TOOLS.length}개 모음</h1>
@@ -1470,7 +1475,7 @@ ${CAT_LIST.map((c) => {
   return `<h2 id="${c.slug}">${esc(c.label)} (${list.length}개)</h2>\n<p>${esc(c.intro)}</p>\n${cardList(list)}\n<p><a href="${U(`tools/category/${c.slug}/`)}">${esc(c.label)} 분야만 모아 보기</a></p>`;
 }).join("\n")}
 <h2>모아 보기</h2>
-<ul><li><a href="${U("tools/free/")}">무료로 시작할 수 있는 AI 도구</a></li><li><a href="${U("tools/korean/")}">한국어 화면을 지원하는 AI 도구</a></li><li><a href="${U("tools/changes/")}">요금·무료 조건 변경 기록</a></li><li><a href="${U("compare/")}">AI 도구 1:1 비교</a></li>${PROFILES.map((p) => `<li><a href="${U(`tools/for/${p.slug}/`)}">${esc(p.label)}에게 맞는 AI 도구</a></li>`).join("")}<li><a href="${U("ranking/")}">AI 모델 순위</a></li><li><a href="${U("recipes/")}">AI 조합 레시피</a></li></ul>`,
+<ul><li><a href="${U("tools/free/")}">무료로 시작할 수 있는 AI 도구</a></li><li><a href="${U("tools/korean/")}">한국어 화면을 지원하는 AI 도구</a></li><li><a href="${U("tools/changes/")}">요금·무료 조건 변경 기록</a></li><li><a href="${U("compare/")}">AI 도구 1:1 비교</a></li>${PROFILES.map((p) => `<li><a href="${U(`tools/for/${p.slug}/`)}">${esc(p.label)}에게 맞는 AI 도구</a></li>`).join("")}<li><a href="${U("ranking/")}">AI 순위</a></li><li><a href="${U("recipes/")}">AI 조합 레시피</a></li></ul>`,
   });
   // 분야
   for (const [name, c] of Object.entries(CATS)) {
@@ -1664,27 +1669,30 @@ ${stampLine(toolsStamp, "각 도구 상세 페이지의 공식 요금 페이지"
 
 const ORG = { openai: "OpenAI", google: "Google", meta: "Meta", anthropic: "Anthropic", "microsoft-ai": "Microsoft AI", xai: "xAI", bytedance: "ByteDance", kling: "Kling", "deepseek-ai": "DeepSeek" };
 const orgName = (o) => ORG[o] || o;
+const hasScore = (it) => it.score !== undefined && it.score !== null && it.score !== "";
+const boardNames = () => BOARDS.map((b) => b.label).join("·");
+const boardSources = () => [...new Set(BOARDS.map((b) => b.source))].join(", ");
 
 function emitRanking() {
   if (!BOARDS.length) return;
   const stamp = dateOf(rankData.updatedAt);
   const latest = BOARDS.map((b) => norm(b.asOf)).filter(Boolean).sort().pop() || stamp;
   emitPage({
-    path: "ranking/", title: `AI 모델 순위 — 대화·이미지·영상·오픈소스 (${latest} 기준)`,
-    description: `사용자 블라인드 투표(LMArena, CC BY 4.0)와 GitHub 스타 수를 바탕으로 대화·이미지·영상 모델과 오픈소스 AI 순위를 기준일과 함께 정리했습니다.`,
-    ld: itemListOf("AI 모델 순위 보드", BOARDS.map((b) => ({ name: `${b.label} 순위`, url: U(`ranking/#${b.key}`) }))),
-    lastmod: stamp, priority: "0.8", crumbs: [["AI 모델 순위", "ranking/"]],
-    body: `<h1>AI 모델 순위</h1>
-<p class="sum">대화·이미지·영상 모델은 사용자 블라인드 선호 투표 점수, 오픈소스는 GitHub 스타 수를 기준으로 한 순위입니다. 점수가 높다고 모든 용도에서 더 좋다는 뜻은 아니며, 기준일 시점의 값입니다.</p>
+    path: "ranking/", title: `AI 순위 — ${boardNames()} (${latest} 기준)`,
+    description: `${boardNames()} 순위를 출처(${boardSources()})·기준·기준일과 함께 정리했습니다.`,
+    ld: itemListOf("AI 순위 보드", BOARDS.map((b) => ({ name: `${b.label} 순위`, url: U(`ranking/#${b.key}`) }))),
+    lastmod: stamp, priority: "0.8", crumbs: [["AI 순위", "ranking/"]],
+    body: `<h1>AI 순위</h1>
+<p class="sum">${esc(boardNames())} 순위입니다. 판마다 기준과 출처가 다르니 표 위의 설명을 함께 보세요. 순위가 높다고 모든 용도에서 더 좋다는 뜻은 아니며, 기준일 시점의 값입니다.</p>
 ${BOARDS.map(
   (b) => `<h2 id="${esc(b.key)}">${esc(b.label)} 순위 (기준일 ${esc(b.asOf)})</h2>
 <p class="src">기준: ${esc(b.basis)} · 출처: ${httpUrl(b.sourceUrl) ? `<a href="${esc(httpUrl(b.sourceUrl))}" target="_blank" rel="nofollow noopener">${esc(b.source)}</a>` : esc(b.source)}</p>
-<div class="tw"><table><thead><tr><th scope="col">순위</th><th scope="col">이름</th><th scope="col">개발사·소유자</th><th scope="col">${esc(b.unit === "스타" ? "GitHub 스타" : "점수")}</th></tr></thead><tbody>
-${(b.items || []).map((it) => `<tr><td class="n">${esc(it.rank)}</td><td>${esc(it.name)}</td><td>${esc(orgName(it.org))}</td><td class="n">${esc(Number(it.score).toLocaleString("en-US", b.unit === "점" ? { minimumFractionDigits: 1, maximumFractionDigits: 1 } : {}))}${esc(b.unit === "스타" ? "" : b.unit)}</td></tr>`).join("\n")}
+<div class="tw"><table><thead><tr><th scope="col">순위</th><th scope="col">이름</th><th scope="col">개발사·제작자</th>${(b.items || []).some(hasScore) ? `<th scope="col">${esc(b.unit === "스타" ? "GitHub 스타" : b.unit === "회" ? "재생수" : "점수")}</th>` : ""}</tr></thead><tbody>
+${(b.items || []).map((it) => `<tr><td class="n">${esc(it.rank)}</td><td>${httpUrl(it.url) ? `<a href="${esc(httpUrl(it.url))}" target="_blank" rel="nofollow noopener">${esc(it.name)}</a>` : esc(it.name)}</td><td>${esc(orgName(it.org))}</td>${(b.items || []).some(hasScore) ? `<td class="n">${hasScore(it) ? esc(Number(it.score).toLocaleString("en-US", b.unit === "점" ? { minimumFractionDigits: 1, maximumFractionDigits: 1 } : {})) + esc(b.unit === "스타" ? "" : b.unit) : ""}</td>` : ""}</tr>`).join("\n")}
 </tbody></table></div>`
 ).join("\n")}
 <p class="note">LMArena 데이터는 CC BY 4.0 라이선스로 공개된 자료를 가공해 옮긴 것이며, 원본은 위 출처 링크에서 볼 수 있습니다. 순위는 수집 시점에 따라 바뀝니다.</p>
-${stampLine(stamp, "LMArena(CC BY 4.0), GitHub")}
+${stampLine(stamp, esc(boardSources()))}
 <nav class="back"><a href="${U("tools/")}">AI 도구 전체</a><a href="${SITE_BASE}/#tools">AI 레이더에서 보기</a></nav>`,
   });
 }
@@ -1848,8 +1856,8 @@ ${heads.length ? `<ul>${heads.map((h) => `<li><span class="src">${esc(h.date)}</
 ${isCur && soonAll.length ? `<h2>마감 임박 ${soonAll.length}건 (14일 이내)</h2><ul>${soonAll.map((it) => `<li><a href="${esc(it.url)}">${esc(it.name)}</a> <span class="src">${esc(it.kind)} · ${esc(ddayLabel(it.iso))} · 마감 ${esc(it.iso)}</span></li>`).join("")}</ul>` : ""}
 <h2>AI 도구 변경 기록</h2>
 ${chs.length ? `<ul>${chs.map((c) => `<li><span class="src">${esc(c.date)}</span> ${toolById.get(c.id) ? toolA(toolById.get(c.id)) : esc(c.name)} — ${esc(changeText(c))}</li>`).join("")}</ul>` : `<p>이 주에 기록된 변경이 없습니다.</p>`}
-${boards.length ? `<h2>AI 순위 1위</h2><ul>${boards.map((b) => `<li>${esc(b.label)}: ${esc(b.items[0].name)} (${esc(orgName(b.items[0].org))}) <span class="src">기준일 ${esc(b.asOf)}</span></li>`).join("")}</ul><p><a href="${U("ranking/")}">순위 전체 보기</a></p>` : ""}
-${stampLine(lastmod, "AI 레이더 수집 데이터(브리핑 원문 링크, 공모전·지원사업 공고, LMArena CC BY 4.0)")}
+${boards.length ? `<h2>순위 1위</h2><ul>${boards.map((b) => `<li>${esc(b.label)}: ${esc(b.items[0].name)} (${esc(orgName(b.items[0].org))}) <span class="src">기준일 ${esc(b.asOf)}</span></li>`).join("")}</ul><p><a href="${U("ranking/")}">순위 전체 보기</a></p>` : ""}
+${stampLine(lastmod, `AI 레이더 수집 데이터(브리핑 원문 링크, 공모전·지원사업 공고, ${esc(boardSources())})`)}
 <nav class="back"><a href="${U("weekly/")}">주간 정리 전체</a><a href="${U("briefing/")}">브리핑 아카이브</a></nav>`,
     });
   }
@@ -1882,7 +1890,7 @@ function emitAbout() {
 <li><a href="${U("festivals/")}">영화제</a> — AI 영화·영상을 받는 영화제와 페스티벌의 출품 마감.</li>
 <li><a href="${U("funding/")}">지원사업</a> — K-Startup 등 공개 공고 중 AI·디지털·데이터 관련 지원사업.</li>
 <li><a href="${U("tools/")}">AI 도구</a> — ${TOOLS.length}개 도구의 무료 시작 여부, 가장 싼 유료 요금, 한국어 화면 지원(확인일·출처 표기). <a href="${U("compare/")}">1:1 비교</a>, <a href="${U("tools/changes/")}">변경 기록</a>.</li>
-<li><a href="${U("ranking/")}">AI 모델 순위</a> — 대화·이미지·영상 모델과 오픈소스 순위.</li>
+<li><a href="${U("ranking/")}">AI 순위</a> — ${esc(boardNames())} 순위.</li>
 <li><a href="${U("recipes/")}">조합 레시피</a> — 목적별로 여러 AI 도구를 이어 쓰는 방법.</li>
 <li><a href="${U("subscriptions/")}">구독료 계산기</a> — 쓰는 AI 구독의 월·연 합계.</li>
 <li><a href="${U("briefing/")}">브리핑</a>·<a href="${U("weekly/")}">주간 정리</a> — 하루 단위 업계 소식과 주 단위 자동 정리.</li>
@@ -1893,7 +1901,7 @@ function emitAbout() {
 <li>공모전·영화제·브리핑: 공개된 공고와 기사를 매일 아침 자동 수집·정리합니다.</li>
 <li>지원사업: 공공 데이터(K-Startup 공고)를 매일 갱신합니다.</li>
 <li>AI 도구 요금·무료 조건: 각 도구의 공식 요금 페이지를 확인한 값이며, 확인일을 함께 표기하고 확인되지 않은 값은 「${NEED}」로 둡니다. 바뀐 내용은 <a href="${U("tools/changes/")}">변경 기록</a>에 남깁니다.</li>
-<li>순위: LMArena(CC BY 4.0)와 GitHub에서 가져와 기준일을 표기합니다.</li>
+<li>순위: ${esc(boardSources())}에서 가져와 판별 기준과 기준일을 표기합니다.</li>
 </ul>
 <p>기계가 읽는 데이터 목록은 <a href="${U("api/index.json")}">api/index.json</a>, AI·검색 서비스용 안내는 <a href="${U("llms.txt")}">llms.txt</a>, 업데이트 구독은 <a href="${U("feed.xml")}">RSS</a>입니다.</p>
 <h2>인용 안내</h2>
@@ -1968,7 +1976,7 @@ ${items.map((it) => `<item><title>${xe(it.title)}</title><link>${xe(it.url)}</li
     note: "아래 JSON 은 사이트가 사용하는 데이터 파일을 그대로 공개한 것입니다. 인용 시 「AI 레이더(ai-radar.kr)」를 출처로 밝혀 주세요. 값이 비어 있거나 null 이면 확인되지 않은 것입니다.",
     endpoints: [
       ep("tools.json", "AI 도구 목록(요금·무료 조건·한국어 화면)", { id: "도구 식별자(상세 주소 /tools/{id}/)", name: "이름", url: "공식 주소", category: "분야", desc: "한 줄 설명", koreanUI: "한국어 화면 true/false/null(null=확인 필요)", freeStart: "무료 시작 true/false/null", freeNote: "무료 조건", price: "가장 싼 유료 요금 표기", priceMonthly: "월 요금 숫자", priceCurrency: "KRW|USD", checkedAt: "확인일", source: "확인 출처 주소", own: "운영사 서비스 여부" }, "매일(값이 바뀔 때)", "AI 레이더, 출처 표기"),
-      ep("rankings.json", "AI 모델 순위 보드(대화·이미지·영상·오픈소스)", { "boards[].key": "보드", "boards[].asOf": "기준일", "boards[].source": "출처", "boards[].items[]": "rank·name·org·score" }, "매일", "LMArena 부분은 CC BY 4.0, 출처 표기"),
+      ep("rankings.json", `순위 보드(${boardNames()})`, { "boards[].key": "보드", "boards[].asOf": "기준일", "boards[].source": "출처", "boards[].items[]": "rank·name·org·score(없는 보드도 있음)·url(있는 항목만)" }, "매일", "LMArena 부분은 CC BY 4.0, 출처 표기"),
       ep("recipes.json", "AI 도구 조합 레시피", { id: "식별자", who: "대상", time: "소요 시간", title: "제목", "steps[]": "tool(도구 id)·do(할 일)" }, "수시", "AI 레이더, 출처 표기"),
       ep("contests.json", "국내 AI 공모전", { "sections.ongoing[]": "title·organizer·submission_start/end·category·url", "sections.awaiting_results[]": "접수 마감 후 결과 대기" }, "매일", "공고 원문 출처 표기"),
       ep("overseas-contests.json", "해외 AI 공모전", { "sections.*[]": "contests.json 과 같은 형식, country 포함" }, "매일", "공고 원문 출처 표기"),
@@ -2006,7 +2014,7 @@ ${L("요금·무료 조건 변경 기록", "tools/changes/", "도구 요금과 �
 ${L("구독료 계산기 안내", "subscriptions/", "AI 구독 월·연 합계 계산 방법과 월 요금 확인 도구 표")}
 
 ## 순위·레시피
-${L("AI 모델 순위", "ranking/", "대화·이미지·영상 모델(LMArena, CC BY 4.0)과 오픈소스(GitHub 스타) 순위, 기준일 표기")}
+${L("AI 순위", "ranking/", `${boardNames()} 순위(출처: ${boardSources()}), 기준일 표기`)}
 ${L("조합 레시피", "recipes/", `목적별로 AI 도구를 이어 쓰는 방법 ${RECIPES.length}가지`)}
 
 ## 공모전·지원사업·소식
@@ -2039,9 +2047,9 @@ ${L("사이트맵", "sitemap.xml", "전체 주소 목록")}
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ${TOOLS.map((t) => `| ${cell(t.name)}${t.own ? " (운영사 서비스)" : ""} | ${cell(catOf(t).label)} | ${cell(norm(t.desc))} | ${freeLabel(t)} | ${cell(freeCond(t))} | ${cell(priceLabel(t))} | ${koLabel(t)} | ${checkedOf(t)} | ${U(toolPath(t.id))} |`).join("\n")}
 
-## AI 모델 순위 (${BOARDS.map((b) => b.label).join("·")})
+## AI 순위 (${boardNames()})
 
-${BOARDS.map((b) => `### ${b.label} (기준일 ${b.asOf}, 출처 ${b.source})\n기준: ${b.basis}\n${(b.items || []).map((it) => `${it.rank}. ${it.name} (${orgName(it.org)}) — ${it.score}${b.unit === "스타" ? " 스타" : "점"}`).join("\n")}`).join("\n\n")}
+${BOARDS.map((b) => `### ${b.label} (기준일 ${b.asOf}, 출처 ${b.source})\n기준: ${b.basis}\n${(b.items || []).map((it) => `${it.rank}. ${it.name} (${orgName(it.org)})${hasScore(it) ? ` — ${it.score}${b.unit === "스타" ? " 스타" : b.unit || ""}` : ""}`).join("\n")}`).join("\n\n")}
 
 ## 조합 레시피
 

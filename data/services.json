@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-27",
   "company": "애플시드",
   "intro": "애플시드가 직접 만들어 운영하는 AI 서비스입니다. 대부분 설치 없이 브라우저에서 바로 써 볼 수 있어요.",
   "groups": [
@@ -169,6 +169,18 @@
       ],
       "badge": "무료",
       "image": "assets/covers/svc-music.jpg"
+    },
+    {
+      "id": "cookiegame",
+      "name": "쿠키게임",
+      "group": "보고 듣기",
+      "tagline": "쿠키플레이의 게임 서비스",
+      "desc": "준비하고 있습니다. 열리면 이 자리에서 알려드립니다.",
+      "url": "https://cookieplay.app/game",
+      "platforms": [
+        "웹"
+      ],
+      "badge": "준비 중"
     },
     {
       "id": "cookieenter",

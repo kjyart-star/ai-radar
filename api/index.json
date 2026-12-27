@@ -28,12 +28,12 @@
     },
     {
       "url": "https://ai-radar.kr/data/rankings.json",
-      "description": "AI 모델 순위 보드(대화·이미지·영상·오픈소스)",
+      "description": "순위 보드(대화·이미지·영상·오픈소스·AI 게임·쿠키뮤직)",
       "fields": {
         "boards[].key": "보드",
         "boards[].asOf": "기준일",
         "boards[].source": "출처",
-        "boards[].items[]": "rank·name·org·score"
+        "boards[].items[]": "rank·name·org·score(없는 보드도 있음)·url(있는 항목만)"
       },
       "refresh": "매일",
       "license": "LMArena 부분은 CC BY 4.0, 출처 표기"

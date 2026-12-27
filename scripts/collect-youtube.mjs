@@ -59,8 +59,33 @@ const VIBE_CHANNELS = [
   ["조코딩 JoCoding", "UCQNE2JmbasNYbjGAcuBiRRg"],
 ];
 
+/* AI Game 군 — AI 로 게임을 만드는 영상만. 제목에 게임 계열 + AI 계열 단어가 둘 다 있어야 한다.
+   세 번째 값 "game" 은 채널 자체가 AI 전문이라 게임 계열 단어만 요구하는 채널이다. */
+const GAME_CHANNELS = [
+  ["AZTechnology", "UCpp1xltFiMwO1BHTHwuS7UA", "game"],          /* AI 전문 */
+  ["채솔", "UCs6MvlQrYQkIh39fSYRZa0g"],
+  ["MGD - Midnight Game Devs", "UCZ9C6BKbfzQPmSETn191jRA"],
+  ["Chong-U — AI Oriented Dev", "UCE4PyAWiZ5gdPVFxDe4lLPQ", "game"],  /* AI 전문 */
+  ["Stefan 3D AI", "UCRW08KcTVjXEmBzBsVl7XjA", "game"],           /* AI 전문 */
+  ["Can It Code?", "UC1nYVdCZZr7XgeKlXEXAIww", "game"],           /* AI 전문 */
+  ["Easy AI Coding", "UCXjJHDUDF8vWVHiFq91qyfg"],
+  ["Code Monkey", "UCFK6NCbuCIVzA6Yj1G_ZqCg"],
+];
+
 const NEWS_CAP = 40;   /* 각 군 상위 N */
 const VIBE_CAP = 40;
+const GAME_CAP = 30;
+
+const GAME_WORD = /게임|game|unity|unreal|godot|roblox|로블록스|유니티|언리얼/i;
+/* "AI" 는 앞뒤가 영문자가 아닐 때만(rain·said 제외). #aigame 류 해시태그는 따로 받는다. */
+const AI_WORD = /(?<![a-z])AI(?![a-z])|aigame|GPT|Claude|클로드|Cursor|Copilot|바이브|vibe[ -]?cod|LLM|생성형|agent/i;
+/* "game changer" 처럼 게임 제작과 무관한 관용구는 게임 단어로 치지 않는다 */
+const GAME_IDIOM = /game[ -]?chang\w*|chang\w+ the game|end[ -]?game|게임 ?체인저/gi;
+
+function isAiGame(title, need) {
+  const t = String(title || "").replace(GAME_IDIOM, " ");
+  return GAME_WORD.test(t) && (need === "game" || AI_WORD.test(t));
+}
 
 /* ---------- 공통 ---------- */
 
@@ -210,17 +235,22 @@ async function fetchChannel(name, cid) {
   }
 }
 
-async function collectGroup(label, channels, cap) {
+/* pool: 받은 피드 항목을 (자르기 전에) 모아 두는 배열 — game 군이 재사용한다.
+   seed: 처음부터 후보에 넣을 항목. 채널에 세 번째 값이 있거나 game 군이면 제목 필터를 건다. */
+async function collectGroup(label, channels, cap, { pool, seed = [], filter = false } = {}) {
   log("[" + label + "]");
-  const items = [];
+  const items = [...seed];
   let okCh = 0;
   for (let idx = 0; idx < channels.length; idx++) {
-    const [name, cid] = channels[idx];
+    const [name, cid, need] = channels[idx];
     if (idx > 0) await sleep(1500);   /* 연속 요청 사이 간격 — feeds 엔드포인트 rate-limit 완화 */
     try {
       const { got, via } = await fetchChannel(name, cid);
       if (got.length) okCh++;
-      for (const g of got) items.push(g);
+      for (const g of got) {
+        if (pool) pool.push(g);
+        if (!filter || isAiGame(g.title, need)) items.push({ ...g });
+      }
       log("  · " + name + ": " + got.length + "개 (" + via + ")");
     } catch (e) {
       log("  ! " + name + ": 실패 (" + e.message + ")");
@@ -253,7 +283,7 @@ function save(name, payload, count) {
     return false;
   }
   writeFileSync(path, JSON.stringify(payload, null, 1) + "\n", "utf8");
-  log("  ✓ " + name + ": news " + payload.news.length + " · vibe " + payload.vibe.length);
+  log("  ✓ " + name + ": news " + payload.news.length + " · vibe " + payload.vibe.length + " · game " + payload.game.length);
   return true;
 }
 
@@ -317,7 +347,7 @@ async function verdict(videoId) {
 async function pruneGroups(groups) {
   const ids = [];
   const seen = new Set();
-  for (const g of ["news", "vibe"]) {
+  for (const g of ["news", "vibe", "game"]) {
     for (const it of groups[g] || []) {
       if (it && it.videoId && !seen.has(it.videoId)) { seen.add(it.videoId); ids.push(it.videoId); }
     }
@@ -350,7 +380,7 @@ async function pruneGroups(groups) {
     removed.push(it);
     return false;
   });
-  const out = { news: keep("news"), vibe: keep("vibe") };
+  const out = { news: keep("news"), vibe: keep("vibe"), game: keep("game") };
   const uniq = new Map(removed.map((it) => [it.videoId, it]));
   for (const it of uniq.values()) log("    - 제거 " + it.videoId + " · " + it.title);
   log("  ✂ 죽은 영상 " + uniq.size + "개 제거");
@@ -360,22 +390,30 @@ async function pruneGroups(groups) {
 /* ---------- main ---------- */
 
 async function main() {
-  const news = await collectGroup("News", NEWS_CHANNELS, NEWS_CAP);
-  const vibe = await collectGroup("Vibe", VIBE_CHANNELS, VIBE_CAP);
+  const pool = [];
+  const news = await collectGroup("News", NEWS_CHANNELS, NEWS_CAP, { pool });
+  const vibe = await collectGroup("Vibe", VIBE_CHANNELS, VIBE_CAP, { pool });
+  const seed = pool.filter((it) => isAiGame(it.title)).map((it) => ({ ...it }));
+  const game = await collectGroup("Game", GAME_CHANNELS, GAME_CAP, { seed, filter: true });
   const old = readExisting();
   const mNews = mergeGroup(news, old.news, NEWS_CAP);
   const mVibe = mergeGroup(vibe, old.vibe, VIBE_CAP);
-  log("  · 병합: news " + news.length + "→" + mNews.length + " · vibe " + vibe.length + "→" + mVibe.length);
-  const pruned = await pruneGroups({ news: mNews, vibe: mVibe });
-  save("youtube.json", { generated: NOW, news: pruned.news, vibe: pruned.vibe }, pruned.news.length + pruned.vibe.length);
+  const mGame = mergeGroup(game, old.game, GAME_CAP);
+  log("  · 병합: news " + news.length + "→" + mNews.length + " · vibe " + vibe.length + "→" + mVibe.length
+    + " · game " + game.length + "→" + mGame.length);
+  const pruned = await pruneGroups({ news: mNews, vibe: mVibe, game: mGame });
+  save("youtube.json", { generated: NOW, news: pruned.news, vibe: pruned.vibe, game: pruned.game },
+    pruned.news.length + pruned.vibe.length + pruned.game.length);
 }
 
 /* node scripts/collect-youtube.mjs prune — 수집 없이 기존 youtube.json 의 죽은 영상만 정리한다 */
 async function pruneOnly() {
   const old = readExisting();
-  log("[prune] 기존 목록 검사: news " + (old.news || []).length + " · vibe " + (old.vibe || []).length);
-  const pruned = await pruneGroups({ news: old.news || [], vibe: old.vibe || [] });
-  save("youtube.json", { generated: NOW, news: pruned.news, vibe: pruned.vibe }, pruned.news.length + pruned.vibe.length);
+  log("[prune] 기존 목록 검사: news " + (old.news || []).length + " · vibe " + (old.vibe || []).length
+    + " · game " + (old.game || []).length);
+  const pruned = await pruneGroups({ news: old.news || [], vibe: old.vibe || [], game: old.game || [] });
+  save("youtube.json", { generated: NOW, news: pruned.news, vibe: pruned.vibe, game: pruned.game },
+    pruned.news.length + pruned.vibe.length + pruned.game.length);
 }
 
 (process.argv[2] === "prune" ? pruneOnly() : main()).catch((e) => {

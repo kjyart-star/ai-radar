@@ -241,6 +241,7 @@ async function collectNews() {
 
 const BRIEF_CATEGORIES = [
   { name: "AI 영상·VFX",     queries: ["AI 영상 제작", "생성형 AI 영화", "AI VFX", "AI 콘텐츠"] },
+  { name: "AI 게임 제작",    queries: ["AI 게임 개발", "생성형 AI 게임 제작", "AI 게임 엔진", "바이브코딩 게임", "AI game development"], must: /게임|game/i },
   { name: "생성형 AI·모델",   queries: ["생성형 AI", "LLM 모델", "ChatGPT OR Claude OR Gemini"] },
   { name: "AI 스타트업·투자", queries: ["AI 스타트업 투자", "AI 유니콘"] },
   { name: "AI 정책·규제",     queries: ["AI 규제", "AI 기본법"] },
@@ -548,6 +549,7 @@ async function collectBrief() {
           if (m) { title = m[1].trim(); src = m[2].trim(); }
           const key = briefNormTitle(title);
           if (!key) continue;
+          if (cat.must && !cat.must.test(title)) continue;   // 선택 필드: 제목에 must 패턴이 있어야 남김
           cand.push({ title, src, url: it.url, date: it.date, key });
         }
       } catch (e) {
