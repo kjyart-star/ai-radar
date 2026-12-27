@@ -2326,6 +2326,20 @@
   @media (max-width:960px){ .gm-news{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:680px){ .gm-news{ grid-template-columns:1fr; gap:12px; } }
   .gm-chk{ margin:16px 0 0; font-size:13px; line-height:1.6; color:var(--muted-dark); word-break:keep-all; }
+  .gm-rk-tabs{ margin-bottom:16px; }
+  .gm-rk-tabs .chip{ display:inline-flex; align-items:center; gap:8px; }
+  .gm-rk-tabs img{ width:18px; height:18px; border-radius:4px; object-fit:contain; }
+  .gm-rk-l{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(5,auto); grid-auto-flow:column; gap:8px 16px; margin:0; padding:0; list-style:none; }
+  .gm-rk-r{ display:flex; align-items:center; gap:14px; height:100%; padding:10px 14px; border-radius:var(--r-md); background:var(--fill); color:inherit; text-decoration:none; }
+  a.gm-rk-r:hover{ background:var(--fill-2); }
+  .gm-rk-n{ flex:none; width:22px; font-size:17px; font-weight:700; text-align:center; color:var(--muted-dark); }
+  .gm-rk-n.gm-rk-top{ color:var(--radar); }
+  .gm-rk-img{ flex:none; width:120px; height:56px; border-radius:8px; object-fit:cover; }
+  .gm-rk-img[src*="capsule_"]{ object-fit:contain; }  /* 스팀 캡슐은 더 납작해 잘리면 제목이 끊긴다 */
+  .gm-rk-nm{ min-width:0; overflow-wrap:anywhere; word-break:keep-all; }
+  .gm-rk-nm b{ display:block; font-size:15.5px; font-weight:600; line-height:1.4; }
+  .gm-rk-nm i{ display:block; font-size:13px; font-style:normal; color:var(--muted-dark); }
+  @media (max-width:760px){ .gm-rk-l{ grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-auto-flow:row; } .gm-rk-r{ gap:10px; padding:8px 10px; } .gm-rk-img{ width:96px; height:45px; } }
   .gm-pic{ display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:40px; align-items:start; }
   .gm-pic > .cvi-box{ aspect-ratio:16/9; border-radius:var(--r-md); }
   .gm-sts{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
@@ -4519,6 +4533,38 @@ function gmNews(items){
       return row({ dd:gmNewsDate(x.date), title:x.title, url:x.url, meta:[esc(x.source)] });
     }).join("") + "</div>", false) : "");
 }
+/* AI 게임 랭킹 (data/rankings.json 의 게임 보드 셋). 항목이 없는 탭은 숨긴다 */
+var GM_RK = [["steamindie","스팀 인디","steam"],["steamall","스팀 전체","steam"],["game","itch.io","itch"]];
+function gmRankBoards(j){
+  var all = (j && j.boards) || [];
+  return GM_RK.map(function(t){
+    var b = all.filter(function(x){ return x && x.key === t[0] && x.items && x.items.length; })[0];
+    return b ? { board:b, label:t[1], logo:t[2] } : null;
+  }).filter(function(x){ return x; });
+}
+function gmRankRow(it, i){
+  var n = it.rank != null ? it.rank : i + 1, u = ctSafeUrl(it.url), fb = esc(BASE + "assets/covers/game.jpg");
+  var inner = "<span class='gm-rk-n tnum" + (n <= 3 ? " gm-rk-top" : "") + "'>" + esc(n) + "</span>" +
+    "<img class='gm-rk-img' src='" + (esc(ctSafeUrl(it.image)) || fb) + "' data-fb='" + fb + "' alt='' loading='lazy' referrerpolicy='no-referrer' onerror=\"this.onerror=null;this.src=this.getAttribute('data-fb')\">" +
+    "<span class='gm-rk-nm'><b>" + esc(it.name) + "</b><i>" + esc(it.org || "") + "</i></span>";
+  return "<li>" + (u ? "<a class='gm-rk-r' href='" + esc(u) + "' target='_blank' rel='noopener noreferrer'>" + inner + "</a>"
+    : "<span class='gm-rk-r'>" + inner + "</span>") + "</li>";
+}
+function gmRankPanel(t, on){
+  var b = t.board, u = ctSafeUrl(b.sourceUrl);
+  return "<div data-gm-rkp='" + esc(b.key) + "'" + (on ? "" : " hidden") + "><ol class='gm-rk-l'>" + b.items.slice(0, 10).map(gmRankRow).join("") + "</ol>" +
+    "<p class='gm-chk'>출처 " + esc(b.source) + " · 기준일 " + esc(b.asOf) + " · " + esc(b.basis) + "." +
+    (b.source === "Steam" ? " 판매량은 공개되지 않아 순서만 보여 줍니다." : "") +
+    (u ? " <a href='" + esc(u) + "' target='_blank' rel='noopener noreferrer'>출처 보기 ↗</a>" : "") + "</p></div>";
+}
+function gmRank(tabs){
+  return sectionHead("", "AI 게임 랭킹", "만들 때 AI를 썼다고 공개한 게임의 인기 순위입니다. 매일 갱신됩니다.", "") +
+    "<div class='chips gm-rk-tabs'>" + tabs.map(function(t, i){
+      return "<button type='button' class='chip" + (i ? "" : " on") + "' data-gm-rk='" + esc(t.board.key) + "' aria-pressed='" + !i + "'>" +
+        "<img src='" + esc(BASE + "assets/logos/store-" + t.logo + ".png") + "' alt='' onerror=\"this.style.display='none'\">" + esc(t.label) + "</button>";
+    }).join("") + "</div>" +
+    tabs.map(function(t, i){ return gmRankPanel(t, !i); }).join("");
+}
 function gmRepoRow(x){
   var n = Number(x.stars) || 0;
   return row({ dd:n >= 1000 ? Math.round(n / 1000) + "k" : String(n), title:x.name, url:x.url,
@@ -4530,7 +4576,7 @@ function renderGame(){
   setFacts([["—","가이드"],["—","깃허브 저장소"]]);
   C.innerHTML = gmSection("paper", emptyNote("불러오는 중입니다."));
   var wrap = C.firstChild;
-  Promise.all([tlFetch(BASE + "data/game-guide.json"), tlFetch(BASE + "data/game-repos.json"), tlFetch(BASE + "data/game-stories.json"), tlFetch(BASE + "data/game-news.json")]).then(function(r){
+  Promise.all([tlFetch(BASE + "data/game-guide.json"), tlFetch(BASE + "data/game-repos.json"), tlFetch(BASE + "data/game-stories.json"), tlFetch(BASE + "data/game-news.json"), tlFetch(RANK_SNAP)]).then(function(r){
     if (curRoute() !== "game" || !C.contains(wrap)) return;
     var st = r[2], stories = (st && st.items) || [];
     var g = r[0], guides = (g && g.guides) || [], groups = (r[1] && r[1].groups) || [];
@@ -4550,6 +4596,8 @@ function renderGame(){
     var n = 0;
     function cls(){ return (n++ % 2) ? "paper" : "dark"; }
     var news = ((r[3] && r[3].items) || []).filter(function(x){ return x && ctSafeUrl(x.url); });
+    var ranks = gmRankBoards(r[4]);
+    if (ranks.length) html += gmSection(cls(), gmRank(ranks), "rank");
     if (news.length) html += gmSection(cls(), gmNews(news), "news");
     if (stories.length) html +=gmSection(cls(), sectionHead("", esc(st.title), esc(st.summary || ""), "") +
       "<div class='gm-sts'>" + stories.map(gmStory).join("") + "</div>" +
@@ -4572,6 +4620,15 @@ function renderGame(){
       b.onclick = function(){
         var t = C.querySelector("[data-gm-sec='" + b.getAttribute("data-gm-go") + "']");
         if (t) t.scrollIntoView({ behavior:"smooth", block:"start" });
+      };
+    });
+    [].forEach.call(C.querySelectorAll("[data-gm-rk]"), function(b){
+      b.onclick = function(){
+        var k = b.getAttribute("data-gm-rk");
+        [].forEach.call(C.querySelectorAll("[data-gm-rk]"), function(x){
+          x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b));
+        });
+        [].forEach.call(C.querySelectorAll("[data-gm-rkp]"), function(p){ p.hidden = p.getAttribute("data-gm-rkp") !== k; });
       };
     });
     observeReveal();
@@ -5329,8 +5386,8 @@ var TL_TABS = [
     "질문 세 개에 답하면 맞는 도구를 골라 드립니다."],
   ["compare","도구 비교","도구 비교","두세 개를 나란히 비교","feat-compare","도구 비교",
     "도구를 두세 개 골라 가격·무료 조건·한국어 화면을 나란히 봅니다."],
-  ["rank","AI 순위","AI 순위","대화·이미지·영상·오픈소스·AI 게임·쿠키뮤직 TOP 10","feat-rank","AI 순위",
-    "대화·이미지·영상·오픈소스·AI 게임·쿠키뮤직 부문 TOP 10입니다. 출처와 기준일을 함께 적습니다."],
+  ["rank","AI 순위","AI 순위","대화·이미지·영상·오픈소스·AI 게임·스팀·쿠키뮤직 TOP 10","feat-rank","AI 순위",
+    "대화·이미지·영상·오픈소스·AI 게임·스팀·쿠키뮤직 부문 TOP 10입니다. 출처와 기준일을 함께 적습니다."],
   ["recipe","조합 레시피","조합 레시피","목적별로 도구를 엮어 쓰는 법","feat-recipe","조합 레시피",
     "하고 싶은 일을 도구 여러 개로 나눠 끝내는 순서를 모았습니다."]
 ];
@@ -5424,6 +5481,8 @@ function tlScoreFmt(v, unit){
 /* ---- 순위 (홈 · 순위 탭 공용) ---- */
 function tlRankDraw(el, D, limit){
   var boards = ((D.rankings && D.rankings.boards) || []).filter(function(b){ return b && b.items && b.items.length; });
+  /* 홈은 좁아서 「스팀 전체」 탭을 뺀다 */
+  if (el.id === "homeRank") boards = boards.filter(function(b){ return b.key !== "steamall"; });
   if (!boards.length){ el.innerHTML = emptyNote("순위는 준비 중입니다."); return; }
   var cur = boards[0];
   boards.forEach(function(b){ if (b.key === toolsRank) cur = b; });

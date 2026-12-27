@@ -1,11 +1,12 @@
 /* AI 레이더 — AI 순위 보드 수집기 (의존성 없음, Node 20+ 내장 fetch)
  *
- * data/rankings.json 의 보드 6개를 갱신한다.
+ * data/rankings.json 의 보드 8개를 갱신한다.
  *   chat·image·video : LMArena 공개 데이터셋(CC BY 4.0)의 latest 분할, category = overall
  *                      (Hugging Face datasets-server JSON, 키 불필요)
  *   opensource       : GitHub 검색 API — AI 토픽 저장소를 합쳐 스타 순 (GITHUB_TOKEN 은 있으면 사용)
  *   game             : itch.io 「AI Assisted」 태그(제작자가 AI 사용을 표시) 인기 게임 공개 RSS — 점수 없이 순위만
  *   cookiemusic      : 쿠키뮤직 공개 차트 페이지(로그인·키 불필요)에 실린 일간 차트 데이터
+ *   steamindie·all   : 스팀 한국 상점 인기 판매(인디 태그·전체) 중 상점 페이지에서 AI 사용을 공개한 게임 — 점수 없이 순위만
  *
  * 원칙:
  *   - 보드 하나가 실패하거나 8개 미만·비정상 값이면 그 보드는 기존 값을 둔다 (exit 0)
@@ -96,7 +97,8 @@ async function itch(today) {
     const tag = (t) => xmlText(x.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`))?.[1]);
     const url = tag("link");
     /* 제작자는 주소의 하위 도메인이다. */
-    return { name: tag("plainTitle"), org: url.match(/^https:\/\/([a-z0-9_-]+)\.itch\.io\//i)?.[1], url };
+    const image = tag("imageurl") || x.match(/<img[^>]+src="(https:[^"]+)"/)?.[1] || undefined;
+    return { name: tag("plainTitle"), org: url.match(/^https:\/\/([a-z0-9_-]+)\.itch\.io\//i)?.[1], url, image };
   });
   return { asOf: today, items, valid: (s) => s === undefined };
 }
@@ -123,6 +125,81 @@ async function cookiemusic() {
   return { asOf: rows[0].period_date, items, valid: (s) => Number.isInteger(s) && s >= 0 };
 }
 
+/* 스팀: 인기 판매 순서대로 상점 페이지를 읽어 AI 사용을 공개한 게임만 추린다. */
+const STEAM = "https://store.steampowered.com";
+const STEAM_LIST = "filter=topsellers&category1=998&cc=kr&l=korean";
+const STEAM_COOKIE = "birthtime=315532801; lastagecheckage=1-0-1980; mature_content=1; wants_mature_content=1";
+const ADULT = /hentai|nsfw|sexual content|nudity|adult only/i;
+
+/* 429·403 은 다시 두드리지 않고 그 보드를 포기한다. */
+async function steamGet(url, type) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(url, { headers: { "user-agent": UA, cookie: STEAM_COOKIE }, signal: AbortSignal.timeout(15000) });
+      if (!r.ok) throw Object.assign(new Error("HTTP " + r.status), { blocked: r.status === 429 || r.status === 403 });
+      return await r[type]();
+    } catch (e) {
+      if (e.blocked || i >= 1) throw e;
+      await sleep(2000);
+    }
+  }
+}
+
+/* 공개문의 모든 문장이 「AI 를 쓰지 않았다」일 때만 참. */
+const deniesAi = (text) => text.split(/[.!\n]+/).map((s) => s.trim()).filter(Boolean).every((s) =>
+  !/\b(but|except|however|only|other than)\b/i.test(s) &&
+  /\b(no|not|never)\b[^,;]*\b(ai|artificial|generative)\b|\b(ai|artificial)\b[^,;]*\b(not|never)\b[^,;]*\bused\b|\b(do|does|did)(n't| not) use\b/i.test(s));
+
+async function steamApp(id) {
+  const html = await steamGet(`${STEAM}/app/${id}/?l=english&cc=kr`, "text");
+  const clean = (s = "") => xmlText(s.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "")).replace(/[ \t\r]+/g, " ");
+  const ai = clean(html.match(/AI Generated Content Disclosure<\/h2>[\s\S]*?<i>([\s\S]*?)<\/i>/)?.[1]);
+  if (!ai || deniesAi(ai)) return { skip: ai ? "AI 미사용 공개" : "", ai };
+  if (/game_area_(dlc|soundtrack)_bubble/.test(html)) return { skip: "DLC·사운드트랙", ai };
+  const tags = [...html.matchAll(/class="app_tag"[^>]*>([^<]*)</g)].map((m) => clean(m[1]));
+  const mature = clean(html.match(/Mature Content Description<\/h2>[\s\S]*?<i>([\s\S]*?)<\/i>/)?.[1]);
+  const adult = [...tags, mature].join("\n").match(ADULT)?.[0];
+  if (adult) return { skip: `성인물(${adult})`, ai };
+  const devs = html.match(/id="developers_list">([\s\S]*?)<\/div>/)?.[1] || "";
+  const org = [...devs.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].slice(0, 2).map((m) => clean(m[1])).join(", ");
+  return { org, ai };
+}
+
+/* 두 보드가 같은 앱을 한 번만 받는다. */
+const steamApps = new Map();
+
+async function steam(today, query) {
+  const items = [];
+  const seen = new Set();
+  for (let start = 0; start < 300 && items.length < NEW_TOP; start += 100) {
+    const j = await steamGet(`${STEAM}/search/results/?query&start=${start}&count=100&${STEAM_LIST}${query}&infinite=1&ignore_preferences=1`, "json");
+    const rows = [...String(j.results_html).matchAll(/data-ds-appid="(\d+)"[\s\S]*?<img src="([^"]+)"[\s\S]*?class="title">([^<]*)</g)]
+      .map(([, appid, image, title]) => ({ appid: Number(appid), image, name: xmlText(title) }))
+      .filter((x) => !seen.has(x.appid) && seen.add(x.appid) && !/\b(demo|soundtrack)\b|체험판|데모|사운드트랙/i.test(x.name));
+    if (!rows.length) break;
+    for (let i = 0; i < rows.length && items.length < NEW_TOP; i += 6) {
+      const batch = rows.slice(i, i + 6);
+      const apps = await Promise.all(batch.map((x) => {
+        if (!steamApps.has(x.appid)) steamApps.set(x.appid, steamApp(x.appid));
+        return steamApps.get(x.appid);
+      }));
+      apps.forEach((app, k) => {
+        const { appid, image, name } = batch[k];
+        if (items.length >= NEW_TOP) return;
+        if (app.skip) console.log(`[rankings] 스팀 제외: ${name} — ${app.skip}`);
+        else if (app.org) items.push({ name, org: app.org, url: `${STEAM}/app/${appid}/`, image, appid });
+      });
+    }
+  }
+  return { asOf: today, items, valid: (s) => s === undefined };
+}
+
+const steamBoard = (label, what, query) => ({
+  label, source: "Steam", sourceUrl: `${STEAM}/search/?${STEAM_LIST}${query}`,
+  basis: `스팀 한국 상점 인기 판매 순서에서 AI 사용을 공개한 ${what}만 추린 순위`, unit: "",
+  min: 5, collect: (today) => steam(today, query),
+});
+
 /* 새 보드: rankings.json 에 없으면 수집에 성공했을 때만 넣는다. */
 const NEW_BOARDS = {
   game: {
@@ -135,6 +212,8 @@ const NEW_BOARDS = {
     basis: "쿠키뮤직 일간 차트 순위(표시 수치는 재생수)", unit: "회",
     collect: cookiemusic,
   },
+  steamindie: steamBoard("스팀 인디", "인디게임", "&tags=492"),
+  steamall: steamBoard("스팀 전체", "게임", ""),
 };
 
 const data = JSON.parse(readFileSync(FILE, "utf8"));
@@ -143,7 +222,7 @@ let changed = false;
 
 const added = Object.entries(NEW_BOARDS)
   .filter(([key]) => !data.boards.some((b) => b.key === key))
-  .map(([key, { collect, ...meta }]) => ({ key, ...meta, asOf: "", items: [] }));
+  .map(([key, { collect, min, ...meta }]) => ({ key, ...meta, asOf: "", items: [] }));
 
 for (const board of [...data.boards, ...added]) {
   try {
@@ -152,7 +231,7 @@ for (const board of [...data.boards, ...added]) {
     const next = extra ? await extra.collect(today)
       : board.key === "opensource" ? await github(today) : await arena(ARENA[board.key]);
 
-    if (next.items.length < TOP) throw new Error(`항목 ${next.items.length}개`);
+    if (next.items.length < (extra?.min || TOP)) throw new Error(`항목 ${next.items.length}개`);
     if (!next.items.every((it) => it.name && it.org && next.valid(it.score))) throw new Error("이름·회사·점수가 비정상");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(next.asOf) || next.asOf < board.asOf) throw new Error(`기준일이 이상함: ${next.asOf}`);
 
@@ -166,7 +245,7 @@ for (const board of [...data.boards, ...added]) {
 
     const sameItems = JSON.stringify(items) === JSON.stringify(board.items);
     /* GitHub 의 기준일은 수집일이라, 값이 그대로면 날짜만 올리지 않는다. */
-    if (sameItems && (board.key === "opensource" || board.key === "game" || next.asOf === board.asOf)) {
+    if (sameItems && (board.key === "opensource" || board.key === "game" || board.source === "Steam" || next.asOf === board.asOf)) {
       console.log(`[rankings] ${board.key}: 변화 없음`);
       continue;
     }
