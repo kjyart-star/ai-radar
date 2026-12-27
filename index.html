@@ -2228,6 +2228,13 @@
   .fz-c a{ display:block; padding:5px 0; font-size:14.5px; color:var(--muted-dark); transition:color var(--ease); }
   .fz-c a:hover{ color:#fff; }
   .fz-bot{ width:min(var(--max),100%); margin:34px auto 0; padding-top:20px; border-top:1px solid var(--line-dark); }
+  .fz-bot{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:18px 28px; }
+  /* 로고 파일 아래쪽 영문 부제는 너무 작아져 가리고 글자 로고만 보인다 */
+  .fz-logo{ display:block; width:160px; height:14px; overflow:hidden; }
+  .fz-logo img{ display:block; width:160px; height:auto; }
+  .fz-co p{ display:flex; flex-wrap:wrap; gap:2px 16px; margin:14px 0 0; font-size:13.5px; line-height:1.7; color:var(--muted-dark); }
+  .fz-co p.fz-cr{ margin-top:4px; }
+  .fz-co a:hover{ color:#fff; }
   .fz-bot .footer-meta{ font-size:13.5px; line-height:1.9; }
   /* 쿠키플레이 배너 */
   .ad-in{ min-height:190px; padding:34px 40px; border-radius:var(--r-lg); background-position:right center; background-size:cover; background-repeat:no-repeat; }
@@ -2798,7 +2805,11 @@
 <div class="pwa-bar" id="pwaBar"></div>
 <footer>
   <div class="fz" id="footCols"></div>
-  <div class="fz-bot"><div class="footer-meta">
+  <div class="fz-bot"><div class="fz-co">
+      <span class="fz-logo"><img src="/assets/appleseed-logo-transparent.png" alt="APPLESEED" width="160" loading="lazy"></span>
+      <p><span>주식회사 애플시드</span><span>대표 김진용</span><span>사업자등록번호 209-81-55474</span><span>문의 <a href="mailto:kjyart@gmail.com">kjyart@gmail.com</a></span></p>
+      <p class="fz-cr">© 2026 APPLESEED Inc.</p>
+  </div><div class="footer-meta">
       <span id="footStamp">데이터 확인 중</span><br>
       <button type="button" id="refreshBtn">↻ 새로 불러오기</button>
   </div></div>
