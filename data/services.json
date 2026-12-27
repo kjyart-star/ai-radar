@@ -277,6 +277,20 @@
       "image": "assets/covers/svc-dateuleo.jpg"
     },
     {
+      "id": "deskos",
+      "name": "데스크OS",
+      "group": "생산성",
+      "tagline": "내 컴퓨터에서 일하는 AI 비서",
+      "desc": "맡긴 일을 AI 직원 다섯이 나눠 하고, 밖으로 보내기 전에는 멈춰서 묻습니다. 자료와 배운 것은 내 컴퓨터에 남습니다.",
+      "url": "",
+      "platforms": [
+        "맥",
+        "윈도우"
+      ],
+      "badge": "준비 중",
+      "image": "assets/covers/svc-deskos.jpg"
+    },
+    {
       "id": "ai-radar",
       "name": "AI 레이더",
       "group": "정보",
