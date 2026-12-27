@@ -2312,6 +2312,46 @@
   .gm-body p{ margin:0 0 12px; }
   .gm-body ol{ margin:0 0 16px; padding-left:22px; list-style:decimal; }
   .gm-body li{ margin-bottom:6px; }
+  .gm-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:24px; }
+  .gm-card{ display:flex; flex-direction:column; overflow:hidden; padding:0; border:0; border-radius:var(--r-md);
+            background:var(--fill); color:inherit; font:inherit; text-align:left; cursor:pointer; }
+  .gm-card:hover{ background:var(--fill-2); }
+  .gm-card .cvi-box{ display:block; aspect-ratio:16/9; }
+  .gm-card b{ display:block; padding:16px 18px 0; font-size:18px; font-weight:600; line-height:1.4; word-break:keep-all; }
+  .gm-card span.gm-cd{ display:block; padding:6px 18px 18px; font-size:14px; line-height:1.6; color:var(--muted-dark); word-break:keep-all; }
+  .gm-news{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:8px; }
+  .gm-nc{ text-decoration:none; }
+  .gm-card.gm-nc b{ font-size:16px; overflow-wrap:anywhere; }
+  .gm-card.gm-nc span.gm-cd{ padding-top:8px; font-size:13px; }
+  @media (max-width:960px){ .gm-news{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:680px){ .gm-news{ grid-template-columns:1fr; gap:12px; } }
+  .gm-chk{ margin:16px 0 0; font-size:13px; line-height:1.6; color:var(--muted-dark); word-break:keep-all; }
+  .gm-pic{ display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:40px; align-items:start; }
+  .gm-pic > .cvi-box{ aspect-ratio:16/9; border-radius:var(--r-md); }
+  .gm-sts{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .gm-st{ display:flex; flex-direction:column; overflow:hidden; border-radius:var(--r-md); background:var(--fill); }
+  .gm-st .cvi-box{ display:block; aspect-ratio:460/215; }
+  .gm-st-b{ display:flex; flex-direction:column; flex:1; padding:18px 20px 20px; }
+  .gm-st-n{ font-size:22px; font-weight:700; line-height:1.35; word-break:keep-all; }
+  .gm-st h3{ margin:4px 0 0; font-size:16px; font-weight:600; line-height:1.5; }
+  .gm-st h3 span{ font-weight:400; color:var(--muted-dark); }
+  .gm-st p{ margin:10px 0 12px; font-size:14.5px; line-height:1.75; color:var(--muted-dark); word-break:keep-all; }
+  .gm-st-t{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .gm-st-t .tag{ margin:0; }
+  .gm-st .chips{ margin-top:auto; }
+  @media (max-width:760px){ .gm-sts{ grid-template-columns:1fr; } }
+  .gm-lg{ width:28px; height:28px; border-radius:7px; object-fit:contain; display:block; }
+  @media (max-width:960px){
+    .gm-pic{ grid-template-columns:1fr; gap:20px; }
+    .gm-pic > .cvi-box{ order:-1; }
+  }
+  @media (max-width:680px){
+    .gm-cards{ grid-template-columns:1fr; gap:12px; }
+    .gm-card{ display:grid; grid-template-columns:120px minmax(0,1fr); grid-template-rows:auto 1fr; }
+    .gm-card .cvi-box{ grid-row:1 / 3; aspect-ratio:auto; min-height:96px; }
+    .gm-card b{ padding:14px 14px 0; font-size:16px; }
+    .gm-card span.gm-cd{ padding:4px 14px 14px; font-size:13px; }
+  }
   .nav-links a.nav-gi{ display:none; }
   @media (max-width:1024px){
     .nav.menu-open .nav-links a.nav-gi{ display:block; }
@@ -4408,37 +4448,91 @@ function ytFetchSelf(){
 }
 /* ============ AI 게임 (data/game-guide.json · game-repos.json) ============
    두 파일 중 하나가 실패해도 나머지는 그린다(tlFetch 는 실패하면 null). */
+/* 가이드 항목 제목 → 본문 옆 그림(assets/covers/game-*.jpg) · 오른쪽 스토어 로고(assets/logos/store-*.png) */
+var GM_PIC = { "만들 게임의 범위부터 정하기":"scope", "엔진 고르기":"engine", "단계별로 AI를 쓰는 곳":"steps",
+               "AI로 만든 에셋을 쓸 때 확인할 것":"rights", "처음 만드는 사람이 자주 막히는 곳":"stuck" };
+var GM_STORE = [["Steam","steam"],["itch.io","itch"],["Epic Games","epic"],["Google Play","play"],["Apple App Store","appstore"],["스토브인디","stove"]];
+function gmStoreLogo(title){
+  for (var i = 0; i < GM_STORE.length; i++){
+    if (String(title || "").indexOf(GM_STORE[i][0]) === 0)
+      return "<img class='gm-lg' src='" + esc(BASE + "assets/logos/store-" + GM_STORE[i][1] + ".png") + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">";
+  }
+  return "";
+}
+function gmCard(target, cover, title, desc){
+  return "<button type='button' class='gm-card' data-gm-go='" + esc(target) + "'><span class='cvi-box lt'>" + tlCvImg(cover) +
+    "</span><b>" + esc(title) + "</b><span class='gm-cd'>" + esc(desc) + "</span></button>";
+}
 function gmFold(title, count, body, open){
   return "<div data-foldsec" + (open ? "" : " class='collapsed'") + ">" +
     "<button type='button' class='fold-head gm-fold' data-fold aria-expanded='" + !!open + "'>" +
       "<span class='gm-h'>" + esc(title) + "</span>" +
-      "<span class='gm-r'>" + (count ? "<span class='count'>" + esc(count) + "</span>" : "") + "<span class='fold-sign'></span></span>" +
+      "<span class='gm-r'>" + gmStoreLogo(title) + (count ? "<span class='count'>" + esc(count) + "</span>" : "") + "<span class='fold-sign'></span></span>" +
     "</button><div class='fold-body'>" + body + "</div></div>";
 }
-function gmSection(cls, inner){ return "<section class='section " + cls + "'><div class='inner'>" + inner + "</div></section>"; }
+function gmSection(cls, inner, id){ return "<section class='section " + cls + "'" + (id ? " data-gm-sec='" + esc(id) + "'" : "") + "><div class='inner'>" + inner + "</div></section>"; }
 function gmGuideBody(s){
   var links = (s.links || []).map(function(l){
     var u = ctSafeUrl(l.url);
     return u ? "<a class='chip' href='" + esc(u) + "' target='_blank' rel='noopener noreferrer'>" + esc(l.label || u) + " ↗</a>" : "";
   }).join("");
-  return "<div class='gm-body'>" +
+  var body = "<div class='gm-body'>" +
     (s.body || []).map(function(t){ return "<p>" + esc(t) + "</p>"; }).join("") +
     (s.steps && s.steps.length ? "<ol>" + s.steps.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>" : "") +
     (links ? "<div class='chips'>" + links + "</div>" : "") + "</div>";
+  var pic = GM_PIC[s.h];
+  return pic ? "<div class='gm-pic'>" + body + "<div class='cvi-box lt'>" + tlCvImg("game-" + pic) + "</div></div>" : body;
+}
+/* 사례 기사 카드 (data/game-stories.json). 그림은 스팀 상점의 공식 이미지 */
+function gmStory(x){
+  function link(u, label){
+    u = ctSafeUrl(u);
+    return u ? "<a class='chip' href='" + esc(u) + "' target='_blank' rel='noopener noreferrer'>" + esc(label) + " ↗</a>" : "";
+  }
+  return "<article class='gm-st'><span class='cvi-box lt'><img class='cvi' src='" + esc(ctSafeUrl(x.image)) +
+    "' alt='' loading='lazy' onerror=\"this.style.display='none'\"></span><div class='gm-st-b'>" +
+    "<div class='gm-st-n'>" + esc(x.stat) + "</div><h3>" + esc(x.game) + " <span>" + esc(x.who) + "</span></h3>" +
+    "<p>" + esc(x.text) + "</p>" +
+    "<div class='gm-st-t'>" + (x.tags || []).map(function(t){ return "<span class='tag'>" + esc(t) + "</span>"; }).join("") + "</div>" +
+    "<div class='chips'>" + (x.links || []).map(function(l){ return link(l.url, l.label); }).join("") + link(x.store, "스팀 상점") + "</div></div></article>";
+}
+/* AI 게임 뉴스 (data/game-news.json): 앞 6건은 그림 카드, 나머지는 접어 둔 줄 목록 */
+function gmNewsDate(iso){
+  var t = Date.parse(iso);
+  return isNaN(t) ? "" : new Date(t + 324e5).toISOString().slice(5, 10).replace("-", ".");
+}
+function gmNewsCard(x){
+  var fb = esc(BASE + "assets/covers/game.jpg");
+  return "<a class='gm-card gm-nc' href='" + esc(ctSafeUrl(x.url)) + "' target='_blank' rel='noopener noreferrer'><span class='cvi-box lt'>" +
+    "<img class='cvi' src='" + (esc(ctSafeUrl(x.image)) || fb) + "' data-fb='" + fb + "' alt='' loading='lazy' referrerpolicy='no-referrer' onerror=\"this.onerror=null;this.src=this.getAttribute('data-fb')\">" +
+    "</span><b>" + esc(x.title) + "</b><span class='gm-cd'>" + esc(x.source) + " · " + esc(gmNewsDate(x.date)) + "</span></a>";
+}
+function gmNews(items){
+  /* 카드는 최신 12건 안에서 그림 있는 기사를 먼저 고르고, 화면 순서는 최신순 그대로 둔다 */
+  var head = items.slice(0, 12);
+  var pick = head.filter(function(x){ return x.image; }).concat(head.filter(function(x){ return !x.image; })).slice(0, 6);
+  var cards = items.filter(function(x){ return pick.indexOf(x) >= 0; });
+  var rest = items.filter(function(x){ return pick.indexOf(x) < 0; });
+  return sectionHead("", "AI 게임 뉴스", "AI로 만드는 게임과 인디 개발 소식을 매일 모읍니다.", "") +
+    "<div class='gm-news'>" + cards.map(gmNewsCard).join("") + "</div>" +
+    (rest.length ? gmFold("기사 더 보기", rest.length + "개", "<div class='rows'>" + rest.map(function(x){
+      return row({ dd:gmNewsDate(x.date), title:x.title, url:x.url, meta:[esc(x.source)] });
+    }).join("") + "</div>", false) : "");
 }
 function gmRepoRow(x){
   var n = Number(x.stars) || 0;
   return row({ dd:n >= 1000 ? Math.round(n / 1000) + "k" : String(n), title:x.name, url:x.url,
     meta:["★ " + n.toLocaleString("ko-KR"), x.lang ? esc(x.lang) : "", x.updated ? "최근 갱신 " + esc(x.updated) : ""],
-    sum:x.desc });
+    sum:x.descKo || x.desc });
 }
 function renderGame(){
   setKicker(["AI 게임", "제작·출시 정보"]);
   setFacts([["—","가이드"],["—","깃허브 저장소"]]);
   C.innerHTML = gmSection("paper", emptyNote("불러오는 중입니다."));
   var wrap = C.firstChild;
-  Promise.all([tlFetch(BASE + "data/game-guide.json"), tlFetch(BASE + "data/game-repos.json")]).then(function(r){
+  Promise.all([tlFetch(BASE + "data/game-guide.json"), tlFetch(BASE + "data/game-repos.json"), tlFetch(BASE + "data/game-stories.json"), tlFetch(BASE + "data/game-news.json")]).then(function(r){
     if (curRoute() !== "game" || !C.contains(wrap)) return;
+    var st = r[2], stories = (st && st.items) || [];
     var g = r[0], guides = (g && g.guides) || [], groups = (r[1] && r[1].groups) || [];
     var total = 0;
     groups.forEach(function(gr){ total += (gr.items || []).length; });
@@ -4447,14 +4541,23 @@ function renderGame(){
       ["AI 도구 · 게임", tlTabHref("list") + "&cat=" + encodeURIComponent("게임")],
       ["AI 게임 순위", tlTabHref("rank") + "&rk=game"], ["AI 런칭", menuHref("launch")]];
     var html = gmSection("paper",
-      (g && g.checked ? "<p class='note'>확인일 " + esc(g.checked) + " · 비용과 규정은 바뀔 수 있으니 공식 안내를 함께 확인하세요</p>" : "") +
-      "<div class='chips'>" + go.map(function(x){ return "<a class='chip' href='" + esc(x[1]) + "'>" + esc(x[0]) + " →</a>"; }).join("") + "</div>");
+      "<div class='gm-cards'>" +
+        (guides.length ? gmCard("solo-dev", "game-make", "게임 만들기", "범위와 엔진 정하기, AI를 쓰는 단계, 자주 막히는 곳") +
+          gmCard("publishing", "game-publish", "게임 출시하기", "스토어별 준비물, 비용, 순서와 한국 등급분류") : "") +
+        (total ? gmCard("repos", "game-repos", "깃허브 저장소", "AI 제작 도구, 게임 엔진, 배우는 자료 " + total + "개") : "") + "</div>" +
+      "<div class='chips'>" + go.map(function(x){ return "<a class='chip' href='" + esc(x[1]) + "'>" + esc(x[0]) + " →</a>"; }).join("") + "</div>" +
+      (g && g.checked ? "<p class='gm-chk'>확인일 " + esc(g.checked) + " · 비용과 규정은 바뀔 수 있으니 공식 안내를 함께 확인하세요</p>" : ""));
     var n = 0;
     function cls(){ return (n++ % 2) ? "paper" : "dark"; }
+    var news = ((r[3] && r[3].items) || []).filter(function(x){ return x && ctSafeUrl(x.url); });
+    if (news.length) html += gmSection(cls(), gmNews(news), "news");
+    if (stories.length) html +=gmSection(cls(), sectionHead("", esc(st.title), esc(st.summary || ""), "") +
+      "<div class='gm-sts'>" + stories.map(gmStory).join("") + "</div>" +
+      (st.note ? "<p class='gm-chk'>" + esc(st.note) + (ctSafeUrl(st.noteUrl) ? " <a href='" + esc(ctSafeUrl(st.noteUrl)) + "' target='_blank' rel='noopener noreferrer'>기사 보기 ↗</a>" : "") + "</p>" : ""), "stories");
     if (!guides.length) html += gmSection(cls(), emptyNote("제작 가이드를 불러오지 못했습니다."));
     guides.forEach(function(x){
       html += gmSection(cls(), sectionHead("", esc(x.title), esc(x.summary || ""), "") +
-        (x.sections || []).map(function(s){ return gmFold(s.h, "", gmGuideBody(s)); }).join(""));
+        (x.sections || []).map(function(s, i){ return gmFold(s.h, "", gmGuideBody(s), i === 0); }).join(""), x.id);
     });
     html += gmSection(cls(), groups.length
       ? sectionHead("", "깃허브<br>게임 제작 저장소", "AI 제작 도구, 게임 엔진, 배우는 자료를 별 수와 함께 모았습니다.", "") +
@@ -4462,9 +4565,15 @@ function renderGame(){
           var items = gr.items || [];
           return gmFold(gr.name, items.length + "개", "<div class='rows'>" + items.map(gmRepoRow).join("") + "</div>", i === 0);
         }).join("")
-      : emptyNote("깃허브 저장소 목록을 불러오지 못했습니다."));
+      : emptyNote("깃허브 저장소 목록을 불러오지 못했습니다."), "repos");
     C.innerHTML = html;
     bindFold(C);
+    [].forEach.call(C.querySelectorAll("[data-gm-go]"), function(b){
+      b.onclick = function(){
+        var t = C.querySelector("[data-gm-sec='" + b.getAttribute("data-gm-go") + "']");
+        if (t) t.scrollIntoView({ behavior:"smooth", block:"start" });
+      };
+    });
     observeReveal();
   });
 }

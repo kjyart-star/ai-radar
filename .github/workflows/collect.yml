@@ -57,6 +57,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/collect-game-repos.mjs
 
+      - name: AI 게임 뉴스 수집
+        continue-on-error: true
+        run: node scripts/collect-game-news.mjs
+
       # 작품소개 메뉴가 사이트에서 빠져(2026-12-23) 영상 메타 수집(collect-meta.mjs)은 돌리지 않는다.
 
       - name: Playwright 설치

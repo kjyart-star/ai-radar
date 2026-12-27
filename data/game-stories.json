@@ -1,0 +1,59 @@
+{
+  "checked": "2026-12-27",
+  "title": "스팀으로 간 국내 개발자들",
+  "summary": "혼자 또는 작은 팀으로 스팀에 도전한 국내 개발자의 기사를 모았습니다.",
+  "note": "매출은 수수료와 세금을 빼기 전 금액이고, 판매량과 함께 개발사 발표나 보도를 따른 값입니다. 크게 성공한 경우만 모은 것이라 평균이 아닙니다. 게임동아 기사에 따르면 지난해 스팀 신작 2만여 개 가운데 8,000개 넘게는 리뷰가 10개도 되지 않았습니다.",
+  "noteUrl": "https://game.donga.com/120953/",
+  "items": [
+    {
+      "game": "슬롯바운드",
+      "who": "김민 · 옵티마 아치",
+      "stat": "일주일 매출 약 18억 원",
+      "tags": ["1인 개발", "AI 코딩", "직접 출시"],
+      "text": "게임을 만들어 본 적 없던 28세 개발자가 1년 동안 혼자 만든 첫 게임입니다. 출시 48시간 만에 매출 4억 7,000만 원, 일주일 만에 20만 장을 넘겼습니다. 코드는 거의 전부 AI가 썼고, 개발비는 월 3만 원 정도인 AI 계정 두 개와 에셋 구매비, 스팀 등록비가 대부분이었습니다.",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4459590/560f439f789caa08634fbf9ff462c73bf06fbf41/header.jpg",
+      "store": "https://store.steampowered.com/app/4459590/",
+      "links": [
+        { "label": "인벤 인터뷰 (11.24)", "url": "https://www.inven.co.kr/webzine/news/?news=323777" },
+        { "label": "조선일보 (12.02)", "url": "https://m.news.nate.com/view/20261202n00472" }
+      ]
+    },
+    {
+      "game": "포지택스",
+      "who": "김정유 · 그레이브야드 데브",
+      "stat": "약 3개월에 70만 장",
+      "tags": ["1인 개발", "대학생", "직접 출시"],
+      "text": "대학생이 학교를 다니며 혼자 만든 첫 스팀 출시작입니다. 붙잡힌 대장장이가 검을 만들어 세금을 내는 게임으로, 9월 30일 출시 뒤 16차례 업데이트했습니다. 2027년에는 콘솔로도 나옵니다.",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5245810/f7f624422d8033d03706758d5f03fe197b48257c/header.jpg",
+      "store": "https://store.steampowered.com/app/5245810/",
+      "links": [
+        { "label": "지디넷코리아 (12.23)", "url": "https://zdnet.co.kr/view/?no=20261223164617" },
+        { "label": "인디게임닷컴 (12.23)", "url": "https://indiegame.com/archives/43517" }
+      ]
+    },
+    {
+      "game": "셰이프 오브 드림즈",
+      "who": "리자드 스무디 · 네오위즈 퍼블리싱",
+      "stat": "2주에 50만 장",
+      "tags": ["인디 팀", "퍼블리셔와 출시"],
+      "text": "인디 개발팀이 만들고 네오위즈가 퍼블리싱한 게임입니다. 2025년 9월 11일 출시 뒤 2주 만에 50만 장, 석 달 반 만에 100만 장을 넘겼습니다. 퍼블리셔와 함께 낸 경우로 참고할 만합니다.",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2444750/cb79c21477092b71ba4f8558bbcead5f6b234837/header_alt_assets_5.jpg",
+      "store": "https://store.steampowered.com/app/2444750/",
+      "links": [
+        { "label": "게임동아 (2026.01.06)", "url": "https://game.donga.com/120953/" }
+      ]
+    },
+    {
+      "game": "스틸 메이든",
+      "who": "조기철 · 30년 경력 아트 디렉터",
+      "stat": "2027년 1분기 출시 예정",
+      "tags": ["1인 개발", "AI 제작", "출시 전"],
+      "text": "쉰이 넘어 1인 개발을 시작한 아트 디렉터의 인터뷰입니다. 버튼 두 개로 싸우는 액션 게임이고, 기획부터 애니메이션과 소리까지 AI를 어떻게 썼는지 이야기합니다.",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4827950/17749543c5a99c245b389432d75af2392fae1083/header.jpg",
+      "store": "https://store.steampowered.com/app/4827950/",
+      "links": [
+        { "label": "게임메카 인터뷰 (12.26)", "url": "https://gamemeca.com/view.php?gid=1786341" }
+      ]
+    }
+  ]
+}

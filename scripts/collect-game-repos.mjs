@@ -61,6 +61,67 @@ const GROUPS = [
   },
 ];
 
+/* ---------- 제외 · 한국어 설명 ---------- */
+
+/* 검색에는 걸리지만 게임 만들기와 관계없는 저장소 */
+const EXCLUDE = new Set([
+  "Zaneris/passenger",                  /* C#·.NET 범용 IDE */
+  "NPC-Worldwide/npcpy",                /* 범용 LLM·NLP 연구 라이브러리 */
+  "mhxion/awesome-discord-communities", /* 프로그래머용 디스코드 모음 */
+  "juliettef/IconFontCppHeaders",       /* 아이콘 글꼴 헤더 */
+  "gmh5225/awesome-game-security",      /* 게임 보안·해킹 자료 */
+  "JoseDeFreitas/awesome-youtubers",    /* 기술 전반 유튜버 모음 */
+  "horizon-rust/horizon",               /* 마인크래프트를 다시 구현한 게임 — 제작 도구가 아님 */
+]);
+
+/* full_name → 한국어 한 줄 설명. 없는 저장소는 descKo 없이 그대로 나간다 */
+const DESC_KO = {
+  "CoplayDev/unity-mcp": "AI에게 Unity 편집기를 맡기는 MCP 연결 도구",
+  "HKUDS/Game-Anything": "배우고 싶은 내용을 AI로 게임으로 만드는 학습 플랫폼",
+  "nexu-io/opengame": "AI 코딩 에이전트로 게임을 만들고 고치는 도구",
+  "EL4CTEO/blender-skills": "AI 코딩 도구에 Blender 작업법을 알려주는 스킬 모음",
+  "Coding-Solo/godot-mcp": "AI가 Godot를 열고 실행·오류 확인하는 MCP 서버",
+  "scenario-labs/skills": "AI로 게임용 이미지·영상·소리·3D를 만드는 스킬 모음",
+  "IvanMurzak/Unity-MCP": "AI가 Unity에서 장면·코드를 고치고 테스트하는 도구",
+  "hi-godot/godot-ai": "Godot 엔진에 AI를 연결하는 MCP 서버와 도구",
+  "killop/anything_about_game": "게임 개발 자료를 폭넓게 모은 목록 (중국어 안내 포함)",
+  "4thfever/cultivation-world-simulator": "AI 캐릭터들이 살아가는 선협(수련 판타지) 세계 시뮬레이션 게임",
+  "CoderGamester/mcp-unity": "AI 코딩 도구와 Unity 편집기를 잇는 MCP 플러그인",
+  "undreamai/LLMUnity": "Unity에서 AI와 대화하는 게임 캐릭터를 만드는 패키지",
+  "Yuan-ManX/ai-game-devtools": "게임 제작에 쓰는 AI 도구를 분야별로 모은 목록",
+  "gdquest-demos/godot-2d-space-game": "Godot로 만든 2D 우주 탐험·채굴 게임 예제",
+  "genex-games/genex-desktop": "AI 에이전트가 게임을 만들고 시험하는 데스크톱 앱",
+  "godotengine/godot": "2D·3D 게임을 만드는 대표 무료 오픈소스 엔진",
+  "ocornut/imgui": "게임 개발 도구 화면을 만들 때 쓰는 C++ UI 라이브러리",
+  "bevyengine/bevy": "Rust로 만든 단순한 구조의 무료 게임 엔진",
+  "pixijs/pixijs": "웹에서 빠르게 돌아가는 2D 그래픽·게임 엔진",
+  "raysan5/raylib": "코드로 게임을 배우고 만들기 쉬운 C 라이브러리",
+  "4ian/GDevelop": "코딩 없이 2D·3D 게임을 만드는 오픈소스 도구",
+  "BabylonJS/Babylon.js": "웹 브라우저용 3D 게임·그래픽 엔진",
+  "libgdx/libgdx": "PC·모바일·웹 게임을 만드는 Java 프레임워크",
+  "cocos2d/cocos2d-x": "여러 기기용 2D 게임을 만드는 C++ 프레임워크",
+  "kitao/pyxel": "Python으로 옛날 감성 도트 게임을 만드는 엔진",
+  "ellisonleao/magictools": "게임 제작에 쓸 도구와 자료를 모은 목록",
+  "OpenRA/OpenRA": "고전 실시간 전략 게임을 되살리는 오픈소스 엔진",
+  "aframevr/aframe": "브라우저에서 VR·AR 경험을 만드는 웹 프레임워크",
+  "playcanvas/engine": "웹에서 2D·3D 게임을 만드는 오픈소스 그래픽 엔진",
+  "MonoGame/MonoGame": "C#으로 PC·콘솔·모바일 게임을 만드는 프레임워크",
+  "gamedev-skills/awesome-gamedev-agent-skills": "AI 코딩 도구용 게임 개발 스킬 모음",
+  "Calinou/awesome-godot": "Godot용 무료 플러그인·스크립트·예제 목록",
+  "love2d/love": "Lua로 2D 게임을 만드는 무료 프레임워크",
+  "agmmnn/awesome-blender": "Blender 애드온·3D 에셋·강좌를 모은 목록",
+  "love2d-community/awesome-love2d": "LÖVE 프레임워크용 라이브러리·자료 목록",
+  "gbdev/awesome-gbdev": "게임보이 게임을 만드는 도구와 문서 목록",
+  "dawdle-deer/awesome-learn-gamedev": "게임 개발을 배울 수 있는 학습 자료 모음",
+  "Calinou/awesome-gamedev": "무료 소프트웨어·에셋 위주의 게임 제작 자료 목록",
+  "pico-8/awesome-PICO-8": "작은 게임을 만드는 PICO-8 강좌·도구 목록",
+  "eug/awesome-opengl": "OpenGL 그래픽 라이브러리와 학습 자료 목록",
+  "StefanoCecere/awesome-opensource-unity": "Unity용 오픈소스 패키지를 모은 목록",
+  "stevinz/awesome-game-engine-dev": "게임 엔진을 직접 만들 때 보는 자료 목록",
+  "flame-engine/awesome-flame": "Flutter 게임 엔진 Flame의 게임·자료 목록",
+  "OTFCG/Awesome-Game-Analysis": "게임 속 기술을 분석한 자료 모음",
+};
+
 /* ---------- 공통 ---------- */
 
 async function searchOnce(q) {
@@ -88,15 +149,17 @@ function clip(s, n) {
   return t.length > n ? t.slice(0, n) + "…" : t;
 }
 
-/* GitHub 저장소 하나를 우리 모양으로. 보관·포크·2년 넘게 안 움직인 것은 null */
+/* GitHub 저장소 하나를 우리 모양으로. 보관·포크·2년 넘게 안 움직인 것·제외 목록은 null */
 function toItem(r) {
-  if (!r || r.archived || r.fork) return null;
+  if (!r || r.archived || r.fork || EXCLUDE.has(r.full_name)) return null;
   const pushed = Date.parse(r.pushed_at || "");
   if (isNaN(pushed) || Date.now() - pushed > TWO_YEARS) return null;
+  const ko = DESC_KO[r.full_name];
   return {
     name: r.full_name,
     url: r.html_url,
     desc: clip(r.description, 160),
+    ...(ko ? { descKo: ko } : {}),
     stars: r.stargazers_count || 0,
     lang: r.language || "",
     topics: (r.topics || []).slice(0, 5),
