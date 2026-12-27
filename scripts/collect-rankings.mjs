@@ -121,6 +121,7 @@ async function cookiemusic() {
     org: x.track?.album?.artist?.name,
     score: x.play_count,
     url: `https://cookieplay.app/music/tracks/${x.track_id}`,
+    image: x.track?.album?.cover_url || undefined,
   }));
   return { asOf: rows[0].period_date, items, valid: (s) => Number.isInteger(s) && s >= 0 };
 }

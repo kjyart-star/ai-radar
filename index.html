@@ -1786,6 +1786,11 @@
   .rk-l{ list-style:none; margin:14px 0 0; padding:0; display:grid; gap:6px; }
   .rk-r{ display:grid; grid-template-columns:38px 32px minmax(0,1fr) auto; gap:12px; align-items:center;
          padding:9px 14px 9px 10px; border-radius:var(--r-sm); background:var(--fill); }
+  .rk-wd .rk-r{ grid-template-columns:38px 88px minmax(0,1fr) auto; }
+  .rk-sq .rk-r{ grid-template-columns:38px 40px minmax(0,1fr) auto; }
+  .rk-p{ width:40px; height:40px; border-radius:6px; background:rgba(255,255,255,.08); }
+  .rk-wd .rk-p{ width:88px; height:36px; }
+  .rk-p img{ padding:0; object-fit:cover; }
   .rk-r.first{ background:rgba(182,255,63,.1); }
   .rk-n{ text-align:center; font-size:15px; font-weight:600; color:var(--muted-dark); }
   .rk-r.first .rk-n{ background:var(--radar); color:#16200a; border-radius:999px; padding:3px 0; font-size:13px; }
@@ -2113,6 +2118,9 @@
     .rc{ grid-template-columns:1fr; }
     .rc-th{ aspect-ratio:16/9; }
     .rk-r{ grid-template-columns:34px 28px minmax(0,1fr) auto; gap:9px; }
+    .rk-wd .rk-r{ grid-template-columns:34px 76px minmax(0,1fr) auto; }
+    .rk-sq .rk-r{ grid-template-columns:34px 40px minmax(0,1fr) auto; }
+    .rk-wd .rk-p{ width:76px; height:31px; }
     .tl-hero{ min-height:110px; border-radius:var(--r-lg); }
     .tl-hero-t{ padding:18px 20px; }
     .tl-find{ padding:20px 18px; }
@@ -5478,6 +5486,13 @@ function tlScoreFmt(v, unit){
   if (unit === "점") return n.toLocaleString("en-US", { minimumFractionDigits:1, maximumFractionDigits:1 });
   return Math.round(n).toLocaleString("en-US");
 }
+/* 순위 줄 그림: 항목에 image 가 있으면 썸네일(게임은 가로형, 앨범은 정사각), 없으면 회사 로고 */
+function tlRankPic(it){
+  var u = tlHttps(it.image);
+  if (!u) return tlOrgLogo(it.org, 28);
+  return "<span class='lg rk-p' data-i='" + esc(String(it.name || "?").charAt(0).toUpperCase()) + "'><img src='" + esc(u) +
+    "' alt='' loading='lazy' onerror=\"var p=this.parentNode;p.className+=' lg-x';p.textContent=p.getAttribute('data-i')\"></span>";
+}
 /* ---- 순위 (홈 · 순위 탭 공용) ---- */
 function tlRankDraw(el, D, limit){
   var boards = ((D.rankings && D.rankings.boards) || []).filter(function(b){ return b && b.items && b.items.length; });
@@ -5493,14 +5508,14 @@ function tlRankDraw(el, D, limit){
   var rows = cur.items.slice(0, limit || 8).map(function(it, i){
     var n = it.rank != null ? it.rank : i + 1;
     return "<li class='rk-r" + (i === 0 ? " first" : "") + "'><span class='rk-n tnum'>" + (i === 0 ? "1위" : esc(n)) + "</span>" +
-      tlOrgLogo(it.org, 28) +
+      tlRankPic(it) +
       "<span class='rk-nm'><b>" + tlLink(it.url, it.name || "", "") + "</b>" + (tlEmpty(it.org) ? "" : "<i>" + esc(it.org) + "</i>") + "</span>" +
       "<span class='rk-sc tnum'>" + (tlEmpty(it.score) ? "" : esc(tlScoreFmt(it.score, cur.unit)) + (tlEmpty(cur.unit) ? "" : " <small>" + esc(cur.unit) + "</small>")) + "</span></li>";
   }).join("");
   var src = "<p class='rk-src'>출처 " + tlLink(cur.sourceUrl, cur.source || "출처", "") + (tlEmpty(cur.asOf) ? "" : " · " + esc(cur.asOf) + " 기준") +
     (tlEmpty(cur.basis) ? "" : "<br>" + esc(cur.basis)) +
     (cur.unit === "점" ? "<br>점수가 높을수록 선호도가 높아요." : "") + "</p>";
-  el.innerHTML = "<div class='fx'>" + tabs + "<ol class='rk-l'>" + rows + "</ol>" + src + "</div>";
+  el.innerHTML = "<div class='fx'>" + tabs + "<ol class='rk-l" + (cur.items[0].image ? (cur.key === "cookiemusic" ? " rk-sq" : " rk-wd") : "") + "'>" + rows + "</ol>" + src + "</div>";
   el.querySelectorAll("[data-rk]").forEach(function(b){
     b.onclick = function(){ toolsRank = b.getAttribute("data-rk"); tlRankDraw(el, D, limit); };
   });
