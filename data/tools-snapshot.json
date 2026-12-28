@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "tools": {
     "cookiedream": {
       "name": "쿠키드림",
@@ -967,6 +967,78 @@
       "priceMonthly": null,
       "freeStart": true,
       "freeNote": "공개 모델, 연 매출 $1M 미만은 무료",
+      "koreanUI": null
+    },
+    "rosebud": {
+      "name": "Rosebud AI",
+      "price": "월 $15 (Indie Dev)",
+      "priceMonthly": 15,
+      "freeStart": true,
+      "freeNote": "카드 등록 없이 시작, 주 10,000 크레딧(주간 충전은 일부 지역)",
+      "koreanUI": true
+    },
+    "gdevelop": {
+      "name": "GDevelop",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": true,
+      "freeNote": "무료 요금제: 클라우드 프로젝트 3개, AI 크레딧 월 40",
+      "koreanUI": null
+    },
+    "unity-ai": {
+      "name": "Unity AI",
+      "price": "월 $10 (Personal)",
+      "priceMonthly": 10,
+      "freeStart": true,
+      "freeNote": "Personal 사용자는 무료 체험 후 유료 전환(CLI·MCP 서버·플러그인은 무료), Pro 이상 구독에는 포함",
+      "koreanUI": null
+    },
+    "roblox-assistant": {
+      "name": "Roblox Assistant",
+      "price": null,
+      "priceMonthly": null,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "ludo-ai": {
+      "name": "Ludo.ai",
+      "price": "월 $15 (Indie, 연간 결제)",
+      "priceMonthly": 15,
+      "freeStart": true,
+      "freeNote": "카드 등록 없이 30 크레딧, 스프라이트 시트에 워터마크",
+      "koreanUI": null
+    },
+    "scenario": {
+      "name": "Scenario",
+      "price": "월 $15 (Starter)",
+      "priceMonthly": 15,
+      "freeStart": true,
+      "freeNote": "하루 50 크레딧, 가입 시 카드 등록 필요, 결과물은 개인·평가 용도만",
+      "koreanUI": null
+    },
+    "layer-ai": {
+      "name": "Layer",
+      "price": "월 $30 (Starter)",
+      "priceMonthly": 30,
+      "freeStart": null,
+      "freeNote": null,
+      "koreanUI": null
+    },
+    "meshy": {
+      "name": "Meshy",
+      "price": "월 ₩28,869 (Pro)",
+      "priceMonthly": 28869,
+      "freeStart": true,
+      "freeNote": "월 100 크레딧, 결과물은 CC BY 4.0(출처 표시 조건)",
+      "koreanUI": null
+    },
+    "inworld": {
+      "name": "Inworld",
+      "price": "월 $25 (Creator)",
+      "priceMonthly": 25,
+      "freeStart": true,
+      "freeNote": "무료(On-Demand) 등급: TTS 최대 70분, 커스텀 목소리 5개",
       "koreanUI": null
     }
   }

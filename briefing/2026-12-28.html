@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 업계 브리핑 2026-12-28</title>
+<meta name="description" content="2026-12-28 생성형 AI·바이브코딩·AI VFX 업계 소식 정리. Gemini를 위한 전용 암호 분석 보호 장치 - Google DeepMind / 이제 AI Gateway에서 베타 버전으로 배치 처리를 사용할 수 있습니다 - Vercel / Hebbia는 GPT-6.3을 사용…">
+<link rel="canonical" href="https://ai-radar.kr/briefing/2026-12-28.html">
+<meta property="og:title" content="AI 업계 브리핑 2026-12-28">
+<meta property="og:description" content="2026-12-28 생성형 AI·바이브코딩·AI VFX 업계 소식 정리. Gemini를 위한 전용 암호 분석 보호 장치 - Google DeepMind / 이제 AI Gateway에서 베타 버전으로 배치 처리를 사용할 수 있습니다 - Vercel / Hebbia는 GPT-6.3을 사용…">
+<meta property="og:url" content="https://ai-radar.kr/briefing/2026-12-28.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI 레이더">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ai-radar.kr/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-radar.kr/assets/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="AI 레이더 — 주간 브리핑" href="https://ai-radar.kr/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="AI 레이더 — 마감 임박" href="https://ai-radar.kr/feed-deadlines.xml">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9FBZV3FKFK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9FBZV3FKFK')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{color-scheme:dark;--bg:#1a1a1a;--fg:#fff;--muted:#979797;--line:rgba(255,255,255,.08);--link:#fff;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);--radar:#b6ff3f;--warn-bg:rgba(255,143,120,.1);--warn-fg:#ff8f78;--warn-line:rgba(255,143,120,.35)}
+*{box-sizing:border-box}
+body{margin:0;padding:0 1.25rem 4rem;background:var(--bg);color:var(--fg);line-height:1.7;
+font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:16px;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+main,.sh-in,.sf-in{max-width:52rem;margin:0 auto}
+main{padding-top:1.6rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .5rem;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:2.2rem 0 .6rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+h3{font-size:1rem;margin:1.4rem 0 .3rem}
+p{margin:.7rem 0}
+a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--radar)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lede{color:var(--muted);margin:0 0 1.6rem}
+.sh{padding:1rem 0;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.sh-in{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+.sh .brand{font-weight:800;font-size:1.05rem;text-decoration:none;margin-right:.4rem;letter-spacing:-.01em}
+.sh .brand i{font-style:normal;color:var(--radar)}
+.sh nav{display:flex;flex-wrap:wrap;gap:.35rem}
+.sh nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 .85rem;border-radius:999px;background:var(--card);
+color:#d8d8d8;text-decoration:none;font-size:.88rem}
+.sh nav a:hover{background:var(--card2);color:#fff}
+.sh nav a.on{color:var(--radar)}
+.sf{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+.sf a{color:var(--muted);margin-right:1rem}
+.sf p{margin:.5rem 0}
+dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.45rem 1rem;margin:1.4rem 0;padding:1rem 1.1rem;
+background:var(--card);border:1px solid var(--line);border-radius:16px}
+dt{color:var(--muted);font-size:.9rem}
+dd{margin:0}
+ul,ol{margin:.6rem 0;padding-left:1.2rem}
+li{margin:.5rem 0}
+.src{color:var(--muted);font-size:.88rem}
+.closed{margin:0 0 1.2rem;padding:.85rem 1rem;border:1px solid var(--warn-line);border-radius:14px;
+background:var(--warn-bg);color:var(--warn-fg);line-height:1.6}
+.closed a{color:var(--warn-fg);font-weight:600}
+.go{display:inline-flex;align-items:center;max-width:100%;min-height:44px;margin:.4rem .5rem .4rem 0;padding:.55rem 1.3rem;
+border:1px solid #fff;border-radius:999px;background:#fff;color:#1a1a1a;text-decoration:none;font-weight:700}
+.go:hover{background:#e9e9e9}
+.go.sec{background:transparent;border-color:rgba(255,255,255,.28);color:#fff;font-weight:600}
+.go.sec:hover{background:var(--card2)}
+.nx-top h2{margin-top:1.2rem}
+.nx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.9rem 0}
+.nx-card{display:block;min-width:0;max-width:100%;padding:.8rem .9rem;border:1px solid var(--line);
+border-radius:16px;background:var(--card);text-decoration:none}
+.nx-card b{display:block;font-size:.92rem;line-height:1.45}
+.nx-card .dd{display:inline-block;margin-top:.45rem;padding:0 .5rem;border-radius:999px;
+background:rgba(182,255,63,.14);color:var(--radar);font-size:.8rem;font-weight:700}
+.nx-card .mt{display:block;margin-top:.25rem;color:var(--muted);font-size:.8rem}
+nav.back{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
+nav.back a{margin-right:1rem}
+.crumb{font-size:.84rem;color:var(--muted);margin:0 0 1rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:#fff}
+.th{display:flex;align-items:center;gap:1rem;margin:0 0 .6rem}
+.th h1{margin:0}
+.lg{width:56px;height:56px;border-radius:14px;background:#fff;object-fit:contain;flex:none}
+.lg.sm{width:36px;height:36px;border-radius:10px}
+.lg.ph{display:inline-flex;align-items:center;justify-content:center;background:var(--card2);color:#fff;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 1rem;padding:0;list-style:none}
+.chips li{margin:0;padding:.1rem .7rem;border-radius:999px;background:var(--card2);font-size:.82rem;color:#e6e6e6}
+.chips li.own{background:rgba(182,255,63,.16);color:var(--radar)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0;padding:0;list-style:none}
+.cards li{margin:0}
+.card{display:flex;gap:.8rem;height:100%;min-width:0;padding:.85rem .95rem;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none}
+.card:hover{background:var(--card2)}
+.card b{display:block;line-height:1.4}
+.card .ds{display:block;color:#cfcfcf;font-size:.88rem;line-height:1.5;margin-top:.15rem}
+.card .mt{display:block;color:var(--muted);font-size:.8rem;margin-top:.3rem;line-height:1.5}
+.tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.9rem}
+th,td{padding:.6rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:.82rem;background:var(--card);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap}
+td:first-child{min-width:9rem}
+.tn{display:inline-flex;align-items:center;gap:.5rem}
+.note{padding:.8rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:#cfcfcf;font-size:.9rem}
+.ways{list-style:none;padding:0}
+.ways li{padding:.7rem .95rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+@media (max-width:640px){.nx-grid,.cards{grid-template-columns:1fr}h1{font-size:1.45rem}}
+@media (max-width:420px){dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:.5rem}.lg{width:44px;height:44px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"AI 업계 브리핑 2026-12-28","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"AI 레이더"},"publisher":{"@type":"Organization","name":"AI 레이더"},"url":"https://ai-radar.kr/briefing/2026-12-28.html","description":"2026-12-28 생성형 AI·바이브코딩·AI VFX 업계 소식 정리. Gemini를 위한 전용 암호 분석 보호 장치 - Google DeepMind / 이제 AI Gateway에서 베타 버전으로 배치 처리를 사용할 수 있습니다 - Vercel / Hebbia는 GPT-6.3을 사용…"}</script>
+</head>
+<body>
+<header class="sh"><div class="sh-in"><a class="brand" href="https://ai-radar.kr/">AI <i>레이더</i></a><nav aria-label="주요 메뉴"><a href="https://ai-radar.kr/contests/">공모전</a><a href="https://ai-radar.kr/festivals/">영화제</a><a href="https://ai-radar.kr/funding/">지원사업</a><a href="https://ai-radar.kr/tools/">AI 도구</a><a href="https://ai-radar.kr/ranking/">순위</a><a href="https://ai-radar.kr/recipes/">레시피</a><a href="https://ai-radar.kr/subscriptions/">구독료 계산기</a><a href="https://ai-radar.kr/briefing/" class="on">브리핑</a><a href="https://ai-radar.kr/#board">커뮤니티</a></nav></div></header>
+<main>
+<h1>AI 업계 브리핑 2026-12-28</h1>
+<p class="lede">생성형 AI·바이브코딩·AI VFX 업계에서 그날 나온 소식을 한 자리에 모았습니다.</p>
+<h2>AI 공식 발표</h2>
+<ul>
+<li><strong>Gemini를 위한 전용 암호 분석 보호 장치 - Google DeepMind</strong><br><a class="src" href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>이제 AI Gateway에서 베타 버전으로 배치 처리를 사용할 수 있습니다 - Vercel</strong><br><a class="src" href="https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>Hebbia는 GPT-6.3을 사용하여 40% 적은 단계로 올바른 답변을 얻습니다 - OpenAI</strong><br><a class="src" href="https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>Daybreak에 GPT‑6.2 사이버 및 사이버 크리티컬 모델을 소개합니다 - OpenAI</strong><br><a class="src" href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>Claude Opus 5.6 및 Claude Sonnet 5.6이 이제 AI Gateway에서 제공됩니다 - Vercel</strong><br><a class="src" href="https://vercel.com/changelog/claude-opus-5-6-and-claude-sonnet-5-6-now-available-on-ai-gateway" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>2026년 예술가들이 우리에게 가르쳐준 창작 도구에 대한 내용 - Google AI</strong><br><a class="src" href="https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>비정형 데이터 익명화 프레임워크 - Meta Engineering</strong><br><a class="src" href="https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI와 업무에 대한 5가지 우려 사항 및 지금까지의 증거가 보여주는 것 - Microsoft</strong><br><a class="src" href="https://microsoft.github.io/nfw-reader/posts/five-concerns-ai-work" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>개발자·국내 소식</h2>
+<ul>
+<li><strong>구글도 &#39;제미나이&#39;의 암호 해독 연구 제한...인터넷 보안 위협 대응 - AI타임스</strong><br><a class="src" href="https://www.aitimes.com/news/articleView.html?idxno=218907" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>[AI리더의 서가] 백엔드 개발자를 위한 시스템 설계 with 클로드 코드 - AI타임스</strong><br><a class="src" href="https://www.aitimes.com/news/articleView.html?idxno=218775" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>Show GN: pipden · 재부팅해도 탭과 Claude Code 대화가 돌아오는 맥 터미널 - GeekNews</strong><br><a class="src" href="https://news.hada.io/topic?id=39836" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI 에이전트 시대, 이제 연간 계약을 없앨 때다 - GeekNews</strong><br><a class="src" href="https://news.hada.io/topic?id=39832" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>구글이 꼽은 2026년 AI 활용 팁과 프롬프트 70가지 - GeekNews</strong><br><a class="src" href="https://news.hada.io/topic?id=39829" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>Popost · SNS 게시물 링크로 편집 가능한 영상과 카드뉴스를 만드는 AI 에이전트 스킬 - GeekNews</strong><br><a class="src" href="https://news.hada.io/topic?id=39828" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI 챗봇, 환자가 반박하자 의료 조언 번복...83%서 위험한 답변 - AI타임스</strong><br><a class="src" href="https://www.aitimes.com/news/articleView.html?idxno=218892" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI가 만들어낸 가짜 논문 인용 급증...동료 평가도 절반 가까이 놓쳐 - AI타임스</strong><br><a class="src" href="https://www.aitimes.com/news/articleView.html?idxno=218895" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 영상·VFX</h2>
+<ul>
+<li><strong>[이슈 포커스] 하루 최대 5000편 쏟아지는 중국 AI 드라마...해외 시장 공략 나서 - 헬로티</strong><br><a class="src" href="https://www.hellot.net/news/article.html?no=117428" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>13.1대 1 뚫었다 천안시, AI 영상·확산형 신설해 서포터즈 27명 위촉 - 국제뉴스</strong><br><a class="src" href="https://www.gukjenews.com/news/articleView.html?idxno=3794011" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>한국해양진흥공사, &#39;2026 국제해양영화제 AI 필름메이킹 워크숍&#39; 마무리 - 한국경제</strong><br><a class="src" href="https://www.hankyung.com/article/202612285188O" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>농식품부 &#39;농러와tv&#39; 구독자 30만5000명…체험·AI 콘텐츠로 중앙부처 1위 - 뉴스핌</strong><br><a class="src" href="https://www.newspim.com/news/view/20261228000320" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>K헤리티지산업포럼, 문화유산 산업 새 판 짠다 - 지디넷코리아</strong><br><a class="src" href="https://zdnet.co.kr/view/?no=20261228105340" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>서울시립대, 생성형 AI로 영상·광고 만드는 법 무료로 가르친다 - 뉴스1</strong><br><a class="src" href="https://www.news1.kr/society/education/6400067" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 게임 제작</h2>
+<ul>
+<li><strong>From Graphics to AI, Epic and Unity Race to Speed Up Game Development - IT조선</strong><br><a class="src" href="https://it.chosun.com/news/articleView.html?idxno=3000000004255" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI로 신작 게임 50% 늘었지만 다운로드는 10% 뚝… ‘AI 슬롭’ 솎아내는 플랫폼들도 - 조선일보</strong><br><a class="src" href="https://www.chosun.com/economy/tech_it/2026/12/28/65HVDWGTHRHHHH3MVKYNSBCA2Q/" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>경콘진, 게임 개발 현장의 AI 활용 노하우 가이드북 4종 무료 공개 - 자치행정신문</strong><br><a class="src" href="https://www.ddmnews.co.kr/news_gisa/gisa_view.htm?gisa_category=01110000&amp;gisa_idx=834304&amp;date_y=2026&amp;date_m=12" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>매드엔진, 전사 AI 데이 개최…게임 개발·업무 활용 사례 공유 - 디지털투데이</strong><br><a class="src" href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=725558" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>데모 공개했다 AI 복제당할라... 게임업계 두려움 확산 - 게임메카</strong><br><a class="src" href="https://www.gamemeca.com/view.php?gid=1786457" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>몽가·잼스트리·이지팍스·익스릭스 사례 수록… 경기콘텐츠진흥원, 게임 AI 가이드북 공개 - 게임포커스</strong><br><a class="src" href="http://www.gamefocus.co.kr/detail.php?number=181577" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>생성형 AI·모델</h2>
+<ul>
+<li><strong>공공 LLM 서비스 77%가 외산…국산 AI 현주소는 - 지디넷코리아</strong><br><a class="src" href="https://zdnet.co.kr/view/?no=20261228095228" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>웅진, AWS AI 컴피턴시 생성형·에이전틱AI 인증 획득 - 한스경제</strong><br><a class="src" href="http://www.hansbiz.co.kr/news/articleView.html?idxno=898785" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>구글, 제미나이 암호 해독 악용 막는다…AI 보안장치 강화 - 워크투데이</strong><br><a class="src" href="http://www.worktoday.co.kr/news/articleView.html?idxno=94501" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>서울대 연구팀이 Claude를 떠나는 이유 - 오픈소스를 활용하면서 연구를 제한하는 Ant - GeekNews</strong><br><a class="src" href="https://news.hada.io/topic?id=39840" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>스노우, 생성형 AI 이미지·영상 디자이너 모집 - 잡포스트</strong><br><a class="src" href="https://www.job-post.co.kr/news/articleView.html?idxno=247967" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>경기도의회 간부 24명, &#39;AI 실습&#39;…지방의회법 대응 과제 구체화 - 전자신문</strong><br><a class="src" href="https://www.etnews.com/20261228000162" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 스타트업·투자</h2>
+<ul>
+<li><strong>&quot;AI 스타트업 서서히 무너질 것&quot;…억만장자 투자자의 2027년 경고 - 디지털투데이</strong><br><a class="src" href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=725611" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>[스타트업 안테나] 방산 AI 뉴타입인더스트리즈, 프리A 투자 유치…애드쉴드, 연환산 광고 복구액 1억달러 돌파 - 테크42</strong><br><a class="src" href="https://www.tech42.co.kr/https-www-tech42-co-kr-startup-antenna-defense-ai-newtype-industries-pre-series-a/" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>&quot;내년 AI 스타트업 자금 조달 어려워져…서서히 무너질 것&quot; - 연합인포맥스</strong><br><a class="src" href="https://news.einfomax.co.kr/news/articleView.html?idxno=4451456" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>에스엘즈, 공간지능 AI로 노후 플랜트 도면 복원 나선다 - 유니콘팩토리</strong><br><a class="src" href="https://www.unicornfactory.co.kr/article/2026122809404515333" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>벤처업계 2026년 10대 뉴스…투자 최대·코스닥 개편 - 와우테일</strong><br><a class="src" href="https://wowtale.net/2026/12/28/270280/" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 정책·규제</h2>
+<ul>
+<li><strong>AI로 해외 규제 대응 자동화..사업장별 점검 과제 생성 - 포쓰저널</strong><br><a class="src" href="https://www.4th.kr/news/articleView.html?idxno=2125021" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>싼 오픈 모델에 밀린 앤트로픽…&quot;규제로 경쟁 막으려&quot; 지적 - 디지털투데이</strong><br><a class="src" href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=725622" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI 선구자 힌턴 &quot;2027년 체르노빌급 AI 재앙 올 수도&quot; - DongA Science</strong><br><a class="src" href="https://www.dongascience.com/ko/news/81598" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI 스타트업 절반은 &#39;규제 부담&#39; 호소…가명정보 활용에만 300일 - 스트레이트뉴스</strong><br><a class="src" href="https://www.straightnews.co.kr/news/articleView.html?idxno=318645" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>中 세레스, 화웨이 AI 앞세워 세계로…전기차 데이터 규제 &#39;촉각&#39; - 디지털투데이</strong><br><a class="src" href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=725563" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>트럼프, 대중국 AI칩 수출규제 법안 통과 허용 - 데일리바이트</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNeDVocTBOYklvQWdkbmwwZ1JOTnhRdHluaUpUYnhHbnN4ZnRkU21RQkpVUmVmTnRuNkFUXzQ3UTJaUjVyc3ZuWTlRQTRDUzV6U0lKYmJVYVVGVUZJTUZBY1JEZjhBc3Vrd0tRZ21QdzhCOVl2anpGNFNPUlh2WVpzNU45azI1NU83V2NSWU9HUjlpRDJ6VEo3UA?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 도구·서비스</h2>
+<ul>
+<li><strong>한국투자증권, MTS AI 투자정보 조회수 1억회 돌파 - PRESS9</strong><br><a class="src" href="https://www.press9.kr/news/articleView.html?idxno=91101" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>한투증권, AI 투자정보 서비스 누적 조회수 1억 회 돌파 - 데이터뉴스</strong><br><a class="src" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE4wVFgxYTFLTEkwd3hERVlaZnRfejFEZGczVFdJby15M1h1R3R2MlBIcU9TLThPamx3MDA4M1owV3I1dUR5MEV0QnNxSVZ1ei1JMVRvb19XU0hueF9ubWdr?oc=5" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>출시 8개월 만에 1억뷰…한국투자증권, AI 투자정보 서비스 이용 확대 - 매일일보</strong><br><a class="src" href="https://www.m-i.kr/news/articleView.html?idxno=2035737" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>원하는 조건 말하면 차량 추천…우리금융캐피탈, AI 서비스 선보여 - 뉴스퀘스트</strong><br><a class="src" href="https://www.newsquest.co.kr/news/articleView.html?idxno=307807" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>日 대일본인쇄와 게셸, 챗GPT 속 브랜드 노출 분석 서비스 출시 - AI 매터스</strong><br><a class="src" href="https://aimatters.co.kr/news-report/69287/" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>서울대 의학박사·정신건강의학과 교수진 참여한 AI 심리상담 앱 ‘마인드 인사이드’ 출시 - 뉴스N연합</strong><br><a class="src" href="https://newsyonhap.com/news/153196" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<section class="nx">
+<h2>최근 브리핑</h2>
+<div class="nx-grid">
+<a class="nx-card" href="https://ai-radar.kr/briefing/2026-12-27.html"><b>AI 업계 브리핑 2026-12-27</b><span class="mt">2026-12-27</span></a>
+<a class="nx-card" href="https://ai-radar.kr/briefing/2026-12-26.html"><b>AI 업계 브리핑 2026-12-26</b><span class="mt">2026-12-26</span></a>
+<a class="nx-card" href="https://ai-radar.kr/briefing/2026-12-25.html"><b>AI 업계 브리핑 2026-12-25</b><span class="mt">2026-12-25</span></a>
+</div>
+<h2>마감 챙기기</h2>
+<p>관심 공고를 담아 두면 '내 계획'에서 마감이 가까운 순으로 봅니다.</p>
+<p><a class="go" href="https://ai-radar.kr/?to=sub">담아서 마감 챙기기 →</a></p>
+<p><a class="go sec" href="https://ai-radar.kr/briefing/">AI 업계 브리핑 30일치 보기 →</a></p>
+<p><a href="https://ai-radar.kr/#board">AI 소식 나누는 커뮤니티 →</a></p>
+</section>
+<nav class="back">
+<a href="https://ai-radar.kr/briefing/">브리핑 전체 보기</a>
+<a href="https://ai-radar.kr/#newsrep">AI 레이더에서 보기</a>
+<a href="https://ai-radar.kr/">AI 레이더 홈</a>
+</nav>
+<p class="src">자료 수집일 2026-12-28 · 출처: 본문의 원문 링크</p>
+</main>
+<footer class="sf"><div class="sf-in"><p><a href="https://ai-radar.kr/">AI 레이더 홈</a><a href="https://ai-radar.kr/#board">커뮤니티</a><a href="https://ai-radar.kr/about/">소개</a><a href="https://ai-radar.kr/calendar/">마감 캘린더</a><a href="https://ai-radar.kr/weekly/">주간 정리</a><a href="https://ai-radar.kr/feed.xml">RSS</a><a href="https://ai-radar.kr/privacy/">개인정보처리방침</a><a href="https://ai-radar.kr/terms/">이용약관</a></p><p>AI 레이더는 공개된 정보를 모아 보여 주는 서비스입니다. 마감·요금은 바뀔 수 있으니 신청 전에 원문에서 다시 확인하세요.</p></div></footer>
+</body>
+</html>
