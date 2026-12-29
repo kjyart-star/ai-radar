@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "boards": [
     {
       "key": "chat",
       "label": "대화",
       "source": "LMArena (CC BY 4.0)",
       "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "basis": "사용자 블라인드 선호 투표 기반 종합 점수(스타일 컨트롤 적용)",
       "unit": "점",
       "items": [
@@ -14,49 +14,49 @@
           "rank": 1,
           "name": "GPT-6.3 Astra (Max)",
           "org": "openai",
-          "score": 1551.6
+          "score": 1550.8
         },
         {
           "rank": 2,
           "name": "Gemini 4 Carbon (High)",
           "org": "google",
-          "score": 1528.6
+          "score": 1530.8
         },
         {
           "rank": 3,
           "name": "Gemini 4 Argon (High)",
           "org": "google",
-          "score": 1523.1
+          "score": 1523.3
         },
         {
           "rank": 4,
           "name": "Gemini 4 Neon (xHigh)",
           "org": "google",
-          "score": 1517.8
+          "score": 1518.5
         },
         {
           "rank": 5,
           "name": "Muse Wonder (Max)",
           "org": "meta",
-          "score": 1514.8
+          "score": 1513.5
         },
         {
           "rank": 6,
-          "name": "Claude Fable 5.2 (Max)",
+          "name": "Claude Fable 5 (High)",
           "org": "anthropic",
-          "score": 1505.3
+          "score": 1503.8
         },
         {
           "rank": 7,
-          "name": "Claude Fable 5 (High)",
+          "name": "Claude Fable 5.2 (Max)",
           "org": "anthropic",
-          "score": 1504
+          "score": 1503.8
         },
         {
           "rank": 8,
-          "name": "Claude Opus 4.6 (High)",
+          "name": "Claude Opus 5.5 (High)",
           "org": "anthropic",
-          "score": 1502.8
+          "score": 1503.1
         }
       ]
     },
@@ -183,7 +183,7 @@
       "label": "오픈소스",
       "source": "GitHub",
       "sourceUrl": "https://github.com/search?q=topic%3Allm&s=stars&type=repositories",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "basis": "AI 관련 토픽 저장소의 GitHub 스타 수 순위",
       "unit": "스타",
       "items": [
@@ -191,56 +191,56 @@
           "rank": 1,
           "name": "morluto/rea",
           "org": "morluto",
-          "score": 512843,
+          "score": 514388,
           "url": "https://github.com/morluto/rea"
         },
         {
           "rank": 2,
           "name": "openclaw/openclaw",
           "org": "openclaw",
-          "score": 396936,
+          "score": 397007,
           "url": "https://github.com/openclaw/openclaw"
         },
         {
           "rank": 3,
           "name": "obra/superpowers",
           "org": "obra",
-          "score": 344614,
+          "score": 345155,
           "url": "https://github.com/obra/superpowers"
         },
         {
           "rank": 4,
           "name": "affaan-m/ECC",
           "org": "affaan-m",
-          "score": 330498,
+          "score": 331187,
           "url": "https://github.com/affaan-m/ECC"
         },
         {
           "rank": 5,
           "name": "deepseek-ai/deepseek-harness",
           "org": "deepseek-ai",
-          "score": 301265,
+          "score": 301835,
           "url": "https://github.com/deepseek-ai/deepseek-harness"
         },
         {
           "rank": 6,
           "name": "NousResearch/hermes-agent",
           "org": "NousResearch",
-          "score": 276722,
+          "score": 277041,
           "url": "https://github.com/NousResearch/hermes-agent"
         },
         {
           "rank": 7,
           "name": "firecrawl/firecrawl",
           "org": "firecrawl",
-          "score": 224650,
+          "score": 225110,
           "url": "https://github.com/firecrawl/firecrawl"
         },
         {
           "rank": 8,
           "name": "DietrichGebert/ponytail",
           "org": "DietrichGebert",
-          "score": 220621,
+          "score": 221310,
           "url": "https://github.com/DietrichGebert/ponytail"
         }
       ]
@@ -252,77 +252,77 @@
       "sourceUrl": "https://itch.io/games/tag-ai-generated",
       "basis": "itch.io 「AI Assisted」 태그(제작에 AI 사용) 게임의 인기순",
       "unit": "",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "items": [
         {
           "rank": 1,
+          "name": "A Million Skeletons",
+          "org": "amillionskeletons",
+          "url": "https://amillionskeletons.itch.io/a-million-skeletons",
+          "image": "https://img.itch.zone/aW1nLzM0NzczNDA5LnBuZw==/315x250%23c/Zy%2FHgX.png"
+        },
+        {
+          "rank": 2,
           "name": "Serenitrove",
           "org": "alfredncy",
           "url": "https://alfredncy.itch.io/serenitrove",
           "image": "https://img.itch.zone/aW1nLzI1MDU0ODE5LnBuZw==/315x250%23c/oNTRwi.png"
         },
         {
-          "rank": 2,
+          "rank": 3,
           "name": "Interact With Me!",
           "org": "tomyself",
           "url": "https://tomyself.itch.io/interact-with-me",
           "image": "https://img.itch.zone/aW1nLzMzODUyMzc5LnBuZw==/315x250%23c/52XF%2B7.png"
         },
         {
-          "rank": 3,
+          "rank": 4,
           "name": "How to Date an Entity (and stay alive)",
           "org": "sfour-s4",
           "url": "https://sfour-s4.itch.io/how-to-date-an-entity",
           "image": "https://img.itch.zone/aW1nLzE5Mzk2MTczLnBuZw==/315x250%23c/sNBALD.png"
         },
         {
-          "rank": 4,
+          "rank": 5,
           "name": "Balloon Pump Simulator",
           "org": "moshimoru",
           "url": "https://moshimoru.itch.io/balloon-pump-simulator",
           "image": "https://img.itch.zone/aW1nLzMwMTQwOTMwLnBuZw==/315x250%23c/aX9spX.png"
         },
         {
-          "rank": 5,
+          "rank": 6,
           "name": "Altruist DEMO",
           "org": "triple-dev",
           "url": "https://triple-dev.itch.io/altruist-demo",
           "image": "https://img.itch.zone/aW1nLzIwNjUzMjMwLnBuZw==/315x250%23c/n8vUZE.png"
         },
         {
-          "rank": 6,
+          "rank": 7,
           "name": "The miracle week(Demo)",
           "org": "teacuppo",
           "url": "https://teacuppo.itch.io/the-miracle-week",
           "image": "https://img.itch.zone/aW1nLzI4OTUzNTg0LnBuZw==/315x250%23c/TgsxBO.png"
         },
         {
-          "rank": 7,
-          "name": "Musume",
-          "org": "darksummer0953",
-          "url": "https://darksummer0953.itch.io/musume",
-          "image": "https://img.itch.zone/aW1nLzE5MTgzNjEzLnBuZw==/315x250%23c/Xx0pzf.png"
-        },
-        {
           "rank": 8,
-          "name": "Dominion of Darkness",
-          "org": "adeptus7",
-          "url": "https://adeptus7.itch.io/dominion",
-          "image": "https://img.itch.zone/aW1nLzI5ODEwMjcxLmpwZw==/315x250%23c/1PegtD.jpg"
-        },
-        {
-          "rank": 9,
-          "name": "Pikabuu: STOP!",
-          "org": "joykeratif",
-          "url": "https://joykeratif.itch.io/pikabuu-stop",
-          "image": "https://img.itch.zone/aW1nLzIxODQ5NTAxLnBuZw==/315x250%23c/U6tQbP.png"
-        },
-        {
-          "rank": 10,
           "name": "vibe_card",
           "org": "syfty0",
           "url": "https://syfty0.itch.io/vibe-card",
           "image": "https://img.itch.zone/aW1nLzMyMjQ3OTg2LmpwZw==/315x250%23c/kWDGcE.jpg"
+        },
+        {
+          "rank": 9,
+          "name": "Four Months Apart",
+          "org": "zigggzagz",
+          "url": "https://zigggzagz.itch.io/four-months-apart",
+          "image": "https://img.itch.zone/aW1nLzM1MTAyMzIzLmpwZw==/315x250%23c/Yt2LRu.jpg"
+        },
+        {
+          "rank": 10,
+          "name": "Capuchins Vs Gorillas",
+          "org": "twig-lover1",
+          "url": "https://twig-lover1.itch.io/capuchinsvsgorillas",
+          "image": "https://img.itch.zone/aW1nLzM1MDg1Nzc1LnBuZw==/315x250%23c/Yw6tF6.png"
         }
       ]
     },
@@ -333,7 +333,7 @@
       "sourceUrl": "https://cookieplay.app/music/charts",
       "basis": "쿠키뮤직 일간 차트 순위(표시 수치는 재생수)",
       "unit": "회",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "items": [
         {
           "rank": 1,
@@ -424,7 +424,7 @@
       "sourceUrl": "https://store.steampowered.com/search/?filter=topsellers&category1=998&cc=kr&l=korean&tags=492",
       "basis": "스팀 한국 상점 인기 판매 순서에서 AI 사용을 공개한 인디게임만 추린 순위",
       "unit": "",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "items": [
         {
           "rank": 1,
@@ -468,19 +468,19 @@
         },
         {
           "rank": 6,
-          "name": "Bow Before the Horde",
-          "org": "Digital Karbs",
-          "url": "https://store.steampowered.com/app/5608670/",
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5608670/3cee62d9cfa8a02b76493c334b097ae111641636/capsule_231x87.jpg?t=1798016409",
-          "appid": 5608670
-        },
-        {
-          "rank": 7,
           "name": "Lost Bitcoin",
           "org": "Velto Games",
           "url": "https://store.steampowered.com/app/5427110/",
           "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5427110/555822e00b185bc454f5404a39b51817ed295516/capsule_231x87.jpg?t=1798298839",
           "appid": 5427110
+        },
+        {
+          "rank": 7,
+          "name": "슬롯바운드 - Slotbound",
+          "org": "Optima Arch",
+          "url": "https://store.steampowered.com/app/4459590/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4459590/d64e41eb0453bee4446e8b7613054f88fe7afa77/capsule_231x87.jpg?t=1797400167",
+          "appid": 4459590
         },
         {
           "rank": 8,
@@ -492,19 +492,19 @@
         },
         {
           "rank": 9,
-          "name": "슬롯바운드 - Slotbound",
-          "org": "Optima Arch",
-          "url": "https://store.steampowered.com/app/4459590/",
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4459590/d64e41eb0453bee4446e8b7613054f88fe7afa77/capsule_231x87.jpg?t=1797400167",
-          "appid": 4459590
+          "name": "Bow Before the Horde",
+          "org": "Digital Karbs",
+          "url": "https://store.steampowered.com/app/5608670/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5608670/3cee62d9cfa8a02b76493c334b097ae111641636/capsule_231x87.jpg?t=1798016409",
+          "appid": 5608670
         },
         {
           "rank": 10,
-          "name": "ForgeTax",
-          "org": "GraveYardDev",
-          "url": "https://store.steampowered.com/app/5245810/",
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5245810/b07737239f4189629dd481b55e8054d2dad50fd9/capsule_231x87.jpg?t=1797167888",
-          "appid": 5245810
+          "name": "Starlit Archive: Idle Collector",
+          "org": "Prismaiden",
+          "url": "https://store.steampowered.com/app/4433840/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4433840/15fb583da69777cd8ee24c0e8fd9303d79ae706f/capsule_231x87.jpg?t=1797890656",
+          "appid": 4433840
         }
       ]
     },
@@ -515,7 +515,7 @@
       "sourceUrl": "https://store.steampowered.com/search/?filter=topsellers&category1=998&cc=kr&l=korean",
       "basis": "스팀 한국 상점 인기 판매 순서에서 AI 사용을 공개한 게임만 추린 순위",
       "unit": "",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "items": [
         {
           "rank": 1,
@@ -535,6 +535,14 @@
         },
         {
           "rank": 3,
+          "name": "연운",
+          "org": "Everstone Studio",
+          "url": "https://store.steampowered.com/app/3564740/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3564740/44e0c6a3ca8db3a45986ee743ac59e65c86fdeb2/capsule_231x87_alt_assets_11_koreana.jpg?t=1798510272",
+          "appid": 3564740
+        },
+        {
+          "rank": 4,
           "name": "Dub Night Live",
           "org": "Dubster Games",
           "url": "https://store.steampowered.com/app/5099290/",
@@ -542,23 +550,7 @@
           "appid": 5099290
         },
         {
-          "rank": 4,
-          "name": "연운",
-          "org": "Everstone Studio",
-          "url": "https://store.steampowered.com/app/3564740/",
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3564740/44e0c6a3ca8db3a45986ee743ac59e65c86fdeb2/capsule_231x87_alt_assets_11_koreana.jpg?t=1798207842",
-          "appid": 3564740
-        },
-        {
           "rank": 5,
-          "name": "콜 오브 듀티®: 워존",
-          "org": "Infinity Ward, Raven Software",
-          "url": "https://store.steampowered.com/app/1962663/",
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962663/f7453f06da0b6c13d866f70b72f258bac9628855/capsule_231x87.jpg?t=1797361118",
-          "appid": 1962663
-        },
-        {
-          "rank": 6,
           "name": "붉은사막 Enhanced",
           "org": "Pearl Abyss",
           "url": "https://store.steampowered.com/app/3321460/",
@@ -566,15 +558,7 @@
           "appid": 3321460
         },
         {
-          "rank": 7,
-          "name": "EA SPORTS FC™ 27",
-          "org": "EA CANADA, EA Romania",
-          "url": "https://store.steampowered.com/app/4080220/",
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/b2e806003c348d3348774cddb10e5b31cd787ecf/capsule_231x87.jpg?t=1797596813",
-          "appid": 4080220
-        },
-        {
-          "rank": 8,
+          "rank": 6,
           "name": "프리스타일 풋볼 2",
           "org": "WOORE",
           "url": "https://store.steampowered.com/app/4004820/",
@@ -582,20 +566,36 @@
           "appid": 4004820
         },
         {
-          "rank": 9,
-          "name": "세피리아",
-          "org": "TEAM HORAY",
-          "url": "https://store.steampowered.com/app/2436940/",
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2436940/78eca6a13c2b7660aa2a6676f75d348a12d8d4f4/capsule_231x87.jpg?t=1795155791",
-          "appid": 2436940
+          "rank": 7,
+          "name": "콜 오브 듀티®: 워존",
+          "org": "Infinity Ward, Raven Software",
+          "url": "https://store.steampowered.com/app/1962663/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962663/f7453f06da0b6c13d866f70b72f258bac9628855/capsule_231x87.jpg?t=1797361118",
+          "appid": 1962663
         },
         {
-          "rank": 10,
+          "rank": 8,
           "name": "eFootball™",
           "org": "KONAMI",
           "url": "https://store.steampowered.com/app/1665460/",
           "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1665460/7c1ef2670889241a42df4405da83ec99e4d6d442/capsule_231x87.jpg?t=1796263208",
           "appid": 1665460
+        },
+        {
+          "rank": 9,
+          "name": "EA SPORTS FC™ 27",
+          "org": "EA CANADA, EA Romania",
+          "url": "https://store.steampowered.com/app/4080220/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/b2e806003c348d3348774cddb10e5b31cd787ecf/capsule_231x87.jpg?t=1797596813",
+          "appid": 4080220
+        },
+        {
+          "rank": 10,
+          "name": "World of Tanks",
+          "org": "Wargaming Group Limited",
+          "url": "https://store.steampowered.com/app/1407200/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1407200/d7ebe4d7dfb1fe42c7eb4ded656356199dd4ac82/capsule_231x87.jpg?t=1797596666",
+          "appid": 1407200
         }
       ]
     }
