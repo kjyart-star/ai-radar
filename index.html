@@ -11716,7 +11716,7 @@ function homeFillYoutube(){
 
 /* ---- 홈 표지 (대표 지시 2026-12-31: 웹진 느낌의 히어로) ----
    RADAR 의 가운데 D 자리에 레이더 접시를 단 주인공이 선다. 표지는 다섯이고, 첫 표지(노트북 캐릭터)부터
-   5초마다 넘어간다(대표 지시 2026-12-31).
+   7초마다 넘어간다(대표 지시 2026-12-31).
    옆과 아래의 표지 문구는 오늘 브리핑·마감·순위에서 온다. 자료가 없으면 그 칸만 숨는다. */
 var CVH_ART = ["d", "a", "b", "c", "e"], cvhCur = -1, cvhArts = [], cvhDate = "";
 /* 표지마다 다른 문구. 영문을 바꾸면 assets/fonts/archivo-cover.woff2 도 그 글자로 다시 받는다 */
@@ -11792,7 +11792,7 @@ document.addEventListener("click", function(e){
   }
   if (!b || !box) return;
   cvhGo(Number(b.getAttribute("data-cvh")));
-  cvhArm();                               /* 직접 고르면 5초를 처음부터 다시 센다 */
+  cvhArm();                               /* 직접 고르면 시간을 처음부터 다시 센다 */
 });
 function cvhGo(n){
   var box = document.getElementById("homeCover"), all, i;
@@ -11802,10 +11802,10 @@ function cvhGo(n){
   for (i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", String(i === n));
   cvhReady(n).then(function(im){ if (n === cvhCur) cvhSwap(n, im); });
 }
-/* ---- 자동 넘김: 5초마다 다음 표지 ----
+/* ---- 자동 넘김: 7초마다 다음 표지 ----
    글을 읽거나 누르려는 동안(헤드라인·아래 띠에 마우스나 키보드 포커스), 화면이 가려졌거나 검색창이 열렸을 때,
    히어로를 지나 스크롤했을 때는 넘기지 않고 기다린다. 「동작 줄이기」를 켠 사람에게는 멈춘 상태로 시작한다. */
-var CVH_SEC = 5000, cvhTimer = null;
+var CVH_SEC = 7000, cvhTimer = null;
 var cvhStop = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
 function cvhPp(){
   return "<button type='button' class='cvh-pp' data-cvhpp aria-label='" + (cvhStop ? "자동 넘김 켜기" : "자동 넘김 멈추기") + "'>" +
