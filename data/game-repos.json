@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T04:59:25.889Z",
+ "generated": "2026-12-30T03:49:21.142Z",
  "groups": [
   {
    "key": "ai",
@@ -10,7 +10,7 @@
      "url": "https://github.com/CoplayDev/unity-mcp",
      "desc": "Unity MCP acts as a bridge between AI assistants and your Unity Editor. Give your LLM tools to manage assets, control scenes, edit scripts, and automate tasks w…",
      "descKo": "AI에게 Unity 편집기를 맡기는 MCP 연결 도구",
-     "stars": 17146,
+     "stars": 17193,
      "lang": "C#",
      "topics": [
       "ai",
@@ -19,14 +19,14 @@
       "claude",
       "copilot"
      ],
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "name": "HKUDS/Game-Anything",
      "url": "https://github.com/HKUDS/Game-Anything",
      "desc": "Game-Anything: Play Games. Learn Anything",
      "descKo": "배우고 싶은 내용을 AI로 게임으로 만드는 학습 플랫폼",
-     "stars": 9906,
+     "stars": 10018,
      "lang": "JavaScript",
      "topics": [
       "agentic-ai",
@@ -42,7 +42,7 @@
      "url": "https://github.com/EL4CTEO/blender-skills",
      "desc": "Professional Blender 5.3 workflows as Agent Skills for Claude Code, Codex, Gemini CLI, Copilot and Cursor: modeling, UVs, PBR, baking, rigging, animation, expor…",
      "descKo": "AI 코딩 도구에 Blender 작업법을 알려주는 스킬 모음",
-     "stars": 8060,
+     "stars": 8330,
      "lang": "Python",
      "topics": [
       "3d",
@@ -58,7 +58,7 @@
      "url": "https://github.com/nexu-io/opengame",
      "desc": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. P…",
      "descKo": "AI 코딩 에이전트로 게임을 만들고 고치는 도구",
-     "stars": 7979,
+     "stars": 8075,
      "lang": "TypeScript",
      "topics": [
       "agent-skills",
@@ -74,7 +74,7 @@
      "url": "https://github.com/Coding-Solo/godot-mcp",
      "desc": "MCP server for interfacing with Godot game engine. Provides tools for launching the editor, running projects, and capturing debug output.",
      "descKo": "AI가 Godot를 열고 실행·오류 확인하는 MCP 서버",
-     "stars": 7419,
+     "stars": 7444,
      "lang": "JavaScript",
      "topics": [
       "ai",
@@ -86,16 +86,16 @@
     {
      "name": "scenario-labs/skills",
      "url": "https://github.com/scenario-labs/skills",
-     "desc": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands con…",
+     "desc": "Skills that teach AI agents to make production-ready images, video, audio, and 3D through the Scenario MCP: pick the right model, price before spending, keep ch…",
      "descKo": "AI로 게임용 이미지·영상·소리·3D를 만드는 스킬 모음",
-     "stars": 6183,
+     "stars": 6204,
      "lang": "Python",
      "topics": [
-      "3d-models",
       "agent-skills",
       "ai-agents",
-      "ai-art",
-      "blender"
+      "blender",
+      "claude-code",
+      "claude-skills"
      ],
      "updated": "2026-12-29"
     },
@@ -104,7 +104,7 @@
      "url": "https://github.com/IvanMurzak/Unity-MCP",
      "desc": "AI Skills, MCP Tools, and CLI for Unity Engine. Full AI develop and test loop. Use cli for quick setup. Efficient token usage, advanced tools. Any C# method may…",
      "descKo": "AI가 Unity에서 장면·코드를 고치고 테스트하는 도구",
-     "stars": 4907,
+     "stars": 4914,
      "lang": "C#",
      "topics": [
       "ai",
@@ -113,14 +113,14 @@
       "claude",
       "claude-code"
      ],
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     },
     {
      "name": "hi-godot/godot-ai",
      "url": "https://github.com/hi-godot/godot-ai",
      "desc": "Production-grade MCP server and AI tools for the Godot engine. A Snap to install. Totally free and fun.",
      "descKo": "Godot 엔진에 AI를 연결하는 MCP 서버와 도구",
-     "stars": 4422,
+     "stars": 4444,
      "lang": "GDScript",
      "topics": [
       "ai",
@@ -129,14 +129,14 @@
       "godot-plugin",
       "mcp"
      ],
-     "updated": "2026-12-28"
+     "updated": "2026-12-30"
     },
     {
      "name": "killop/anything_about_game",
      "url": "https://github.com/killop/anything_about_game",
      "desc": "A wonderful list of Game Development resources.",
      "descKo": "게임 개발 자료를 폭넓게 모은 목록 (중국어 안내 포함)",
-     "stars": 4317,
+     "stars": 4320,
      "lang": "",
      "topics": [
       "2d-game-framework",
@@ -161,14 +161,14 @@
       "ai-native",
       "autonomous-agents"
      ],
-     "updated": "2026-08-16"
+     "updated": "2026-12-29"
     },
     {
      "name": "CoderGamester/mcp-unity",
      "url": "https://github.com/CoderGamester/mcp-unity",
      "desc": "Model Context Protocol (MCP) plugin to connect with Unity Editor — designed for Cursor, Claude Code, Codex, Windsurf and other IDEs",
      "descKo": "AI 코딩 도구와 Unity 편집기를 잇는 MCP 플러그인",
-     "stars": 2025,
+     "stars": 2026,
      "lang": "C#",
      "topics": [
       "claudecode",
@@ -184,7 +184,7 @@
      "url": "https://github.com/undreamai/LLMUnity",
      "desc": "Create characters in Unity with LLMs!",
      "descKo": "Unity에서 AI와 대화하는 게임 캐릭터를 만드는 패키지",
-     "stars": 1767,
+     "stars": 1780,
      "lang": "C#",
      "topics": [
       "ai",
@@ -200,7 +200,7 @@
      "url": "https://github.com/Yuan-ManX/ai-game-devtools",
      "desc": "Your AI Game Dev Hub. The ultimate resource hub for AI-powered game development tools. Discover cutting-edge LLMs, World Model, Agent, Code, Image, Texture, Sha…",
      "descKo": "게임 제작에 쓰는 AI 도구를 분야별로 모은 목록",
-     "stars": 1458,
+     "stars": 1457,
      "lang": "JavaScript",
      "topics": [
       "ai-agents",
@@ -216,7 +216,7 @@
      "url": "https://github.com/gdquest-demos/godot-2d-space-game",
      "desc": "A 2D space exploration and mining game made with Godot and our AI framework",
      "descKo": "Godot로 만든 2D 우주 탐험·채굴 게임 예제",
-     "stars": 1116,
+     "stars": 1118,
      "lang": "GDScript",
      "topics": [
       "ai",
@@ -230,9 +230,9 @@
     {
      "name": "genex-games/genex-desktop",
      "url": "https://github.com/genex-games/genex-desktop",
-     "desc": "Open-source desktop app for AI-native game dev. Build in Unreal Engine, Unity, Godot, Roblox or Three.js with any AI, including local models.",
+     "desc": "Open-source AI app to build and play games. Build in Unreal Engine, Unity, Godot, Roblox or Three.js with any AI, including local models.",
      "descKo": "AI 에이전트가 게임을 만들고 시험하는 데스크톱 앱",
-     "stars": 1024,
+     "stars": 1030,
      "lang": "TypeScript",
      "topics": [
       "ai-agents",
@@ -241,7 +241,7 @@
       "gamedev",
       "godot"
      ],
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     }
    ]
   },
@@ -254,7 +254,7 @@
      "url": "https://github.com/godotengine/godot",
      "desc": "Godot Engine – Multi-platform 2D and 3D game engine",
      "descKo": "2D·3D 게임을 만드는 대표 무료 오픈소스 엔진",
-     "stars": 123112,
+     "stars": 123184,
      "lang": "C++",
      "topics": [
       "game-development",
@@ -270,7 +270,7 @@
      "url": "https://github.com/ocornut/imgui",
      "desc": "Dear ImGui: Bloat-free Graphical User interface for C++ with minimal dependencies",
      "descKo": "게임 개발 도구 화면을 만들 때 쓰는 C++ UI 라이브러리",
-     "stars": 77669,
+     "stars": 77683,
      "lang": "C++",
      "topics": [
       "api",
@@ -286,7 +286,7 @@
      "url": "https://github.com/bevyengine/bevy",
      "desc": "A refreshingly simple data-driven game engine built in Rust",
      "descKo": "Rust로 만든 단순한 구조의 무료 게임 엔진",
-     "stars": 50962,
+     "stars": 51001,
      "lang": "Rust",
      "topics": [
       "bevy",
@@ -295,14 +295,14 @@
       "gamedev",
       "open-source"
      ],
-     "updated": "2026-12-28"
+     "updated": "2026-12-30"
     },
     {
      "name": "pixijs/pixijs",
      "url": "https://github.com/pixijs/pixijs",
      "desc": "The HTML5 Creation Engine: Create beautiful games, apps and interactive digital content with the fastest WebGPU/WebGL engine.",
      "descKo": "웹에서 빠르게 돌아가는 2D 그래픽·게임 엔진",
-     "stars": 49393,
+     "stars": 49399,
      "lang": "TypeScript",
      "topics": [
       "canvas",
@@ -318,7 +318,7 @@
      "url": "https://github.com/raysan5/raylib",
      "desc": "A simple and easy-to-use library to enjoy videogames programming",
      "descKo": "코드로 게임을 배우고 만들기 쉬운 C 라이브러리",
-     "stars": 36160,
+     "stars": 36173,
      "lang": "C",
      "topics": [
       "android",
@@ -327,14 +327,14 @@
       "esp32",
       "game-development"
      ],
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     },
     {
      "name": "4ian/GDevelop",
      "url": "https://github.com/4ian/GDevelop",
      "desc": "🎮 Open-source, cross-platform 2D/3D/multiplayer game engine designed for everyone.",
      "descKo": "코딩 없이 2D·3D 게임을 만드는 오픈소스 도구",
-     "stars": 30694,
+     "stars": 30753,
      "lang": "JavaScript",
      "topics": [
       "2d-game",
@@ -343,14 +343,14 @@
       "3d-game",
       "3d-game-engine"
      ],
-     "updated": "2026-12-28"
+     "updated": "2026-12-30"
     },
     {
      "name": "BabylonJS/Babylon.js",
      "url": "https://github.com/BabylonJS/Babylon.js",
      "desc": "Babylon.js is a powerful, beautiful, simple, and open game and rendering engine packed into a friendly JavaScript framework.",
      "descKo": "웹 브라우저용 3D 게임·그래픽 엔진",
-     "stars": 26859,
+     "stars": 26874,
      "lang": "TypeScript",
      "topics": [
       "3d",
@@ -366,7 +366,7 @@
      "url": "https://github.com/libgdx/libgdx",
      "desc": "Desktop/Android/HTML5/iOS Java game development framework",
      "descKo": "PC·모바일·웹 게임을 만드는 Java 프레임워크",
-     "stars": 25701,
+     "stars": 25698,
      "lang": "Java",
      "topics": [
       "2d",
@@ -382,7 +382,7 @@
      "url": "https://github.com/cocos2d/cocos2d-x",
      "desc": "Cocos2d-x is a suite of open-source, cross-platform, game-development tools utilized by millions of developers across the globe. Its core has evolved to serve a…",
      "descKo": "여러 기기용 2D 게임을 만드는 C++ 프레임워크",
-     "stars": 19299,
+     "stars": 19300,
      "lang": "C++",
      "topics": [
       "android",
@@ -398,7 +398,7 @@
      "url": "https://github.com/kitao/pyxel",
      "desc": "A retro game engine for Python",
      "descKo": "Python으로 옛날 감성 도트 게임을 만드는 엔진",
-     "stars": 18763,
+     "stars": 18765,
      "lang": "Rust",
      "topics": [
       "game",
@@ -414,7 +414,7 @@
      "url": "https://github.com/ellisonleao/magictools",
      "desc": ":video_game: :pencil: A list of Game Development resources to make magic happen.",
      "descKo": "게임 제작에 쓸 도구와 자료를 모은 목록",
-     "stars": 18149,
+     "stars": 18155,
      "lang": "Markdown",
      "topics": [
       "art",
@@ -430,7 +430,7 @@
      "url": "https://github.com/OpenRA/OpenRA",
      "desc": "Open Source real-time strategy game engine for early Westwood games such as Command & Conquer: Red Alert written in C# using SDL and OpenGL. Runs on Windows, Li…",
      "descKo": "고전 실시간 전략 게임을 되살리는 오픈소스 엔진",
-     "stars": 18043,
+     "stars": 18051,
      "lang": "C#",
      "topics": [
       "command-and-conquer",
@@ -439,14 +439,14 @@
       "dotnet",
       "dune-2000"
      ],
-     "updated": "2026-12-20"
+     "updated": "2026-12-29"
     },
     {
      "name": "aframevr/aframe",
      "url": "https://github.com/aframevr/aframe",
      "desc": ":a: Web framework for building virtual reality experiences.",
      "descKo": "브라우저에서 VR·AR 경험을 만드는 웹 프레임워크",
-     "stars": 17761,
+     "stars": 17764,
      "lang": "JavaScript",
      "topics": [
       "3d",
@@ -462,7 +462,7 @@
      "url": "https://github.com/playcanvas/engine",
      "desc": "Open-source web graphics engine built on WebGPU and WebGL2",
      "descKo": "웹에서 2D·3D 게임을 만드는 오픈소스 그래픽 엔진",
-     "stars": 17641,
+     "stars": 17650,
      "lang": "JavaScript",
      "topics": [
       "3d-gaussian-splatting",
@@ -478,7 +478,7 @@
      "url": "https://github.com/MonoGame/MonoGame",
      "desc": "One framework for creating powerful cross-platform games.",
      "descKo": "C#으로 PC·콘솔·모바일 게임을 만드는 프레임워크",
-     "stars": 14767,
+     "stars": 14769,
      "lang": "C#",
      "topics": [
       "3d",
@@ -500,7 +500,7 @@
      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
      "desc": "Game dev agent skills for Claude Code, Codex, Cursor and more. 82 game development skills for Godot, Unity, Unreal, Bevy, Phaser, three.js, Roblox and 5 more en…",
      "descKo": "AI 코딩 도구용 게임 개발 스킬 모음",
-     "stars": 18985,
+     "stars": 19314,
      "lang": "Python",
      "topics": [
       "agent-skills",
@@ -516,7 +516,7 @@
      "url": "https://github.com/Calinou/awesome-godot",
      "desc": "A curated list of free/libre plugins, scripts and add-ons for Godot",
      "descKo": "Godot용 무료 플러그인·스크립트·예제 목록",
-     "stars": 11161,
+     "stars": 11167,
      "lang": "",
      "topics": [
       "awesome",
@@ -532,7 +532,7 @@
      "url": "https://github.com/love2d/love",
      "desc": "LÖVE is an awesome 2D game framework for Lua.",
      "descKo": "Lua로 2D 게임을 만드는 무료 프레임워크",
-     "stars": 9112,
+     "stars": 9116,
      "lang": "C++",
      "topics": [
       "game-development",
@@ -541,14 +541,14 @@
       "lua",
       "luajit"
      ],
-     "updated": "2026-12-26"
+     "updated": "2026-12-29"
     },
     {
      "name": "agmmnn/awesome-blender",
      "url": "https://github.com/agmmnn/awesome-blender",
      "desc": "🐵 A curated list of awesome Blender add-ons, 3D assets, tutorials, and AI/MCP tools — with a web app & MCP server.",
      "descKo": "Blender 애드온·3D 에셋·강좌를 모은 목록",
-     "stars": 8219,
+     "stars": 8237,
      "lang": "TypeScript",
      "topics": [
       "3d",
@@ -557,14 +557,14 @@
       "3d-models",
       "awesome"
      ],
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     },
     {
      "name": "love2d-community/awesome-love2d",
      "url": "https://github.com/love2d-community/awesome-love2d",
      "desc": "A curated list of amazingly awesome LÖVE libraries, resources and shiny things.",
      "descKo": "LÖVE 프레임워크용 라이브러리·자료 목록",
-     "stars": 4596,
+     "stars": 4597,
      "lang": "PowerShell",
      "topics": [
       "awesome",
@@ -596,7 +596,7 @@
      "url": "https://github.com/dawdle-deer/awesome-learn-gamedev",
      "desc": "A curated collection of game development learning resources",
      "descKo": "게임 개발을 배울 수 있는 학습 자료 모음",
-     "stars": 3667,
+     "stars": 3668,
      "lang": "",
      "topics": [
       "awesome",
@@ -612,7 +612,7 @@
      "url": "https://github.com/Calinou/awesome-gamedev",
      "desc": "A collection of free software and free culture resources for making amazing games. (mirror)",
      "descKo": "무료 소프트웨어·에셋 위주의 게임 제작 자료 목록",
-     "stars": 3299,
+     "stars": 3301,
      "lang": "",
      "topics": [
       "awesome",
