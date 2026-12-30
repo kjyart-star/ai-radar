@@ -2052,7 +2052,7 @@
   .to-top:hover{ background:#3a3a3a; }
   .to-top svg{ width:20px; height:20px; }
   @media (max-width:720px){ .to-top{ right:14px; bottom:14px; } }
-  @media (prefers-reduced-motion:reduce){ .to-top{ transition:none; } }
+  @media (prefers-reduced-motion:reduce){ .to-top{ transition:none; } .cvh.cvh-ghost{ transition:none !important; } }
   .hs-pk{ margin-top:18px; }
   .hs-intro{ position:relative; overflow:hidden; border-radius:var(--r-card); min-height:120px; display:flex; align-items:flex-end; background:#2d2d2d; }
   .hs-intro .cvi-box{ position:absolute; top:0; left:0; right:0; bottom:0; }
@@ -2134,11 +2134,13 @@
   /* ---------- 홈 히어로 · 내 구독 · 통합 검색 · 마무리 띠 · 푸터 ---------- */
   /* 글꼴은 표지 제호·영문 제목에 쓰는 글자만 담은 부분 파일이다. 문구를 바꾸면 다시 받아야 한다. */
   @font-face{ font-family:"Archivo Cover"; font-weight:900; font-display:swap; src:url("/assets/fonts/archivo-cover.woff2") format("woff2"); }
-  .cvh{ position:relative; height:clamp(620px,94vh,860px); overflow:hidden; background:var(--cv-bg); color:var(--cv-tx); transition:background-color .35s ease; }
+  .cvh{ position:relative; height:clamp(620px,94vh,860px); overflow:hidden; background:var(--cv-bg); color:var(--cv-tx); }
+  .cvh-wrap{ position:relative; overflow:hidden; }
+  .cvh.cvh-ghost{ position:absolute; top:0; left:0; right:0; z-index:5; pointer-events:none; will-change:opacity; transition:opacity .55s ease; }
   .cvh[data-cv="a"]{ --cv-bg:#b6ff3f; --cv-tx:#16200a; --cv-mast:#2036ff; }
   .cvh[data-cv="b"]{ --cv-bg:#0b3038; --cv-tx:#eaf4f1; --cv-mast:#ff9a4d; }
   .cvh-mast{ position:absolute; left:0; right:0; top:calc(var(--navh) + 22px); text-align:center; white-space:nowrap; color:var(--cv-mast);
-             font-family:"Archivo Cover","Arial Black",sans-serif; font-weight:900; font-size:min(20.6vw,340px); line-height:.76; letter-spacing:-.02em; transition:color .35s ease; }
+             font-family:"Archivo Cover","Arial Black",sans-serif; font-weight:900; font-size:min(20.6vw,340px); line-height:.76; letter-spacing:-.02em; }
   .cvh-art{ position:absolute; left:50%; bottom:92px; height:min(calc(100% - var(--navh) - 118px),45vw,620px); width:auto; aspect-ratio:1; max-width:none; transform:translateX(-50%); }
   .cvh-in{ position:absolute; left:0; right:0; bottom:142px; width:min(var(--max),calc(100% - 48px)); margin:0 auto; display:flex; justify-content:space-between; align-items:flex-end; }
   .cvh-l{ width:25%; }
@@ -11729,7 +11731,7 @@ function cvhHtml(){
     sw += "<button type='button' class='cvh-sw' data-cvh='" + i + "' aria-pressed='" + (i === cvhCur) + "' aria-label='표지 " + (i + 1) + " 보기'>" +
       "<span class='cvh-sw-" + CVH_ART[i] + "'><img src='" + esc(cvhSrc(CVH_ART[i], 800)) + "' alt='' loading='lazy'></span></button>";
   }
-  return "<section class='cvh" + (first ? " cvh-first" : "") + "' id='homeCover' data-cv='" + k + "'>" +
+  return "<div class='cvh-wrap'><section class='cvh" + (first ? " cvh-first" : "") + "' id='homeCover' data-cv='" + k + "'>" +
     "<div class='cvh-mast' aria-hidden='true'>" + cvhMast(cvhCur) + "</div>" +
     "<img class='cvh-art' srcset='" + cvhSet(k) + "' sizes='" + cvhSizes(k) + "' src='" + esc(cvhSrc(k)) + "' alt='' fetchpriority='high'>" +
     "<div class='cvh-br' aria-hidden='true'>Today</div><div class='cvh-date' aria-hidden='true'>" + (now.getMonth() + 1) + ". " + now.getFullYear() + ".</div>" +
@@ -11743,7 +11745,7 @@ function cvhHtml(){
         "<span>도구, 뉴스, 공모전, 지원사업 검색</span><kbd>/</kbd></button>" +
       "<div class='cvh-line' id='cvhDue'></div><div class='cvh-line' id='cvhRank'></div>" +
       "<div class='cvh-sws' role='group' aria-label='표지 고르기'>" + sw + "</div>" +
-    "</div></section>";
+    "</div></section></div>";
 }
 function cvhPut(id, href, label, title, out){
   var el = document.getElementById(id);
@@ -11760,19 +11762,64 @@ document.addEventListener("click", function(e){
   var b = e.target && e.target.closest ? e.target.closest("[data-cvh]") : null;
   var box = document.getElementById("homeCover");
   if (!b || !box) return;
-  var n = Number(b.getAttribute("data-cvh")), all = box.querySelectorAll("[data-cvh]"), im = box.querySelector(".cvh-art");
+  var n = Number(b.getAttribute("data-cvh")), all = box.querySelectorAll("[data-cvh]");
   if (n === cvhCur || !CVH_ART[n]) return;
   cvhCur = n;
   for (var i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", String(i === n));
-  box.setAttribute("data-cv", CVH_ART[n]);
-  im.sizes = cvhSizes(CVH_ART[n]);
-  im.srcset = cvhSet(CVH_ART[n]);
-  im.src = cvhSrc(CVH_ART[n]);
+  cvhReady(n).then(function(im){ if (n === cvhCur) cvhSwap(n, im); });
+});
+/* 마우스를 올리거나 키보드로 옮겨 오면 그 표지를 미리 받아 둔다 */
+["pointerover", "focusin"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    var b = e.target && e.target.closest ? e.target.closest("[data-cvh]") : null;
+    if (b) cvhReady(Number(b.getAttribute("data-cvh")));
+  });
+});
+/* 그림과 그 표지 글꼴이 바로 그릴 수 있는 상태가 되면 그림 요소를 넘긴다. 늦어도 4초 뒤에는 넘어간다 */
+var cvhImgs = {};
+function cvhReady(n){
+  var k = CVH_ART[n], im = cvhImgs[k], font = { c:"Orbitron Cover", e:"Gothic Cover" }[k], jobs;
+  if (!im){
+    im = cvhImgs[k] = new Image();
+    im.className = "cvh-art"; im.alt = "";
+    im.sizes = cvhSizes(k); im.srcset = cvhSet(k); im.src = cvhSrc(k);
+  }
+  jobs = [im.decode ? im.decode()["catch"](function(){}) : new Promise(function(ok){
+    if (im.complete) ok(); else { im.onload = ok; im.onerror = ok; }
+  })];
+  if (document.fonts && document.fonts.load){
+    if (font) jobs.push(document.fonts.load("40px '" + font + "'", "RADAR")["catch"](function(){}));
+    if (k === "c") jobs.push(document.fonts.load("40px 'Brush Cover'", "Today")["catch"](function(){}));
+  }
+  return Promise.race([Promise.all(jobs), new Promise(function(ok){ setTimeout(ok, 4000); })]).then(function(){ return im; });
+}
+/* 지금 표지를 그대로 떠서 위에 얹고, 아래를 새 표지로 바꾼 뒤 위를 서서히 걷어 낸다 */
+function cvhSwap(n, im){
+  var box = document.getElementById("homeCover");
+  if (!box || box.getAttribute("data-cv") === CVH_ART[n]) return;
+  var wrap = box.parentNode, old = box.querySelector(".cvh-art"), prev = wrap.querySelector(".cvh-ghost"), ghost, ids, i;
+  if (prev) wrap.removeChild(prev);
+  ghost = box.cloneNode(true);
+  ghost.className = "cvh cvh-ghost";
+  ghost.removeAttribute("id");
+  ghost.setAttribute("aria-hidden", "true");
+  ids = ghost.querySelectorAll("[id]");
+  for (i = 0; i < ids.length; i++) ids[i].removeAttribute("id");
+  ids = ghost.querySelectorAll("a,button");
+  for (i = 0; i < ids.length; i++){ ids[i].tabIndex = -1; ids[i].removeAttribute("data-cvh"); }
   box.className = "cvh";
+  old.parentNode.replaceChild(im, old);
+  i = ghost.querySelector(".cvh-art");
+  i.parentNode.replaceChild(old, i);
+  wrap.appendChild(ghost);
+  box.setAttribute("data-cv", CVH_ART[n]);
   box.querySelector(".cvh-mast").textContent = cvhMast(n);
   document.getElementById("cvhText").innerHTML = cvhText(n);
   cvhNews();
-});
+  ghost.getBoundingClientRect();          /* 시작 상태를 한 번 그리게 한다 */
+  ghost.style.opacity = "0";
+  setTimeout(function(){ if (ghost.parentNode) ghost.parentNode.removeChild(ghost); }, 650);
+}
 
 function renderHome(){
   setKicker(["AI 레이더"]);
