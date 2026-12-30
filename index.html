@@ -2450,6 +2450,10 @@
   .af-t{ display:block; padding:14px 18px 18px; }
   .af-t b{ display:block; font-size:16.5px; font-weight:600; line-height:1.4; word-break:keep-all; }
   .af-t span{ display:block; margin-top:8px; font-size:14px; color:var(--radar); }
+  .af.soon:hover{ transform:none; background:var(--fill); }
+  .af.soon:hover .cvi{ transform:none; }
+  .af.soon .af-t > span{ color:var(--muted-dark); }
+  .ad-in .ad-soon,.ad-in .ad-soon:hover{ background:rgba(40,40,40,.9); color:rgba(255,255,255,.75); border-color:rgba(255,255,255,.2); cursor:default; transform:none; }
   @media (max-width:960px){ .af-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:560px){ .af-grid{ grid-template-columns:1fr; } }
 
@@ -3139,7 +3143,8 @@ function linkify(s){
 /* ============ 광고(배너) 자리 ============
    배너를 늘리거나 바꿀 때는 이 배열만 고친다. 자리는 홈(home) · AI 도구(tools) · 뉴스리포트(newsrep)
    세 곳이고 전부 adSlot(위치키) 하나로 그린다. pos 가 그 자리인 배너를 쓰고, 없으면 그 자리는
-   통째로 사라진다(배열을 비우면 세 곳 다). 자사 서비스라 「광고 · 운영사 서비스」 표시를 늘 붙인다. */
+   통째로 사라진다(배열을 비우면 세 곳 다). 자사 서비스라 「광고 · 운영사 서비스」 표시를 늘 붙인다.
+   open:true 를 적은 배너만 링크가 걸린다. 없으면 버튼 자리에 「준비 중」이 나온다. */
 var AD_BANNERS = [
   { id:"cookieplay", tag:"쿠키플레이", title:"젊고 창의적이며 즐거운 AI 놀이터", sub:"만들고, 편집하고, 듣고, 보는 것까지 한곳에서.",
     cta:"놀러 가기", href:"https://cookieplay.app/", img:"assets/covers/banner-cookieplay-crew.webp" },
@@ -3173,22 +3178,23 @@ function adSlot(pos){
   var href = ctSafeUrl(adLink(b));
   if (!href) return "";
   var img = b.img ? (/^https?:\/\//.test(b.img) ? ctSafeUrl(b.img) : BASE + b.img) : "";
-  return "<aside class='ad" + (pos === "home" ? " ad-lg" : "") + "' aria-label='광고'><a class='ad-in' href='" + esc(href) + "' target='_blank' rel='noopener sponsored'" +
-    " data-ad='" + esc(pos) + "' data-adid='" + esc(b.id || "") + "'" +
+  return "<aside class='ad" + (pos === "home" ? " ad-lg" : "") + "' aria-label='광고'>" +
+    (b.open ? "<a class='ad-in' href='" + esc(href) + "' target='_blank' rel='noopener sponsored' data-ad='" + esc(pos) + "'" : "<div class='ad-in'") +
+    " data-adid='" + esc(b.id || "") + "'" +
     (img ? " style=\"background-image:url('" + esc(img) + "')\"" : "") + ">" +
     "<span class='ad-txt'><i class='ad-tag'>" + esc(b.tag || "") + "</i><b>" + esc(b.title || "") + "</b>" +
     (b.sub ? "<span>" + esc(b.sub) + "</span>" : "") + "</span>" +
-    "<span class='btn solid'>" + esc(b.cta || "열기") + "</span>" +
-    "<span class='ad-flag'>광고 · 운영사 서비스</span></a></aside>";
+    (b.open ? "<span class='btn solid'>" + esc(b.cta || "열기") + "</span>" : "<span class='btn ad-soon'>준비 중</span>") +
+    "<span class='ad-flag'>광고 · 운영사 서비스</span></" + (b.open ? "a" : "div") + "></aside>";
 }
 /* 홈 아래쪽 「쿠키플레이 층별 안내」 — 대표 배너를 뺀 여섯 서비스를 작은 이미지 카드로 */
 function adFloors(){
   var cards = AD_BANNERS.filter(function(b){ return b.id !== "cookieplay"; }).map(function(b){
     var href = ctSafeUrl(adLink(b));
     if (!href) return "";
-    return "<a class='af' href='" + esc(href) + "' target='_blank' rel='noopener sponsored' data-ad='home-floor' data-adid='" + esc(b.id) + "'>" +
+    return (b.open ? "<a class='af' href='" + esc(href) + "' target='_blank' rel='noopener sponsored' data-ad='home-floor' data-adid='" + esc(b.id) + "'>" : "<div class='af soon'>") +
       "<span class='cvi-box lt'><img class='cvi' src='" + esc(BASE + b.img) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\"></span>" +
-      "<span class='af-t'><i class='ad-tag'>" + esc(b.tag) + "</i><b>" + esc(b.title) + "</b><span>바로가기 →</span></span></a>";
+      "<span class='af-t'><i class='ad-tag'>" + esc(b.tag) + "</i><b>" + esc(b.title) + "</b><span>" + (b.open ? "바로가기 →</span></span></a>" : "준비 중</span></span></div>");
   }).join("");
   if (!cards) return "";
   return "<section class='section paper hm-sec'><div class='inner'><div class='hm-head'><div class='hm-head-l'><h2>쿠키플레이 층별 안내</h2>" +
@@ -13107,7 +13113,8 @@ C.addEventListener("click", function(e){
 window.addEventListener("hashchange", function(){ if (document.querySelector(".lc-box")) fbClose(); });
 
 /* ============ 애플시드 서비스 (#apps) ============
-   자사 서비스 소개. 목록은 data/services.json 만 고치면 된다. */
+   자사 서비스 소개. 목록은 data/services.json 만 고치면 된다.
+   open 에 id 가 있는 서비스만 링크가 열린다. 나머지는 전부 「준비 중」(대표가 공개하라고 한 것만 open 에 넣는다). */
 var SVC_SNAP = BASE + "data/services.json";
 var svcData = null, svcGroup = "전체";
 function loadServices(){
@@ -13117,7 +13124,9 @@ function loadServices(){
     return svcData;
   });
 }
+function svcOpen(s){ return !!svcData && svcData.open instanceof Array && svcData.open.indexOf(s.id) >= 0; }
 function svcHref(s){
+  if (!svcOpen(s)) return "";
   if (s.self) return BASE + "#home";
   var u = tlHttps(s.url);
   if (!u) return "";
@@ -13137,12 +13146,13 @@ function svcImg(s){
     (src ? "<img src='" + esc(src) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "") + "</span>";
 }
 function svcCard(s){
+  var open = svcOpen(s), badge = open ? s.badge : "준비 중";
   return "<article class='sv-card'>" + svcImg(s) + "<div class='sv-bd'>" +
-    (s.badge ? "<span class='sv-badge'>" + esc(s.badge) + "</span>" : "") +
+    (badge ? "<span class='sv-badge'>" + esc(badge) + "</span>" : "") +
     "<h3>" + esc(s.name) + "</h3><p class='sv-tl'>" + esc(s.tagline) + "</p><p class='sv-desc'>" + esc(s.desc) + "</p>" +
     "<p class='sv-pf'>" + (s.platforms || []).map(function(p){ return "<span class='tag'>" + esc(p) + "</span>"; }).join("") + "</p>" +
-    "<div class='sv-acts'>" + svcGo(s, "btn sv-go", s.badge === "준비 중" ? "페이지 보기" : "바로 쓰기") +
-      (s.toolId ? "<a class='sv-sub' href='" + esc(tlTabHref("list")) + "' data-svctool='" + esc(s.name) + "'>도구 정보 보기</a>" : "") +
+    "<div class='sv-acts'>" + svcGo(s, "btn sv-go", "바로 쓰기") +
+      (open && s.toolId ? "<a class='sv-sub' href='" + esc(tlTabHref("list")) + "' data-svctool='" + esc(s.name) + "'>도구 정보 보기</a>" : "") +
     "</div></div></article>";
 }
 function renderApps(){
