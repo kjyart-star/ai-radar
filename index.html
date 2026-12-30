@@ -2425,6 +2425,16 @@
 
   .ad-tag{ display:inline-block; margin:0 0 8px; padding:2px 10px; border-radius:999px; background:rgba(255,255,255,.16); font-style:normal; font-size:13px; font-weight:500; color:#fff; }
   .ad-lg .ad-in{ min-height:220px; }
+  /* 쿠키플레이 대표 배너: 인물 다섯이 잘리지 않게 그림 전체를 오른쪽에 두고, 왼쪽은 그림 배경색으로 잇는다 */
+  .ad-in[data-adid="cookieplay"]{ min-height:330px; background-color:#090d10; background-size:auto 100%; }
+  .ad-in[data-adid="cookieplay"]::before{ background:linear-gradient(90deg,#090d10 0,#090d10 calc(100% - 770px),rgba(9,13,16,0) calc(100% - 480px)); }
+  @media (max-width:960px){   /* 좁으면 그림 위, 글 아래 */
+    .ad-in[data-adid="cookieplay"]{ --ah:min(60vw,330px); display:block; min-height:0; padding:calc(var(--ah) + 12px) 24px 92px; background-size:auto var(--ah); background-position:right top; }
+    .ad-in[data-adid="cookieplay"]::before{ background:linear-gradient(180deg,rgba(9,13,16,0) 0,rgba(9,13,16,0) calc(var(--ah) - 44px),#090d10 var(--ah)); }
+    .ad-in[data-adid="cookieplay"] .ad-txt{ display:block; max-width:none; margin:0; }
+    .ad-in[data-adid="cookieplay"] .btn{ left:24px; bottom:24px; }
+    .ad-in[data-adid="cookieplay"] .ad-flag{ top:auto; bottom:30px; left:auto; right:16px; }   /* 인물 얼굴을 가리지 않게 */
+  }
   .ad-flag-i{ margin-left:12px; padding:3px 10px; border-radius:999px; background:var(--fill-2); font-size:13px; color:var(--muted-dark); }
   .af-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
   .af{ display:flex; flex-direction:column; border-radius:var(--r-card); overflow:hidden; background:var(--fill); transition:transform var(--ease),background var(--ease); }
@@ -3126,7 +3136,7 @@ function linkify(s){
    통째로 사라진다(배열을 비우면 세 곳 다). 자사 서비스라 「광고 · 운영사 서비스」 표시를 늘 붙인다. */
 var AD_BANNERS = [
   { id:"cookieplay", tag:"쿠키플레이", title:"젊고 창의적이며 즐거운 AI 놀이터", sub:"만들고, 편집하고, 듣고, 보는 것까지 한곳에서.",
-    cta:"놀러 가기", href:"https://cookieplay.app/", img:"assets/covers/banner-cookieplay.jpg" },
+    cta:"놀러 가기", href:"https://cookieplay.app/", img:"assets/covers/banner-cookieplay-crew.webp" },
   { id:"dream", tag:"쿠키드림", title:"한 줄 설명으로 이미지와 영상을", sub:"여러 생성 모델을 골라 바로 만들어 보세요.",
     cta:"쿠키드림에서 만들기", href:"https://cookieplay.app/cookiedream/app", img:"assets/covers/banner-dream.jpg" },
   { id:"cinema", tag:"쿠키시네마", title:"AI로 만든 영화를 보는 곳", sub:"다른 사람이 만든 AI 영화를 감상해 보세요.",
