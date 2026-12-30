@@ -2315,12 +2315,11 @@
   .endband{ padding:30px 16px 0; }
   .eb{ position:relative; width:min(1400px,100%); min-height:400px; margin:0 auto; border-radius:var(--r-lg); overflow:hidden; background:#1c1c1c;
        display:flex; align-items:center; justify-content:center; text-align:center; }
-  .eb-bg{ position:absolute; top:0; left:0; right:0; bottom:0;
-          -webkit-mask-image:radial-gradient(ellipse 72% 82% at 50% 50%,#000 42%,transparent 100%); mask-image:radial-gradient(ellipse 72% 82% at 50% 50%,#000 42%,transparent 100%); }
+  .eb-bg{ position:absolute; top:0; left:0; right:0; bottom:0; }
   .eb-bg img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .eb::after{ content:""; position:absolute; top:0; left:0; right:0; bottom:0; pointer-events:none;
-              background:radial-gradient(ellipse 52% 62% at 50% 50%,rgba(14,14,14,.9) 0%,rgba(14,14,14,.72) 55%,rgba(14,14,14,0) 100%); }
-  .eb-in{ position:relative; z-index:2; padding:40px 24px; max-width:760px; }
+  /* 인물은 양옆, 글은 가운데 빈 자리. 아래쪽 책상을 비우려고 글을 조금 위로 둔다 */
+  .eb-in{ position:relative; left:18px; z-index:2; padding:28px 0 64px; max-width:550px; }
+  .eb-in h2,.eb-in p{ text-wrap:balance; }
   .eb-in h2{ margin:0; font-size:clamp(30px,4vw,44px); font-weight:600; letter-spacing:-.03em; line-height:1.2; word-break:keep-all; }
   .eb-in p{ margin:14px 0 0; font-size:17px; line-height:1.65; color:rgba(255,255,255,.82); word-break:keep-all; }
   .eb-btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:26px; }
@@ -2331,6 +2330,13 @@
   .eb-btns a:hover{ transform:translateY(-2px); }
   .eb-w:hover{ background:var(--radar); }
   .eb-d:hover{ border-color:var(--radar); }
+  /* 가운데 자리가 글보다 좁아지는 폭부터는 그림 위, 글 아래 */
+  @media (max-width:1399px){
+    .eb{ display:block; background:#161616; }
+    .eb-bg{ position:static; }
+    .eb-bg img{ height:auto; max-height:420px; object-position:50% 100%; }
+    .eb-in{ left:0; max-width:none; padding:26px 24px 36px; }
+  }
   /* 푸터 */
   footer{ margin-top:30px; padding:44px 24px 56px; }
   .fz{ width:min(var(--max),100%); margin:0 auto; display:grid; grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr)); gap:34px 28px; }
@@ -3978,8 +3984,8 @@ function smBind(){
 function buildFoot(){
   var band = document.getElementById("endBand"), ft = document.getElementById("footCols");
   if (band){
-    band.innerHTML = "<div class='eb'><div class='eb-bg'><img src='" + esc(BASE + "assets/covers/band-mosaic.jpg") + "' alt='' loading='lazy' onerror=\"this.style.display='none'\"></div>" +
-      "<div class='eb-in'><h2>오늘 필요한 AI, 한 화면에서</h2>" +
+    band.innerHTML = "<div class='eb'><div class='eb-bg'><picture><source media='(max-width:1399px)' srcset='" + esc(BASE + "assets/covers/band-crew-m.webp") + "'><img src='" + esc(BASE + "assets/covers/band-crew.webp") + "' alt='' loading='lazy' onerror=\"this.style.display='none'\"></picture></div>" +
+      "<div class='eb-in'><h2>오늘 필요한 AI, 한&nbsp;화면에서</h2>" +
       "<p>뉴스와 공모전·지원사업 마감부터 도구 순위, 구독료까지. 매일 여는 AI 정보 포털입니다.</p>" +
       "<div class='eb-btns'><a class='eb-w' href='" + esc(tlTabHref("find")) + "'>내게 맞는 AI 찾기</a>" +
       "<a class='eb-d' href='" + esc(BASE + "#subs") + "'>구독료 계산하기</a></div></div></div>";
