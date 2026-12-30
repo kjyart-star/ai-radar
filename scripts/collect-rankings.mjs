@@ -104,6 +104,7 @@ async function itch(today) {
 }
 
 /* 차트 페이지의 Next.js 서버 렌더 데이터에서 initialChartItems 배열만 꺼낸다. */
+/* 서비스 준비 중이라 곡 주소는 싣지 않는다. */
 async function cookiemusic() {
   const html = await get("https://cookieplay.app/music/charts", {}, "text");
   const flight = [...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)].map((m) => JSON.parse(m[1])).join("");
@@ -120,7 +121,6 @@ async function cookiemusic() {
     name: x.track?.title,
     org: x.track?.album?.artist?.name,
     score: x.play_count,
-    url: `https://cookieplay.app/music/tracks/${x.track_id}`,
     image: x.track?.album?.cover_url || undefined,
   }));
   return { asOf: rows[0].period_date, items, valid: (s) => Number.isInteger(s) && s >= 0 };
@@ -209,8 +209,8 @@ const NEW_BOARDS = {
     collect: itch,
   },
   cookiemusic: {
-    label: "쿠키뮤직", source: "쿠키뮤직(운영사 서비스)", sourceUrl: "https://cookieplay.app/music/charts",
-    basis: "쿠키뮤직 일간 차트 순위(표시 수치는 재생수)", unit: "회",
+    label: "쿠키뮤직", source: "쿠키뮤직(운영사 서비스)",
+    basis: "쿠키뮤직 일간 차트 순위(표시 수치는 재생수) · 서비스 준비 중", unit: "회",
     collect: cookiemusic,
   },
   steamindie: steamBoard("스팀 인디", "인디게임", "&tags=492"),

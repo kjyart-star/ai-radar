@@ -330,8 +330,7 @@
       "key": "cookiemusic",
       "label": "쿠키뮤직",
       "source": "쿠키뮤직(운영사 서비스)",
-      "sourceUrl": "https://cookieplay.app/music/charts",
-      "basis": "쿠키뮤직 일간 차트 순위(표시 수치는 재생수)",
+      "basis": "쿠키뮤직 일간 차트 순위(표시 수치는 재생수) · 서비스 준비 중",
       "unit": "회",
       "asOf": "2026-12-30",
       "items": [
@@ -340,7 +339,6 @@
           "name": "우리이야기 (v2)",
           "org": "xen",
           "score": 47,
-          "url": "https://cookieplay.app/music/tracks/5df807d5-7807-4196-9d9e-59a41914da5c",
           "image": "https://cookiemusic-cdn.kjyart.workers.dev/covers/5df807d5-7807-4196-9d9e-59a41914da5c.jpeg"
         },
         {
@@ -348,7 +346,6 @@
           "name": "루프 속의 사랑",
           "org": "xen",
           "score": 40,
-          "url": "https://cookieplay.app/music/tracks/6beedce8-b9c9-418c-a338-38333f8116d3",
           "image": "https://qdldfwzygnxlstxqojtq.supabase.co/storage/v1/object/public/avatars/ugc-image-6beedce8-b9c9-418c-a338-38333f8116d3-1790060338659.jpg"
         },
         {
@@ -356,7 +353,6 @@
           "name": "첫 설레임의 행성",
           "org": "xen",
           "score": 29,
-          "url": "https://cookieplay.app/music/tracks/738fb848-4dba-4356-b8b6-c37674c0be5b",
           "image": "https://qdldfwzygnxlstxqojtq.supabase.co/storage/v1/object/public/avatars/ugc-image-738fb848-4dba-4356-b8b6-c37674c0be5b-1790059896461.png"
         },
         {
@@ -364,7 +360,6 @@
           "name": "Dance of the Beautiful Monster",
           "org": "xen",
           "score": 18,
-          "url": "https://cookieplay.app/music/tracks/cfcc33b8-df9f-4205-a33f-190ad1c1340c",
           "image": "https://qdldfwzygnxlstxqojtq.supabase.co/storage/v1/object/public/avatars/cb590d8b-7944-4543-b6fd-ae517de687df-extracted-cover-6c8235f4-cace-48a9-b5b2-d9011ed93484.jpeg"
         },
         {
@@ -372,7 +367,6 @@
           "name": "빛나는 우리 순간",
           "org": "xen",
           "score": 26,
-          "url": "https://cookieplay.app/music/tracks/f11d30c7-0794-443d-82fc-cfd657849432",
           "image": "https://qdldfwzygnxlstxqojtq.supabase.co/storage/v1/object/public/avatars/ugc-image-f11d30c7-0794-443d-82fc-cfd657849432-1790060193386.jpg"
         },
         {
@@ -380,7 +374,6 @@
           "name": "Hybrid Pulse",
           "org": "xen",
           "score": 18,
-          "url": "https://cookieplay.app/music/tracks/ca76071e-ac77-4615-bf66-ea3a3b00c50e",
           "image": "https://qdldfwzygnxlstxqojtq.supabase.co/storage/v1/object/public/avatars/cb590d8b-7944-4543-b6fd-ae517de687df-extracted-cover-07b946b4-c407-49ce-b921-d7ad827d5681.jpeg"
         },
         {
@@ -388,7 +381,6 @@
           "name": "내 맘의 터닝포인트",
           "org": "xen",
           "score": 17,
-          "url": "https://cookieplay.app/music/tracks/49b5c3cd-f220-45fb-ad3f-1b0f2abd2981",
           "image": "https://qdldfwzygnxlstxqojtq.supabase.co/storage/v1/object/public/avatars/cb590d8b-7944-4543-b6fd-ae517de687df-extracted-cover-f0ed586c-411e-4aa5-ac14-14a345ef4380.jpeg"
         },
         {
@@ -396,7 +388,6 @@
           "name": "조용히좀해",
           "org": "xen",
           "score": 7,
-          "url": "https://cookieplay.app/music/tracks/b719ad7e-1494-4296-ac29-e99a49d4b59d",
           "image": "https://qdldfwzygnxlstxqojtq.supabase.co/storage/v1/object/public/avatars/cb590d8b-7944-4543-b6fd-ae517de687df-extracted-cover-216aa9f8-6877-4f73-9b79-7e551414657a.jpeg"
         },
         {
@@ -404,7 +395,6 @@
           "name": "우리이야기",
           "org": "xen",
           "score": 30,
-          "url": "https://cookieplay.app/music/tracks/a3a97711-2acc-438d-bd5e-bf88744f5d04",
           "image": "https://cookiemusic-cdn.kjyart.workers.dev/covers/a3a97711-2acc-438d-bd5e-bf88744f5d04.jpeg"
         },
         {
@@ -412,7 +402,6 @@
           "name": "지금이순간 (v2)",
           "org": "xen",
           "score": 26,
-          "url": "https://cookieplay.app/music/tracks/ef4f0f54-87f3-4e9b-a1ee-2599258f425a",
           "image": "https://cookiemusic-cdn.kjyart.workers.dev/covers/ef4f0f54-87f3-4e9b-a1ee-2599258f425a.jpeg"
         }
       ]

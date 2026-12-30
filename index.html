@@ -5712,7 +5712,8 @@ function tlCardHtml(t, o){
   var site = tlHttps(t.url);
   /* 요금·무료 조건·한국어를 모두 모르면 「확인 필요」를 세 번 쓰지 않고 한 줄로 접는다 */
   var unk = !o.compact && tlEmpty(t.price) && tlEmpty(t.freeNote) && t.koreanUI == null;
-  if (t.freeStart === true) badges += "<span class='ok'>무료 시작</span>";
+  if (t.soon) badges += "<span class='na'>준비 중</span>";
+  else if (t.freeStart === true) badges += "<span class='ok'>무료 시작</span>";
   else if (t.freeStart == null && !o.compact && !unk) badges += "<span class='na'>무료 여부 확인 필요</span>";
   if (t.koreanUI === true) badges += "<span class='ok'>한국어 화면</span>";
   else if (t.koreanUI == null && !o.compact && !unk) badges += "<span class='na'>한국어 확인 필요</span>";
@@ -5785,7 +5786,8 @@ function tlRecipeDraw(el, D, o){
     var chain = steps.map(function(s, i){
       var t = byId[s.tool];
       return "<span class='rc-st'>" + (i ? "<i class='rc-ar'>→</i>" : "") +
-        (t ? "<a class='rc-chip' href='" + esc(tlHttps(t.url) || "#") + "' target='_blank' rel='noopener noreferrer'>" + tlToolLogo(t, 20) + esc(t.name) + "</a>"
+        (t && t.soon ? "<span class='rc-chip'>" + tlToolLogo(t, 20) + esc(t.name) + " · 준비 중</span>"
+           : t ? "<a class='rc-chip' href='" + esc(tlHttps(t.url) || "#") + "' target='_blank' rel='noopener noreferrer'>" + tlToolLogo(t, 20) + esc(t.name) + "</a>"
            : "<span class='rc-chip'>" + tlLogoBox(s.tool, s.tool, 20) + esc(s.tool) + "</span>") + "</span>";
     }).join("");
     var steplist = steps.map(function(s){
@@ -6704,8 +6706,8 @@ function renderTools(){
   function findMatch(){
     var f = toolsFind;
     var hit = tools.filter(function(t){
-      if (t.category !== f.cat) return false;
-      if (f.free && t.freeStart !== true) return false;
+      if (t.soon || t.category !== f.cat) return false;
+      if (f.free&& t.freeStart !== true) return false;
       if (f.ko && t.koreanUI !== true) return false;
       return true;
     });

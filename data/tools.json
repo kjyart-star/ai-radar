@@ -15,7 +15,6 @@
   {
    "id": "cookiedream",
    "name": "쿠키드림",
-   "url": "https://cookieplay.app",
    "category": "영상",
    "desc": "이미지·영상·음성을 한곳에서 만드는 AI 생성 서비스",
    "koreanUI": true,
@@ -25,8 +24,8 @@
    "priceMonthly": null,
    "priceCurrency": "KRW",
    "checkedAt": "2026-12-23",
-   "source": "https://cookieplay.app/pricing",
-   "own": true
+   "own": true,
+   "soon": true
   },
   {
    "id": "runway",

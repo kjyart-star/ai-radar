@@ -1415,7 +1415,7 @@ function emitToolPage(t, idx) {
     : null;
 
   const body = `<div class="th">${logo(t, "")}<h1>${esc(t.name)}</h1></div>
-<ul class="chips"><li>${esc(c.label)}</li>${t.own ? '<li class="own">운영사 서비스</li>' : ""}</ul>
+<ul class="chips"><li>${esc(c.label)}</li>${t.own ? '<li class="own">운영사 서비스</li>' : ""}${t.soon ? "<li>준비 중</li>" : ""}</ul>
 <p class="sum">${esc(sum)}</p>
 ${dl([
   ["분야", c.label],
@@ -1427,7 +1427,7 @@ ${dl([
   ["확인일", d],
 ])}
 ${official ? `<p><a class="go" href="${esc(official)}" target="_blank" rel="nofollow noopener">공식 사이트 열기 →</a><a class="go sec" href="${SITE_BASE}/#subs">내 구독에 담기</a><a class="go sec" href="${SITE_BASE}/#tools?compare=${esc(t.id)}">다른 도구와 비교</a></p>` : `<p><a class="go sec" href="${SITE_BASE}/#subs">내 구독에 담기</a><a class="go sec" href="${SITE_BASE}/#tools?compare=${esc(t.id)}">다른 도구와 비교</a></p>`}
-<p class="src">확인일 ${esc(d)} · 출처: ${src ? `<a href="${esc(src)}" target="_blank" rel="nofollow noopener">요금·무료 조건 확인 페이지</a>` : `${NEED}(출처 미등록)`}${t.own ? " · 이 도구는 AI 레이더 운영사가 만든 서비스입니다." : ""}</p>
+<p class="src">확인일 ${esc(d)} · 출처: ${src ? `<a href="${esc(src)}" target="_blank" rel="nofollow noopener">요금·무료 조건 확인 페이지</a>` : t.soon ? "운영사 자료(서비스 준비 중)" : `${NEED}(출처 미등록)`}${t.own ? " · 이 도구는 AI 레이더 운영사가 만든 서비스입니다." : ""}</p>
 <h2>${esc(c.label)} 분야에서 이 도구를 볼 때</h2>
 <p>${esc(c.intro)}</p>
 <ul>${c.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
