@@ -11849,8 +11849,13 @@ function cvhReady(n){
     im.className = "cvh-art"; im.alt = "";
     im.sizes = cvhSizes(k); im.srcset = cvhSet(k); im.src = cvhSrc(k);
   }
-  jobs = [im.decode ? im.decode()["catch"](function(){}) : new Promise(function(ok){
-    if (im.complete) ok(); else { im.onload = ok; im.onerror = ok; }
+  /* 다 받은 뒤 펼치기(decode)는 최대 0.4초만 기다린다. 창이 가려지면 decode 가 끝나지 않는 브라우저가 있다 */
+  jobs = [new Promise(function(ok){
+    if (im.complete) return ok();
+    im.addEventListener("load", ok); im.addEventListener("error", ok);
+  }).then(function(){
+    if (!im.decode) return;
+    return Promise.race([im.decode()["catch"](function(){}), new Promise(function(ok){ setTimeout(ok, 400); })]);
   })];
   if (document.fonts && document.fonts.load){
     if (font) jobs.push(document.fonts.load("40px '" + font + "'", "RADAR")["catch"](function(){}));
