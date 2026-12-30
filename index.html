@@ -2135,7 +2135,7 @@
   /* 글꼴은 표지 제호·영문 제목에 쓰는 글자만 담은 부분 파일이다. 문구를 바꾸면 다시 받아야 한다. */
   @font-face{ font-family:"Archivo Cover"; font-weight:900; font-display:swap; src:url("/assets/fonts/archivo-cover.woff2") format("woff2"); }
   .cvh{ position:relative; height:clamp(620px,94vh,860px); overflow:hidden; background:var(--cv-bg); color:var(--cv-tx); }
-  .cvh-wrap{ position:relative; overflow:hidden; }
+  .cvh-wrap{ position:relative; overflow:hidden; margin-bottom:-1px; }
   .cvh.cvh-ghost{ position:absolute; top:0; left:0; right:0; z-index:5; pointer-events:none; will-change:opacity; transition:opacity .55s ease; }
   .cvh[data-cv="a"]{ --cv-bg:#b6ff3f; --cv-tx:#16200a; --cv-mast:#2036ff; }
   .cvh[data-cv="b"]{ --cv-bg:#0b3038; --cv-tx:#eaf4f1; --cv-mast:#ff9a4d; }
@@ -2161,17 +2161,22 @@
   .cvh-line a small{ color:var(--muted-dark); }
   .cvh-line a b{ margin-top:2px; font-size:16px; font-weight:600; line-height:1.45; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .cvh-sws{ display:flex; gap:6px; }
-  .cvh-sw{ width:46px; height:54px; padding:0; border:2px solid transparent; border-radius:var(--r-md); background:none; overflow:hidden; opacity:.6; transition:opacity var(--ease),border-color var(--ease); }
-  .cvh-sw:hover{ opacity:1; }
-  .cvh-sw[aria-pressed="true"]{ border-color:#fff; opacity:1; }
-  .cvh-sw:focus-visible{ outline:2px solid var(--radar); outline-offset:-2px; opacity:1; }
-  .cvh-sw span{ display:block; width:100%; height:100%; }
+  .cvh-sw{ width:46px; height:54px; padding:0; border:2px solid transparent; border-radius:var(--r-md); background:none; overflow:hidden; }
+  .cvh-sw[aria-pressed="true"]{ border-color:#fff; }
+  .cvh-sw:focus-visible{ outline:2px solid var(--radar); outline-offset:-2px; }
+  /* 어둡게 하는 건 덮개로 한다. 여기에 opacity 전환을 걸면 표지가 겹치는 동안 옛 테두리가 화면에 남는다 */
+  .cvh-sw span{ position:relative; display:block; width:100%; height:100%; }
+  .cvh-sw span::after{ content:""; position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(24,24,24,.42); }
+  .cvh-sw:hover span::after,.cvh-sw[aria-pressed="true"] span::after,.cvh-sw:focus-visible span::after{ display:none; }
   .cvh-sw img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0; }
   .cvh-sw-a{ background:#b6ff3f; } .cvh-sw-b{ background:#0b3038; }
+  .cvh-pp{ width:36px; height:54px; padding:0; display:grid; place-items:center; border-radius:var(--r-md); color:#d8d8d8; }
+  .cvh-pp:hover{ color:#fff; background:rgba(255,255,255,.1); }
+  .cvh-pp svg{ width:16px; height:16px; }
   .cvh-sw-c{ background:#f7f7f2; } .cvh-sw-d{ background:#3a2a10; }
   .cvh-sw-e img{ object-position:66% 40%; }
   /* 표지 아래쪽은 본문의 어두운 면으로 스며든다 */
-  .cvh::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:146px; z-index:1; pointer-events:none;
+  .cvh::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:147px; z-index:1; pointer-events:none;
                background:linear-gradient(to bottom,rgba(26,26,26,0) 0%,rgba(26,26,26,.32) 35%,rgba(26,26,26,.78) 70%,#1a1a1a 100%); }
   .cvh-in,.cvh-bar{ z-index:2; }
   .cvh a.cvh-h{ margin-top:10px; font-size:15px; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere;
@@ -2212,17 +2217,19 @@
     .cvh[data-cv="e"] .cvh-art{ left:0; top:0; bottom:auto; width:100%; height:100%; aspect-ratio:auto; object-fit:cover; object-position:50% 40%; transform:none; animation:none; }
     @media (max-width:1240px){ .cvh[data-cv="e"] .cvh-art{ object-position:0 40%; } .cvh[data-cv="e"] .cvh-in{ width:calc(100% - 48px); } }
     .cvh[data-cv="e"] .cvh-mast{ top:calc(var(--navh) + 20px); font-size:min(14vw,236px); letter-spacing:.19em; margin-right:-.19em; }
-    /* 얼굴이 가운데라 넓은 화면에서는 글을 왼쪽 빈 배경까지 내보낸다 */
-    .cvh[data-cv="e"] .cvh-in{ display:block; width:min(86vw,1440px); }
-    /* 아주 넓은 화면(브라우저 축소·큰 모니터): 사진을 더 키우지 않고 양옆을 사진 배경색으로 잇는다 */
+    .cvh[data-cv="e"] .cvh-in{ display:block; }
+    /* 사진은 크기를 고정하고 인물을 가운데보다 오른쪽에 둔다. 글은 아래 띠의 왼쪽 선에 맞고,
+       화면이 넓어지면 양옆을 사진 배경색으로 잇는다 */
+    @media (min-width:1241px){
+      .cvh[data-cv="e"] .cvh-art{ left:calc(50% - 710px); width:1640px;
+        -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 320px,#000 calc(100% - 320px),transparent 100%);
+        mask-image:linear-gradient(90deg,transparent 0,#000 320px,#000 calc(100% - 320px),transparent 100%); }
+    }
     @media (min-width:1640px){
       .cvh[data-cv="d"]{ background-image:radial-gradient(ellipse 780px 74% at calc(50% + 320px) 46%,#5a3f12 0%,#2f2410 46%,rgba(21,20,15,0) 100%),radial-gradient(ellipse 40% 60% at 6% 0%,#33290f 0%,rgba(21,20,15,0) 100%); }
-      .cvh[data-cv="e"] .cvh-art{ left:calc(50% - 820px); width:1640px;
-        -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 220px,#000 calc(100% - 220px),transparent 100%);
-        mask-image:linear-gradient(90deg,transparent 0,#000 220px,#000 calc(100% - 220px),transparent 100%); }
     }
-    .cvh[data-cv="e"] .cvh-l,.cvh[data-cv="e"] .cvh-r{ width:27vw; max-width:460px; }
-    .cvh[data-cv="e"] .cvh-l h1{ font-size:clamp(26px,2.7vw,44px); }
+    .cvh[data-cv="e"] .cvh-l,.cvh[data-cv="e"] .cvh-r{ width:27vw; max-width:345px; }
+    .cvh[data-cv="e"] .cvh-l h1{ font-size:clamp(26px,2.7vw,38px); }
     .cvh[data-cv="e"] .cvh-l p{ margin-top:12px; }
     .cvh[data-cv="e"] .cvh-r{ margin-top:20px; }
     .cvh[data-cv="e"] .cvh-r a b{ -webkit-line-clamp:2; }
@@ -2231,7 +2238,7 @@
       right:max(24px,calc(50% - 600px)); color:var(--cv-mast); font-family:"Gothic Cover",sans-serif; font-size:30px; line-height:1; }
     .cvh[data-cv="e"] .cvh-date::before{ content:""; flex:1; width:4px; background:currentColor; }
   }
-  .cvh-after{ padding-top:24px; }
+  .cvh-after{ position:relative; z-index:1; padding-top:24px; background:#1a1a1a; }
   .cvh-after .inner{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 28px; }
   .cvh-after .hm-quick{ margin:0; }
   .cvh-my{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
@@ -2360,11 +2367,18 @@
     .cvh-mast{ top:calc(var(--navh) + 26px); font-size:21vw; }
     .cvh-art{ bottom:auto; top:calc(var(--navh) + min(106vw,560px) - min(98vw,500px)); height:min(98vw,500px); }
     .cvh-in{ position:relative; bottom:auto; display:block; width:100%; padding:26px 18px 4px; background:#1a1a1a; color:#fff; }
+    .cvh-in,.cvh-bar{ box-shadow:0 1px 0 #1a1a1a; }
     .cvh-l,.cvh-r{ width:auto; }
     .cvh-r{ margin-top:24px; }
     .cvh-l h1{ font-size:clamp(32px,9.4vw,52px); }
-    .cvh-bar{ position:relative; bottom:auto; width:100%; padding:20px 18px 8px; border-radius:0; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
+    .cvh-bar{ position:relative; bottom:auto; width:100%; padding:20px 18px 8px; border-radius:0; background:#1a1a1a; -webkit-backdrop-filter:none; backdrop-filter:none; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
     .cvh-bar .hm-srch,.cvh-sws{ grid-column:1 / -1; }
+    /* 자동으로 넘어갈 때 아래 내용이 밀리지 않게 표지마다 글 높이를 같게 둔다 */
+    .cvh-l h1{ min-height:2.08em; }
+    .cvh-l p{ min-height:3.3em; }
+    .cvh-r{ min-height:158px; }
+    .cvh-r a b{ -webkit-line-clamp:2; min-height:2.7em; }
+    .cvh a.cvh-h{ -webkit-line-clamp:1; }
     .sp{ grid-template-columns:1fr; }
     .sc-list{ grid-template-columns:1fr; }
     .fz{ grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -11701,15 +11715,16 @@ function homeFillYoutube(){
 }
 
 /* ---- 홈 표지 (대표 지시 2026-12-31: 웹진 느낌의 히어로) ----
-   RADAR 의 가운데 D 자리에 레이더 접시를 단 주인공이 선다. 표지는 두 종류이고 날짜마다 번갈아 나온다.
+   RADAR 의 가운데 D 자리에 레이더 접시를 단 주인공이 선다. 표지는 다섯이고, 첫 표지(노트북 캐릭터)부터
+   5초마다 넘어간다(대표 지시 2026-12-31).
    옆과 아래의 표지 문구는 오늘 브리핑·마감·순위에서 온다. 자료가 없으면 그 칸만 숨는다. */
-var CVH_ART = ["a", "b", "c", "d", "e"], cvhCur = -1, cvhArts = [], cvhDate = "";
+var CVH_ART = ["d", "a", "b", "c", "e"], cvhCur = -1, cvhArts = [], cvhDate = "";
 /* 표지마다 다른 문구. 영문을 바꾸면 assets/fonts/archivo-cover.woff2 도 그 글자로 다시 받는다 */
 var CVH_COPY = [
+  ["Open one tab.\nKnow AI.", "도구 찾기부터 구독료 관리까지, AI를 쓰는 데 필요한 것을 한곳에서 봅니다."],
   ["What moved in AI today.", HOME_COPY.sub],
   ["Signals in.\nNoise out.", "쏟아지는 AI 소식에서 오늘 볼 것만 골라 모읍니다."],
   ["Catch it before it trends.", "새로 뜨는 AI 도구와 공모전 마감을 먼저 확인하세요."],
-  ["Open one tab.\nKnow AI.", "도구 찾기부터 구독료 관리까지, AI를 쓰는 데 필요한 것을 한곳에서 봅니다."],
   ["Read AI like a magazine.", "매일 새로 나오는 AI 소식을 잡지처럼 넘겨 보세요."]
 ];
 function cvhMast(n){ return CVH_ART[n] === "e" ? "AI RADAR" : "RADAR"; }
@@ -11728,11 +11743,11 @@ function cvhNews(){
 function cvhSet(k){
   return esc(cvhSrc(k, 800)) + (k === "e" ? " 1200w, " + esc(cvhSrc(k)) + " 2400w" : " 800w, " + esc(cvhSrc(k)) + " 1400w");
 }
-function cvhSizes(k){ return k === "e" ? "(max-width:960px) 180vw, 100vw" : "(max-width:960px) 460px, 680px"; }
+function cvhSizes(k){ return k === "e" ? "(max-width:960px) 180vw, 1640px" : "(max-width:960px) 460px, 680px"; }
 function cvhSrc(k, w){ return BASE + "assets/covers/hero-" + k + (w ? "-" + w : "") + ".webp"; }
 function cvhHtml(){
   var now = todaySeoul(), i, first = cvhCur < 0;   /* 등장 효과는 처음 그릴 때 한 번만 */
-  if (first) cvhCur = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5) % CVH_ART.length;
+  if (first) cvhCur = 0;
   var k = CVH_ART[cvhCur], sw = "";
   for (i = 0; i < CVH_ART.length; i++){
     sw += "<button type='button' class='cvh-sw' data-cvh='" + i + "' aria-pressed='" + (i === cvhCur) + "' aria-label='표지 " + (i + 1) + " 보기'>" +
@@ -11751,7 +11766,7 @@ function cvhHtml(){
         "<svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><circle cx='11' cy='11' r='7' stroke='currentColor' stroke-width='2'/><path d='M16.5 16.5 L21 21' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>" +
         "<span>도구, 뉴스, 공모전, 지원사업 검색</span><kbd>/</kbd></button>" +
       "<div class='cvh-line' id='cvhDue'></div><div class='cvh-line' id='cvhRank'></div>" +
-      "<div class='cvh-sws' role='group' aria-label='표지 고르기'>" + sw + "</div>" +
+      "<div class='cvh-sws' role='group' aria-label='표지 고르기'>" + sw + cvhPp() + "</div>" +
     "</div></section></div>";
 }
 function cvhPut(id, href, label, title, out){
@@ -11768,13 +11783,56 @@ function cvhRank(d){
 document.addEventListener("click", function(e){
   var b = e.target && e.target.closest ? e.target.closest("[data-cvh]") : null;
   var box = document.getElementById("homeCover");
+  if (e.target && e.target.closest && box && e.target.closest("[data-cvhpp]")){
+    cvhStop = !cvhStop;
+    box.querySelector("[data-cvhpp]").outerHTML = cvhPp();
+    box.querySelector("[data-cvhpp]").focus();
+    cvhArm();
+    return;
+  }
   if (!b || !box) return;
-  var n = Number(b.getAttribute("data-cvh")), all = box.querySelectorAll("[data-cvh]");
-  if (n === cvhCur || !CVH_ART[n]) return;
-  cvhCur = n;
-  for (var i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", String(i === n));
-  cvhReady(n).then(function(im){ if (n === cvhCur) cvhSwap(n, im); });
+  cvhGo(Number(b.getAttribute("data-cvh")));
+  cvhArm();                               /* 직접 고르면 5초를 처음부터 다시 센다 */
 });
+function cvhGo(n){
+  var box = document.getElementById("homeCover"), all, i;
+  if (!box || n === cvhCur || !CVH_ART[n]) return;
+  cvhCur = n;
+  all = box.querySelectorAll("[data-cvh]");
+  for (i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", String(i === n));
+  cvhReady(n).then(function(im){ if (n === cvhCur) cvhSwap(n, im); });
+}
+/* ---- 자동 넘김: 5초마다 다음 표지 ----
+   글을 읽거나 누르려는 동안(헤드라인·아래 띠에 마우스나 키보드 포커스), 화면이 가려졌거나 검색창이 열렸을 때,
+   히어로를 지나 스크롤했을 때는 넘기지 않고 기다린다. 「동작 줄이기」를 켠 사람에게는 멈춘 상태로 시작한다. */
+var CVH_SEC = 5000, cvhTimer = null;
+var cvhStop = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+function cvhPp(){
+  return "<button type='button' class='cvh-pp' data-cvhpp aria-label='" + (cvhStop ? "자동 넘김 켜기" : "자동 넘김 멈추기") + "'>" +
+    "<svg viewBox='0 0 16 16' fill='currentColor' aria-hidden='true'>" + (cvhStop ? "<path d='M4 2.5v11l9-5.5z'/>" : "<path d='M4 2.5h3v11H4zM9 2.5h3v11H9z'/>") + "</svg></button>";
+}
+function cvhBusy(box){
+  var hot = false;
+  try {
+    hot = !!box.querySelector(".cvh-in :focus-visible,.cvh-bar :focus-visible") ||
+      (window.matchMedia("(hover:hover)").matches && !!box.querySelector(".cvh-r:hover,.cvh-bar:hover"));
+  } catch(e){}
+  return hot || document.hidden || document.body.classList.contains("sm-lock") ||
+    box.getBoundingClientRect().bottom < 160 || !!document.querySelector(".cvh-ghost");
+}
+function cvhArm(){
+  clearTimeout(cvhTimer);
+  if (cvhStop) return;
+  cvhReady((cvhCur + 1) % CVH_ART.length);      /* 다음 표지를 미리 받아 둔다 */
+  cvhTimer = setTimeout(cvhTick, CVH_SEC);
+}
+function cvhTick(){
+  var box = document.getElementById("homeCover");
+  if (!box || cvhStop) return;                  /* 홈으로 돌아오면 renderHome 이 다시 켠다 */
+  if (cvhBusy(box)){ cvhTimer = setTimeout(cvhTick, 1000); return; }
+  cvhGo((cvhCur + 1) % CVH_ART.length);
+  cvhArm();
+}
 /* 마우스를 올리거나 키보드로 옮겨 오면 그 표지를 미리 받아 둔다 */
 ["pointerover", "focusin"].forEach(function(ev){
   document.addEventListener(ev, function(e){
@@ -11982,6 +12040,7 @@ function renderHome(){
                        채워진 뒤(homeFillDue 완료) 한다 — 로딩 중 빈 상태로 내리면 어긋난다 */
   homeFillBoardCards();
   lvPaintHome();
+  cvhArm();                               /* 표지 자동 넘김 시작 */
   homePrefDraw();
   homeIntPaint();                         /* 로그인·미선택 안내는 마감 데이터를 안 기다린다 */
   homeFillTools();
