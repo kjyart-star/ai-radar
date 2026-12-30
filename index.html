@@ -3114,6 +3114,26 @@ function coverKeys(seeds){
 }
 function nrMd(ymd){ return String(ymd || "").slice(5, 10).replace("-", "."); }
 
+/* 관리시스템 브리핑의 구글뉴스 링크에는 사진이 없다. 수집기(scripts/collect-news-images.mjs)가
+   모아 둔 원문 주소·대표 이미지·매체 이름을 한 번 불러와 덧입힌다. 못 불러와도 화면은 그대로다. */
+var newsImgs = null, newsImgTried = false;
+function loadNewsImages(){
+  newsImgTried = true;
+  fetch(BASE+"data/news-images.json", { cache:"no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      if (!j || !j.items) return;
+      newsImgs = j.items;
+      if (curRoute()==="newsrep") renderReports();
+      else if (curRoute()==="home") homeFillFeature();
+    }, function(){});
+}
+function newsImgOf(url){
+  var m = String(url || "").match(/^https?:\/\/news\.google\.com\/(?:rss\/)?articles\/([A-Za-z0-9_\-]+)/);
+  var key = m ? m[1].slice(-40) : String(url || "");
+  return newsImgs && newsImgs.hasOwnProperty(key) && newsImgs[key].u ? newsImgs[key] : null;
+}
+
 /* 브리핑 본문을 기사 목록으로 푼다. 줄 형식은 richReport 와 같다:
    "[분야]" 줄 아래에 "(img: 주소) • 제목 - 언론사 (출처: 주소)" 가 이어진다.
    같은 사건을 다룬 근접 중복 기사는 richReport 와 같은 기준(단어 60% 공유)으로 하나만 남긴다.
@@ -3163,7 +3183,16 @@ function nrParse(content){
       }
       var hh = url.match(/^https?:\/\/([^\/]+)/);
       var host = hh ? hh[1].replace(/^www\./, "") : "";
-      if (host === "news.google.com") host = "Google 뉴스";
+      if (host === "news.google.com"){
+        host = "Google 뉴스";
+        var ni = photo ? null : newsImgOf(url);
+        if (ni){
+          photo = ni.i || "";
+          url = ni.u;
+          var nh = url.match(/^https?:\/\/([^\/]+)/);
+          host = ni.n || (nh ? nh[1].replace(/^www\./, "") : host);
+        }
+      }
       arts.push({ sec:sec, title:title || "(제목 없음)", sum:sum, src:src, url:url,
                   host:host,
                   img:ym ? "https://i.ytimg.com/vi/" + ym[1] + "/mqdefault.jpg" : photo, ai:aiImg,
@@ -4349,6 +4378,7 @@ function sortedReports(){
 }
 function renderReports(){
   if (!briefTried) loadSelfBrief();   /* 자체 브리핑을 한 번 불러 온다(오면 다시 그린다) */
+  if (!newsImgTried) loadNewsImages();
   var all = sortedReports();
   if (!all.length){
     setKicker(["대기 중"]);
@@ -11358,6 +11388,7 @@ function homeFillFeature(){
   var el = document.getElementById("homeNews");
   if (!fEl || !sec || !el) return;
   if (!briefTried) loadSelfBrief();   /* 오면 이 함수를 다시 부른다 */
+  if (!newsImgTried) loadNewsImages();
   var all = sortedReports();
   var r = all.length ? all[0] : null;
   var arts = r ? nrParse(stripYtSection(r.content || "")).arts : [];
@@ -11385,7 +11416,8 @@ function homeFillFeature(){
     el.innerHTML = items.map(function(it, i){
       var head = String(it.titleKo || it.title || "").trim();
       if (it.source){ var sfx = " - " + it.source; if (head.slice(-sfx.length) === sfx){ head = head.slice(0, -sfx.length).trim(); } }
-      return cvCard({ key:ik[i], label:it.source, title:head, url:it.url, ai:it.aiImage,
+      var ni = newsImgOf(it.url);
+      return cvCard({ key:ik[i], label:it.source, title:head, url:ni ? ni.u : it.url, img:ni ? ni.i : "", ai:it.aiImage,
                       meta:[it.date ? nrMd(ymdKST(it.date)) : "", it.source] });
     }).join("");
   }, function(){ if (!arts.length) sec.style.display = "none"; });

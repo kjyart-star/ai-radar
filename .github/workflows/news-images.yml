@@ -1,0 +1,52 @@
+# AI 레이더 — 뉴스리포트 기사 썸네일 수집
+#
+# 관리시스템 브리핑은 아침에 따로 올라오므로 오전 동안 매시 한 번 새 기사를 채운다.
+# 이미 받은 것은 건너뛰고, 바뀐 것이 없으면 커밋하지 않는다.
+
+name: 기사 썸네일 수집
+
+on:
+  schedule:
+    # UTC 22:17~04:17 = KST 07:17~13:17
+    - cron: "17 22,23,0-4 * * *"
+  workflow_run:
+    workflows: ["데이터 수집"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-images
+  cancel-in-progress: false
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 기사 썸네일 수집
+        run: node scripts/collect-news-images.mjs
+
+      - name: 변경분 커밋
+        run: |
+          [ -f data/news-images.json ] || exit 0
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news-images.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋하지 않는다"
+            exit 0
+          fi
+          git commit -m "data: 기사 썸네일 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+          git pull --rebase --autostash
+          git push

@@ -108,6 +108,7 @@ jobs:
             exit 0
           fi
           git commit -m "data: 소스 자동 수집 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+          git pull --rebase --autostash
           git push
 
       - name: 웹 푸시 알림 발송 (마감 3일·1일 전, 구독 갱신 1일 전)
