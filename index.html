@@ -2067,8 +2067,26 @@
   .hm-fq{ padding:22px 24px 24px; }
   .hm-fq .tl-fq{ margin-top:0; }
   /* 상단 드롭다운 */
-  .nav-dd{ position:absolute; top:calc(100% + 8px); left:0; z-index:95; width:300px; padding:8px; border-radius:var(--r-lg);
-           background:rgba(36,36,36,.97); border:1px solid var(--line-dark); box-shadow:0 18px 40px rgba(0,0,0,.45); }
+  .nav-dd{ position:absolute; top:calc(100% + 8px); left:0; z-index:95; width:300px; overflow:hidden; border-radius:var(--r-lg);
+           background:#242424; border:1px solid var(--line-dark); box-shadow:0 18px 40px rgba(0,0,0,.45); opacity:0; }
+  /* 쿠키플레이 상단 메뉴와 같은 움직임: 위에서 살짝 커지며 펼쳐지고, 옆 메뉴로 가면 창이 미끄러진다 */
+  .nav-dd,.nav-ddl,.nav-bar,.nav-dim{ transition:opacity .4s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1),
+           left .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1); }
+  .nav-dd[data-state="start"]{ transform:translateY(-8px) scale(.97); }
+  .nav-dd[data-state="open"]{ opacity:1; transform:none; }
+  .nav-dd[data-state="closing"]{ transform:translateY(-4px) scale(.985); pointer-events:none; }
+  .nav-dd[data-jump]{ transition:none; }
+  .nav-ddl{ position:absolute; top:0; left:0; right:0; padding:8px; }
+  .nav-ddl.in,.nav-ddl.out{ opacity:0; pointer-events:none; }
+  .nav-bar{ position:absolute; top:0; left:0; width:1px; height:2px; background:var(--radar); transform:scaleX(0); transform-origin:0 50%; pointer-events:none; }
+  .nav-dim{ position:fixed; top:0; left:0; right:0; bottom:0; z-index:85; background:rgba(0,0,0,.5); opacity:0; pointer-events:none; }
+  .nav-dim.on{ opacity:1; }
+  .nav-dd a > *{ transition:transform .15s; }
+  .nav-dd a:hover > *,.nav-dd a:focus-visible > *{ transform:translateX(2px); }
+  @media (prefers-reduced-motion:reduce){
+    .nav-dd,.nav-ddl,.nav-bar,.nav-dim,.nav-dd a > *,.nav-links a[data-dd]::after{ transition:none !important; }
+    .nav-dd[data-state],.nav-dd a:hover > *{ transform:none; }
+  }
   .nav-dd[hidden]{ display:none; }
   .nav-dd a{ display:block; padding:10px 14px; border-radius:var(--r-sm); transition:background var(--ease); }
   .nav-dd a:hover,.nav-dd a.on{ background:rgba(182,255,63,.14); }
@@ -2076,7 +2094,9 @@
   .nav-dd span{ display:block; margin-top:1px; font-size:13px; color:var(--muted-dark); }
   .nav-links a.nav-si{ display:none; }
   .nav-links a[data-dd]::after{ content:""; display:inline-block; width:6px; height:6px; margin-left:7px; border-right:1.5px solid currentColor;
-      border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-2px); opacity:.7; }
+      border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-2px); opacity:.7; transition:transform .15s; }
+  .nav-links a[data-dd][aria-expanded="true"]{ color:#fff; }
+  .nav-links a[data-dd][aria-expanded="true"]::after{ transform:translateY(2px) rotate(225deg); }
 
   @media (max-width:1100px){
     .hm-free,.tc-grid.four{ grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -2091,7 +2111,7 @@
     .hm-two{ gap:18px; }
   }
   @media (max-width:1024px){
-    .nav-dd{ display:none !important; }
+    .nav-dd,.nav-bar,.nav-dim{ display:none !important; }
     .nav.menu-open .nav-links a.nav-si{ display:block; padding:11px 14px 11px 34px; font-size:14.5px; color:var(--muted-dark); border-bottom:0; }
     .nav.menu-open .nav-links a[data-dd]::after{ display:none; }
     .nav.menu-open .nav-links a.nav-si.on{ color:#fff; background:var(--fill-2); }
@@ -3682,8 +3702,7 @@ function buildNav(){
     }).join("");
     return a;
   }).join("");
-  var ddEl = document.getElementById("navDd");
-  if (ddEl) ddEl.hidden = true;
+  nvDdClose();
   var brand = document.querySelector(".brand");
   if (brand) brand.setAttribute("href", menuHref(DEFAULT_ROUTE));
   nvSubLink();       /* 모바일 메뉴 맨 위에 「내 구독」 줄 */
@@ -3691,7 +3710,7 @@ function buildNav(){
   smClose();         /* 통합 검색이 열려 있었다면 화면이 바뀔 때 같이 닫는다 */
 }
 /* ---- 「AI 도구」·「공모·지원」 드롭다운(데스크톱): 마우스를 올리거나 누르면 열린다 ---- */
-var nvDdTimer = null;
+var nvDdTimer = null, nvDdEnd = null, NV_DD_MS = 400;   /* CSS .nav-dd 의 .4s 와 같이 고친다 */
 var NV_BP = 1024;   /* 이 폭 이하는 햄버거 — CSS 의 @media (max-width:1024px) 와 같이 고친다 */
 var NV_GROUP = ["contests","festivals","gov"];
 var NV_GROUP_DESC = { contests:"마감이 가까운 순 공모전", festivals:"접수 기간과 상금", gov:"지금 신청할 수 있는 공고" };
@@ -3705,20 +3724,62 @@ function nvDdOpen(a){
   clearTimeout(nvDdTimer);
   var dd = document.getElementById("navDd"), nav = document.querySelector(".nav");
   if (!dd || !a || !nav || window.innerWidth <= NV_BP) return;
-  if (dd.hidden || dd.getAttribute("data-key") !== a.getAttribute("data-dd")){
-    nvDdClose();
-    dd.innerHTML = nvDdHtml(a.getAttribute("data-dd"));
-    dd.setAttribute("data-key", a.getAttribute("data-dd"));
-  }
+  clearTimeout(nvDdEnd);
+  var key = a.getAttribute("data-dd"), seen = !dd.hidden, same = seen && dd.getAttribute("data-key") === key;
   var r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
-  dd.style.left = Math.max(8, Math.round(r.left - n.left)) + "px";
-  dd.hidden = false;
-  a.setAttribute("aria-expanded", "true");
+  var left = Math.max(8, Math.round(r.left - n.left)), bar = nvDdPart("nav-bar", nav);
+  Array.prototype.forEach.call(document.querySelectorAll("#navLinks a[data-dd]"), function(x){ x.setAttribute("aria-expanded", String(x === a)); });
+  if (!same){
+    var lay = document.createElement("div"), dir = left > (parseFloat(dd.style.left) || 0) ? 12 : -12;
+    lay.className = "nav-ddl";
+    lay.innerHTML = nvDdHtml(key);
+    if (seen){
+      /* 이미 떠 있으면 닫지 않고 같은 창이 옆으로 옮겨 가며 내용만 겹쳐 바뀐다 */
+      Array.prototype.forEach.call(dd.children, function(o){
+        o.className = "nav-ddl out"; o.style.transform = "translateX(" + (-dir) + "px)";
+        setTimeout(function(){ if (o.parentNode) o.parentNode.removeChild(o); }, NV_DD_MS);
+      });
+      lay.className = "nav-ddl in"; lay.style.transform = "translateX(" + dir + "px)";
+    } else {
+      dd.innerHTML = "";
+      dd.setAttribute("data-state", "start");
+      bar.style.transform = "translateX(" + Math.round(r.left - n.left + r.width / 2) + "px) scaleX(0)";
+    }
+    dd.appendChild(lay);
+    dd.hidden = false;
+    dd.setAttribute("data-key", key);
+    if (!seen) dd.setAttribute("data-jump", "");   /* 처음 뜰 때 자리는 바로 잡고, 펼침만 움직인다 */
+    dd.style.left = left + "px";
+    dd.style.height = (lay.offsetHeight + 2) + "px";
+    dd.style.transformOrigin = Math.round(r.left - n.left - left + r.width / 2) + "px 0";
+    void dd.offsetWidth;
+    dd.removeAttribute("data-jump");
+    lay.className = "nav-ddl"; lay.style.transform = "";
+  }
+  dd.setAttribute("data-state", "open");
+  nvDdPart("nav-dim", document.body).className = "nav-dim on";
+  bar.style.top = Math.round(r.bottom - n.top) + "px";
+  bar.style.transform = "translateX(" + Math.round(r.left - n.left + 11) + "px) scaleX(" + Math.round(r.width - 22) + ")";
+}
+/* 고른 메뉴 아래 줄(nav-bar)과 뒤 화면을 어둡게 하는 막(nav-dim). 처음 열 때 한 번만 만든다 */
+function nvDdPart(cls, host){
+  var el = document.querySelector("." + cls);
+  if (!el){
+    el = document.createElement("span"); el.className = cls; el.setAttribute("aria-hidden", "true");
+    host.appendChild(el); void el.offsetWidth;
+  }
+  return el;
 }
 function nvDdClose(){
   clearTimeout(nvDdTimer);
-  var dd = document.getElementById("navDd");
-  if (dd) dd.hidden = true;
+  var dd = document.getElementById("navDd"), bar = document.querySelector(".nav-bar"), dim = document.querySelector(".nav-dim");
+  if (dd && !dd.hidden && dd.getAttribute("data-state") !== "closing"){
+    dd.setAttribute("data-state", "closing");
+    clearTimeout(nvDdEnd);
+    nvDdEnd = setTimeout(function(){ dd.hidden = true; }, NV_DD_MS);
+    if (bar) bar.style.transform = bar.style.transform.replace(/scaleX\([^)]*\)/, "scaleX(0)");
+    if (dim) dim.className = "nav-dim";
+  }
   Array.prototype.forEach.call(document.querySelectorAll("#navLinks a[data-dd]"), function(a){ a.setAttribute("aria-expanded", "false"); });
 }
 function nvDdLater(){ clearTimeout(nvDdTimer); nvDdTimer = setTimeout(nvDdClose, 200); }
@@ -3741,7 +3802,7 @@ function nvDdBind(){
     if (!a || window.innerWidth <= NV_BP) return;
     var touch = window.matchMedia && window.matchMedia("(hover: none)").matches;
     /* 묶음 메뉴는 갈 화면이 따로 없어 누르면 늘 펼친다 */
-    if (a.getAttribute("data-dd") === "biz" || (touch && (dd.hidden || dd.getAttribute("data-key") !== "tools"))){ e.preventDefault(); nvDdOpen(a); }
+    if (a.getAttribute("data-dd") === "biz" || (touch && (dd.hidden || dd.getAttribute("data-state") === "closing" || dd.getAttribute("data-key") !== "tools"))){ e.preventDefault(); nvDdOpen(a); }
   });
   dd.addEventListener("click", function(){ nvDdClose(); });
   document.addEventListener("click", function(e){
