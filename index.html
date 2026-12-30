@@ -2191,7 +2191,7 @@
   .cvh[data-cv="d"] .cvh-mast{ display:none; }
   .cvh[data-cv="d"] .cvh-r small{ color:#e9b84a; }
   /* 표지 5: 인물 화보 */
-  .cvh[data-cv="e"]{ --cv-bg:#8fbdb2; --cv-tx:#10201d; --cv-mast:#ff6a1a; }
+  .cvh[data-cv="e"]{ --cv-bg:#95b5af; --cv-tx:#10201d; --cv-mast:#ff6a1a; }
   .cvh[data-cv="e"] .cvh-mast{ z-index:1; font-family:"Gothic Cover","Archivo Cover",sans-serif; font-weight:400; }
   @media (min-width:961px){
     .cvh[data-cv="c"] .cvh-mast{ top:calc(var(--navh) + min(7vw,96px)); }
@@ -2213,7 +2213,14 @@
     @media (max-width:1240px){ .cvh[data-cv="e"] .cvh-art{ object-position:0 40%; } .cvh[data-cv="e"] .cvh-in{ width:calc(100% - 48px); } }
     .cvh[data-cv="e"] .cvh-mast{ top:calc(var(--navh) + 20px); font-size:min(14vw,236px); letter-spacing:.19em; margin-right:-.19em; }
     /* 얼굴이 가운데라 넓은 화면에서는 글을 왼쪽 빈 배경까지 내보낸다 */
-    .cvh[data-cv="e"] .cvh-in{ display:block; width:min(86vw,calc(100% - 48px)); }
+    .cvh[data-cv="e"] .cvh-in{ display:block; width:min(86vw,1440px); }
+    /* 아주 넓은 화면(브라우저 축소·큰 모니터): 사진을 더 키우지 않고 양옆을 사진 배경색으로 잇는다 */
+    @media (min-width:1640px){
+      .cvh[data-cv="d"]{ background-image:radial-gradient(ellipse 780px 74% at calc(50% + 320px) 46%,#5a3f12 0%,#2f2410 46%,rgba(21,20,15,0) 100%),radial-gradient(ellipse 40% 60% at 6% 0%,#33290f 0%,rgba(21,20,15,0) 100%); }
+      .cvh[data-cv="e"] .cvh-art{ left:calc(50% - 820px); width:1640px;
+        -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 220px,#000 calc(100% - 220px),transparent 100%);
+        mask-image:linear-gradient(90deg,transparent 0,#000 220px,#000 calc(100% - 220px),transparent 100%); }
+    }
     .cvh[data-cv="e"] .cvh-l,.cvh[data-cv="e"] .cvh-r{ width:27vw; max-width:460px; }
     .cvh[data-cv="e"] .cvh-l h1{ font-size:clamp(26px,2.7vw,44px); }
     .cvh[data-cv="e"] .cvh-l p{ margin-top:12px; }
