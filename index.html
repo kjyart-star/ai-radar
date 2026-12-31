@@ -2001,6 +2001,16 @@
   .lp-custom .tl-si-f{ margin-top:10px; }
   .lp-custom label{ display:flex; flex-direction:column; gap:5px; color:var(--muted-dark); font-size:13px; }
   .lp-custom .search,.lp-custom .tl-sort{ flex:none; width:auto; min-height:40px; font-size:15px; }
+  .lp-lgf,.sc-lgl{ position:relative; cursor:pointer; }
+  .lp-file{ position:absolute; left:0; bottom:0; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none; }
+  .lp-lgb{ display:flex; align-items:center; justify-content:center; width:56px; height:56px; box-sizing:border-box; border-radius:12px;
+           border:2px dashed rgba(255,255,255,.28); font-size:24px; line-height:1; }
+  .lp-lgb.has{ border:0; }
+  .lp-lgb > span{ display:flex; }
+  .lp-lgf:hover .lp-lgb,.lp-lgf:focus-within .lp-lgb{ color:#fff; border-color:var(--radar); }
+  .lp-lgf:focus-within .lp-lgb.has{ outline:2px solid var(--radar); }
+  .sc-lgl{ display:inline-block; margin-left:6px; padding:4px 0; color:#fff; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+  .sc-lgl:focus-within{ outline:2px solid var(--radar); outline-offset:2px; border-radius:4px; }
   .lp-hint{ margin:0 0 12px; font-size:15px; color:var(--muted-dark); }
   /* 홈 구독 패널 */
   .hs{ display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:18px; align-items:start; }
@@ -5880,6 +5890,8 @@ function lpMount(el, tools, cats, o){
     "<div class='lp-grid' data-lpgrid></div><p class='tl-more' data-lpmore></p>" +
     "<form class='lp-custom' data-lpform hidden><p class='tl-custom-h' style='margin:0;font-size:15px;font-weight:600'>목록에 없는 서비스 직접 추가</p>" +
       "<div class='tl-si-f'>" +
+      "<label class='lp-lgf'>로고 <span class='lp-lgb'><span data-clgv>+</span></span>" +
+        "<input class='lp-file' type='file' accept='image/*' data-clg aria-label='로고 이미지 고르기(선택)'></label>" +
       "<label>이름 <input class='search' type='text' maxlength='40' data-cname></label>" +
       "<label>금액 <input class='search' type='number' min='0' step='any' data-camt></label>" +
       "<label>통화 <select class='tl-sort' data-ccur><option value='KRW'>원(KRW)</option><option value='USD'>달러(USD)</option></select></label>" +
@@ -5923,18 +5935,31 @@ function lpMount(el, tools, cats, o){
     if (mb) mb.onclick = function(){ st.n += 24; draw(); };
   }
   if (qEl) qEl.oninput = function(){ st.q = qEl.value; st.n = 24; draw(); };
+  var lgIn = form.querySelector("[data-clg]"), lgView = form.querySelector("[data-clgv]"), lgData = "";
+  function lgSet(d){
+    lgData = d || "";
+    lgView.innerHTML = lgData ? subLogo({ logo:lgData }, { name:"" }, 56) : "+";
+    lgView.parentNode.classList.toggle("has", !!lgData);
+  }
+  lgIn.onchange = function(){
+    var f = lgIn.files && lgIn.files[0];
+    lgIn.value = "";
+    if (f) subLogoRead(f, function(err, d){ if (err) bdToast(err); else lgSet(d); });
+  };
   form.querySelector("[data-lpclose]").onclick = function(){ form.hidden = true; };
   form.onsubmit = function(e){
     e.preventDefault();
     var nm = String(form.querySelector("[data-cname]").value || "").trim();
     var av = form.querySelector("[data-camt]").value, an = Number(av);
     if (!nm){ bdToast("서비스 이름을 적어 주세요"); return; }
-    mySubs.push({ k:"c-" + Date.now().toString(36), id:"", name:nm.slice(0, 40),
+    var it = { k:"c-" + Date.now().toString(36), id:"", name:nm.slice(0, 40),
                   amount:(av !== "" && an >= 0) ? an : 0,
                   currency:form.querySelector("[data-ccur]").value === "USD" ? "USD" : "KRW",
                   cycle:form.querySelector("[data-ccyc]").value === "y" ? "y" : "m",
-                  dateType:"", day:0, month:0, date:"" });
-    form.reset(); form.hidden = true;
+                  dateType:"", day:0, month:0, date:"" };
+    if (lgData) it.logo = lgData;
+    mySubs.push(it);
+    form.reset(); lgSet(""); form.hidden = true;
     subsSave();
   };
   drawChips(); draw();
@@ -5960,7 +5985,7 @@ function subsExportIcs(){
    서버로 보내지 않는다. 로고는 같은 출처(assets/logos)라 canvas 가 오염되지 않는다. */
 function subsCardMake(hideAmt){
   var byId = subsById(), T = subsTotals(byId);
-  var items = mySubs.map(function(s){ var v = subView(s, byId); return { id:v.t ? v.t.id : "", name:v.name }; }).slice(0, 8);
+  var items = mySubs.map(function(s){ var v = subView(s, byId); return { id:v.t ? v.t.id : "", name:v.name, logo:v.t ? "" : subLogoOk(s) }; }).slice(0, 8);
   var cv = document.createElement("canvas");
   cv.width = 1080; cv.height = 1350;
   var g = cv.getContext("2d");
@@ -5971,11 +5996,11 @@ function subsCardMake(hideAmt){
   }
   function load(it){
     return new Promise(function(res){
-      if (!it.id){ res(null); return; }
+      if (!it.id && !it.logo){ res(null); return; }
       var im = new Image();
       im.onload = function(){ res(im); };
       im.onerror = function(){ res(null); };
-      im.src = BASE + "assets/logos/" + it.id + ".png";
+      im.src = it.logo || BASE + "assets/logos/" + it.id + ".png";
     });
   }
   return Promise.all(items.map(load)).then(function(imgs){
@@ -6037,7 +6062,7 @@ function tlPriced(t){ return !!t && typeof t.priceMonthly === "number" && t.pric
    항목: { k:고유키, id:도구 id(목록에 없는 서비스는 ""), name:직접 넣은 이름,
            amount:금액(null 이면 tools.json 의 가장 싼 유료 요금), currency:"USD"|"KRW"|"",
            cycle:"m"(월 결제)|"y"(연 결제), dateType:""|"renew"(갱신일)|"end"(마감일),
-           day:일, month:월(연 결제 갱신일), date:"YYYY-MM-DD"(마감일) }
+           day:일, month:월(연 결제 갱신일), date:"YYYY-MM-DD"(마감일), logo:직접 넣은 로고(data URL, 있을 때만) }
    옛 계산기 저장({ 도구id:1 }, "tlSel")이 있으면 처음 한 번 이 형식으로 옮겨 읽는다. */
 var mySubs = [];
 function subNew(id){
@@ -6073,6 +6098,58 @@ function subsById(){
   var m = {}, tj = toolsData && toolsData.tools;
   ((tj && tj.tools instanceof Array) ? tj.tools : []).forEach(function(t){ if (t && t.id) m[t.id] = t; });
   return m;
+}
+/* 직접 추가한 서비스의 로고(s.logo). 올린 그림을 112px 정사각형으로 줄여 구독 항목 안에 data URL 로 담는다.
+   계정 문서 한도(1MB)에 100개가 들어가도록 하나를 9천 자 아래로 맞춘다. 없으면 이름 첫 글자 */
+var SUB_LOGO_MAX = 9000;
+function subLogoOk(s){
+  var u = s && s.logo;
+  return typeof u === "string" && u.length <= SUB_LOGO_MAX && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u) ? u : "";
+}
+function subLogo(s, v, size){
+  if (v.t) return tlToolLogo(v.t, size);
+  var u = subLogoOk(s);
+  return u ? "<span class='lg lg" + size + "'><img src='" + u + "' alt=''></span>"
+    : "<span class='lg lg" + size + " lg-x'>" + esc(String(v.name || "?").charAt(0).toUpperCase()) + "</span>";
+}
+function subLogoRead(file, cb){
+  if (!/^image\//.test(file.type || "")){ cb("이미지 파일만 넣을 수 있어요"); return; }
+  var fr = new FileReader(), bad = "이 이미지는 열 수 없어요. PNG나 JPG로 넣어 주세요";
+  fr.onerror = function(){ cb(bad); };
+  fr.onload = function(){
+    var im = new Image();
+    im.onerror = function(){ cb(bad); };
+    im.onload = function(){
+      var N = 112, w = im.width || N, h = im.height || N, r = N / Math.max(w, h), out = "", i;
+      function paint(bg){
+        var cv = document.createElement("canvas"), g = cv.getContext("2d");
+        cv.width = cv.height = N;
+        if (bg){ g.fillStyle = bg; g.fillRect(0, 0, N, N); }
+        g.imageSmoothingQuality = "high";
+        g.drawImage(im, (N - w * r) / 2, (N - h * r) / 2, w * r, h * r);
+        return cv;
+      }
+      try {
+        /* 투명 바탕의 흰 로고는 밝은 로고 칸에서 안 보여 어두운 바탕을 깐다 */
+        var d = paint("").getContext("2d").getImageData(0, 0, N, N).data, sum = 0, n = 0, clear = 0;
+        for (i = 0; i < d.length; i += 4){
+          if (d[i + 3] < 128) clear++;
+          else { n++; sum += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; }
+        }
+        var pad = Math.abs(w - h) * r * N;   /* 가로세로가 달라 생긴 빈칸은 투명으로 치지 않는다 */
+        var bg = n && sum / n > 215 && clear - pad > N * N * .1 ? "#1a1a1a" : "";
+        var cv = paint(bg), flat = paint(bg || "#f2f2f2");
+        var tries = [[cv, "image/png"], [cv, "image/webp", .9], [cv, "image/webp", .7], [flat, "image/jpeg", .85], [flat, "image/jpeg", .65], [flat, "image/jpeg", .4]];
+        for (i = 0; i < tries.length; i++){
+          out = tries[i][0].toDataURL(tries[i][1], tries[i][2]);
+          if (out.length <= SUB_LOGO_MAX) break;
+        }
+      } catch(e){ cb(bad); return; }
+      if (!subLogoOk({ logo:out })) cb("이미지가 너무 복잡해요. 다른 이미지를 넣어 주세요"); else cb(null, out);
+    };
+    im.src = fr.result;
+  };
+  fr.readAsDataURL(file);
 }
 function subWon(n){ return "₩" + Math.round(n).toLocaleString("en-US"); }
 /* 저장값 + 도구 데이터 → 화면에 쓸 값 */
@@ -7011,11 +7088,12 @@ function renderSubs(){
     } else if (s.dateType === "end"){
       dateF = "<label>끝나는 날 <input class='search' type='date' data-f='date' value='"+esc(s.date||"")+"'></label>";
     }
-    var logo = t ? tlToolLogo(t, 48) : "<span class='lg lg48 lg-x'>"+esc(String(v.name||"?").charAt(0).toUpperCase())+"</span>";
+    var logo = subLogo(s, v, 48);
     var g = subGcal(s, byId);
     return "<div class='sc' data-si='"+esc(k)+"'>"+
       "<div class='sc-top'>"+logo+"<div class='sc-who'><h4>"+(t ? tlLink(t.url, v.name, "") : esc(v.name))+"</h4>"+
-        "<p class='sc-desc'>"+(t ? esc(t.category||"")+(tlEmpty(t.desc) ? "" : " · "+esc(t.desc)) : "직접 추가한 서비스")+"</p></div>"+
+        "<p class='sc-desc'>"+(t ? esc(t.category||"")+(tlEmpty(t.desc) ? "" : " · "+esc(t.desc)) : "직접 추가한 서비스 <label class='sc-lgl'>"+(subLogoOk(s) ? "로고 바꾸기" : "로고 넣기")+
+          "<input class='lp-file' type='file' accept='image/*' data-slg aria-label='"+esc(v.name)+" 로고 이미지 고르기'></label>")+"</p></div>"+
         "<span class='sc-dd tnum"+subDdCls(nx)+"'>"+esc(subDdText(nx))+"</span></div>"+
       "<div class='sc-row'><button type='button' class='sc-chip sc-amt"+(amtLabel(s, v)==="금액 입력"?" need":"")+"' data-ed='m'>"+esc(amtLabel(s, v))+"</button>"+
         (s.dateType
@@ -7051,8 +7129,7 @@ function renderSubs(){
     tlEl.innerHTML = groups.map(function(g){
       return "<div class='tml-g'><div class='tml-d'><b class='tnum'>"+(g.d.getMonth()+1)+"."+g.d.getDate()+"</b><span>"+esc(g.n === 0 ? "오늘" : "D-"+g.n)+"</span></div><div class='tml-i'>"+
         g.list.map(function(o){
-          var t = o.v.t;
-          return "<div class='tml-r'>"+(t ? tlToolLogo(t, 28) : "<span class='lg lg28 lg-x'>"+esc(String(o.v.name||"?").charAt(0).toUpperCase())+"</span>")+
+          return "<div class='tml-r'>"+subLogo(o.s, o.v, 28)+
             "<span class='tml-n'>"+esc(o.v.name)+(o.nx.end ? " 마감" : " 결제")+"</span><b class='tnum'>"+won(o.v.chargeKrw)+"</b></div>";
         }).join("")+"</div></div>";
     }).join("");
@@ -7099,6 +7176,15 @@ function renderSubs(){
   subsEl.onchange = function(e){
     var el = e.target, row = el && el.closest ? el.closest("[data-si]") : null;
     var f = el ? el.getAttribute("data-f") : "";
+    if (row && el.hasAttribute("data-slg") && el.files && el.files[0]){
+      var lk = row.getAttribute("data-si");
+      subLogoRead(el.files[0], function(err, d){
+        var ls = subFind(lk);
+        if (err){ bdToast(err); return; }
+        if (ls){ ls.logo = d; subsSave(true); redraw(); }
+      });
+      return;
+    }
     if (!row || !f) return;
     var s = subFind(row.getAttribute("data-si")), v = el.value, n;
     if (!s) return;
@@ -11778,9 +11864,8 @@ function homeSubsPaint(){
       "<div class='hs-amt'><p class='sp-m tnum'>" + amt(T.month) + "</p>" + homeSubsEyeHtml(hide) +
       "<p class='sp-note tnum'>연 " + amt(T.year) + (T.dueCnt ? " · 이번 달 결제 예정 " + amt(T.dueAmt) : "") + "</p></div></div>" +
       "<div class='hs-list'>" + (soon.length ? soon.map(function(o){
-        var t = o.v.t;
         var g = subGcal(o.s, byId);
-        return "<div class='hs-row'>" + (t ? tlToolLogo(t, 40) : "<span class='lg lg40 lg-x'>" + esc(String(o.v.name || "?").charAt(0).toUpperCase()) + "</span>") +
+        return "<div class='hs-row'>" + subLogo(o.s, o.v, 40) +
           "<span class='hs-nm'><b>" + esc(o.v.name) + "</b><i>" + esc(subYmd(o.nx.d, ".").slice(5) + (o.nx.end ? " 마감" : " 결제")) + "</i></span>" +
           "<span class='sc-dd tnum" + subDdCls(o.nx) + "'>" + esc(subDd(o.nx)) + "</span>" +
           (g ? "<a class='hs-cal' href='" + esc(g) + "' target='_blank' rel='noopener' aria-label='구글 캘린더에 추가'>" +
