@@ -1,27 +1,77 @@
 {
- "generated": "2026-12-30T03:38:04.375Z",
+ "generated": "2026-12-31T03:47:35.968Z",
  "source": "Hacker News",
  "sources": [
   "Hacker News"
  ],
  "items": [
   {
+   "title": "The Most Important Question of the Post-AI Era",
+   "url": "https://www.fredgao.com/p/black-myth-wukongs-creator-just-wrote",
+   "date": "2026-12-30T23:16:43.000Z",
+   "source": "Hacker News",
+   "points": 56,
+   "comments": 54,
+   "summary": "",
+   "titleKo": "포스트 AI 시대의 가장 중요한 질문"
+  },
+  {
+   "title": "Nobody asked for this AI future",
+   "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
+   "date": "2026-12-30T20:14:05.000Z",
+   "source": "Hacker News",
+   "points": 181,
+   "comments": 196,
+   "summary": "",
+   "titleKo": "아무도 이런 AI의 미래를 원하지 않았습니다."
+  },
+  {
+   "title": "SpaceX used Anthropic AI to train Grok",
+   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+   "date": "2026-12-30T18:09:34.000Z",
+   "source": "Hacker News",
+   "points": 471,
+   "comments": 393,
+   "summary": "",
+   "titleKo": "SpaceX는 Grok를 훈련시키기 위해 Anthropic AI를 사용했습니다."
+  },
+  {
+   "title": "Spain arrests man suspected of AI-powered cyberattack on traffic authority",
+   "url": "https://www.reuters.com/technology/spain-arrests-man-suspected-ai-powered-cyberattack-traffic-authority-2026-12-30/",
+   "date": "2026-12-30T15:42:51.000Z",
+   "source": "Hacker News",
+   "points": 64,
+   "comments": 30,
+   "summary": "",
+   "titleKo": "스페인, AI 기반 사이버 공격을 가한 혐의로 남성 체포"
+  },
+  {
+   "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
+   "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+   "date": "2026-12-30T02:47:06.000Z",
+   "source": "Hacker News",
+   "points": 110,
+   "comments": 127,
+   "summary": "",
+   "titleKo": "AI 아티스트의 추락: Spotify에서 가장 인기 있는 AI 아티스트가 6개월 만에 청취자의 68%를 잃었습니다."
+  },
+  {
    "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
    "url": "https://news.ycombinator.com/item?id=51109643",
    "date": "2026-12-29T20:40:52.000Z",
    "source": "Hacker News",
-   "points": 55,
-   "comments": 36,
+   "points": 62,
+   "comments": 38,
    "summary": "",
-   "titleKo": "AI가 해커 뉴스를 장악하다: 모든 주요 기사가 AI 관련, 그중 6건은 앤트로픽 관련"
+   "titleKo": "AI가 해커 뉴스를 지배합니다. 모든 주요 기사가 AI 관련이며, 그중 6건은 앤트로픽(Anthropic)과 관련이 있습니다."
   },
   {
    "title": "Ask HN: What is the end game of AI?",
    "url": "https://news.ycombinator.com/item?id=51108165",
    "date": "2026-12-29T18:59:30.000Z",
    "source": "Hacker News",
-   "points": 61,
-   "comments": 138,
+   "points": 66,
+   "comments": 171,
    "summary": "",
    "titleKo": "HN에 질문하기: AI의 최종 목표는 무엇인가요?"
   },
@@ -30,18 +80,18 @@
    "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
    "date": "2026-12-29T11:37:46.000Z",
    "source": "Hacker News",
-   "points": 699,
-   "comments": 403,
+   "points": 722,
+   "comments": 423,
    "summary": "",
-   "titleKo": "소니, 사용자가 거부할 수 없는 AI 규칙을 포함한 PlayStation 개인정보 처리방침 업데이트"
+   "titleKo": "소니, 사용자가 거부할 수 없는 AI 규칙을 포함한 플레이스테이션 개인정보 처리방침 업데이트"
   },
   {
    "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
    "url": "https://github.com/colombo-77/trapman",
    "date": "2026-12-29T11:30:35.000Z",
    "source": "Hacker News",
-   "points": 79,
-   "comments": 9,
+   "points": 190,
+   "comments": 52,
    "summary": "",
    "titleKo": "Show HN: Trapman – ARTEX와 같은 AI 공격 에이전트를 위한 무한 허니팟 미로"
   },
@@ -50,8 +100,8 @@
    "url": "https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed",
    "date": "2026-12-29T10:41:16.000Z",
    "source": "Hacker News",
-   "points": 73,
-   "comments": 116,
+   "points": 75,
+   "comments": 120,
    "summary": "",
    "titleKo": "AI가 '잠식'하고 있는 영국의 일자리"
   },
@@ -60,8 +110,8 @@
    "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same/",
    "date": "2026-12-29T05:47:47.000Z",
    "source": "Hacker News",
-   "points": 154,
-   "comments": 81,
+   "points": 156,
+   "comments": 82,
    "summary": "",
    "titleKo": "AI는 모든 것을 똑같이 들리게 합니다."
   },
@@ -70,17 +120,17 @@
    "url": "https://emeraldbook.org/news/dec-2526-2/",
    "date": "2026-12-29T04:13:21.000Z",
    "source": "Hacker News",
-   "points": 462,
-   "comments": 234,
+   "points": 474,
+   "comments": 244,
    "summary": "",
-   "titleKo": "모든 '악의적인 AI' 사건은 악의적인 행동을 하도록 유도되었습니다."
+   "titleKo": "모든 '악성 AI' 사건은 악성으로 변하도록 유도되었습니다."
   },
   {
    "title": "American companies must protect 'open-weight' AI from regulatory capture",
    "url": "https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/",
    "date": "2026-12-28T23:38:45.000Z",
    "source": "Hacker News",
-   "points": 99,
+   "points": 101,
    "comments": 2,
    "summary": "",
    "titleKo": "미국 기업은 규제 포획으로부터 '오픈 웨이트' AI를 보호해야 합니다."
@@ -100,10 +150,10 @@
    "url": "https://news.ycombinator.com/item?id=51089986",
    "date": "2026-12-28T16:29:37.000Z",
    "source": "Hacker News",
-   "points": 66,
+   "points": 67,
    "comments": 43,
    "summary": "",
-   "titleKo": "멸망론은 AI보다 더 지칩니다."
+   "titleKo": "비관주의는 AI보다 더 피곤합니다."
   },
   {
    "title": "AI will go down as the worst invention by humankind",
@@ -120,8 +170,8 @@
    "url": "https://somebodygpt.com/",
    "date": "2026-12-28T12:39:41.000Z",
    "source": "Hacker News",
-   "points": 398,
-   "comments": 181,
+   "points": 401,
+   "comments": 184,
    "summary": "",
    "titleKo": "SomebodyGPT – 인간이 AI를 대체합니다"
   },
@@ -130,7 +180,7 @@
    "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
    "date": "2026-12-28T00:19:36.000Z",
    "source": "Hacker News",
-   "points": 186,
+   "points": 187,
    "comments": 160,
    "summary": "",
    "titleKo": "2050년의 AI: 세 가지 집착과 유토피아"
@@ -143,7 +193,7 @@
    "points": 75,
    "comments": 86,
    "summary": "",
-   "titleKo": "2028년까지 미국의 AI 컴퓨팅이 5배 이상 증가할 전망"
+   "titleKo": "2028년까지 미국의 AI 컴퓨팅 5배 이상 증가 전망"
   },
   {
    "title": "AI debt insurance cost surges to record level",
@@ -153,57 +203,7 @@
    "points": 238,
    "comments": 166,
    "summary": "",
-   "titleKo": "AI 채무 보험료가 사상 최고 수준으로 급등했습니다."
-  },
-  {
-   "title": "Things AI won't do in 2027",
-   "url": "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027",
-   "date": "2026-12-27T19:18:59.000Z",
-   "source": "Hacker News",
-   "points": 115,
-   "comments": 101,
-   "summary": "",
-   "titleKo": "2027년에 AI가 하지 않을 일"
-  },
-  {
-   "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-   "date": "2026-12-27T13:29:24.000Z",
-   "source": "Hacker News",
-   "points": 437,
-   "comments": 345,
-   "summary": "",
-   "titleKo": "Nvidia의 AI 칩은 2023년 1%에서 증가한 전 세계 EUV 용량의 6~9%를 사용합니다."
-  },
-  {
-   "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-   "url": "https://www.nippon.com/en/articles/-/58275",
-   "date": "2026-12-27T09:16:39.000Z",
-   "source": "Hacker News",
-   "points": 578,
-   "comments": 280,
-   "summary": "",
-   "titleKo": "일본의 올해의 단어는 '갸루라레루'로, AI로 인해 일자리를 잃는 것을 뜻하는 용어입니다."
-  },
-  {
-   "title": "Intel GPU D270: Software Ready for Evolving AI Models",
-   "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
-   "date": "2026-12-27T04:46:00.000Z",
-   "source": "Hacker News",
-   "points": 151,
-   "comments": 82,
-   "summary": "",
-   "titleKo": "Intel GPU D270: 진화하는 AI 모델을 위한 소프트웨어 준비"
-  },
-  {
-   "title": "Ask HN: How Would AI Smell?",
-   "url": "https://news.ycombinator.com/item?id=51069669",
-   "date": "2026-12-27T02:48:26.000Z",
-   "source": "Hacker News",
-   "points": 79,
-   "comments": 91,
-   "summary": "",
-   "titleKo": "HN에 질문하기: AI는 어떤 냄새가 날까요?"
+   "titleKo": "AI 부채 보험료가 사상 최고 수준으로 급등"
   }
  ]
 }
