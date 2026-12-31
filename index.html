@@ -2511,6 +2511,15 @@
   @media (max-width:960px){ .gm-news{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:680px){ .gm-news{ grid-template-columns:1fr; gap:12px; } }
   .gm-chk{ margin:16px 0 0; font-size:13px; line-height:1.6; color:var(--muted-dark); word-break:keep-all; }
+  .gm-dy-s{ display:flex; gap:8px; overflow-x:auto; padding:4px 0 12px; scrollbar-width:thin; scrollbar-color:var(--line-dark) transparent; }
+  .gm-dy-s .chip{ flex:none; min-height:44px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .gm-dy-s i{ font-style:normal; opacity:.65; }
+  .gm-dy-h{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; }
+  .gm-dy-h b{ font-size:17px; font-weight:600; }
+  .gm-dy-h b span{ margin-left:6px; font-size:14px; font-weight:400; color:var(--muted-dark); white-space:nowrap; }
+  .gm-dy-nv{ display:flex; gap:8px; flex:none; }
+  .gm-dy-nv .chip{ min-height:44px; white-space:nowrap; }
+  .gm-dy-nv .chip:disabled{ opacity:.35; pointer-events:none; }
   .gm-rk-tabs{ margin-bottom:16px; }
   .gm-rk-tabs .chip{ display:inline-flex; align-items:center; gap:8px; }
   .gm-rk-tabs img{ width:18px; height:18px; border-radius:4px; object-fit:contain; }
@@ -4772,7 +4781,7 @@ function gmStory(x){
     "<div class='gm-st-t'>" + (x.tags || []).map(function(t){ return "<span class='tag'>" + esc(t) + "</span>"; }).join("") + "</div>" +
     "<div class='chips'>" + (x.links || []).map(function(l){ return link(l.url, l.label); }).join("") + link(x.store, "스팀 상점") + "</div></div></article>";
 }
-/* AI 게임 뉴스 (data/game-news.json): 앞 6건은 그림 카드, 나머지는 접어 둔 줄 목록 */
+/* AI 게임 뉴스 (data/game-news.json): 앞 6건은 그림 카드, 그 아래는 날짜별 지난 기사 */
 function gmNewsDate(iso){
   var t = Date.parse(iso);
   return isNaN(t) ? "" : new Date(t + 324e5).toISOString().slice(5, 10).replace("-", ".");
@@ -4783,17 +4792,62 @@ function gmNewsCard(x){
     "<img class='cvi' src='" + (esc(ctSafeUrl(x.image)) || fb) + "' data-fb='" + fb + "' alt='' loading='lazy' referrerpolicy='no-referrer' onerror=\"this.onerror=null;this.src=this.getAttribute('data-fb')\">" +
     "</span><b>" + esc(x.title) + "</b><span class='gm-cd'>" + esc(x.source) + " · " + esc(gmNewsDate(x.date)) + "</span></a>";
 }
-function gmNews(items){
+/* 지난 기사: 보관함(data/game-news-archive.json)을 한국 날짜별로 묶어 하루씩 보여 준다. 최신 날짜가 맨 앞 */
+var gmDays = [];
+function gmDayGroup(items){
+  var map = {}, days = [];
+  items.forEach(function(x){
+    var t = Date.parse(x.date);
+    if (isNaN(t)) return;
+    var k = new Date(t + 324e5).toISOString().slice(0, 10);
+    if (!map[k]){ map[k] = { key:k, items:[] }; days.push(map[k]); }
+    map[k].items.push(x);
+  });
+  return days.sort(function(a, b){ return a.key < b.key ? 1 : -1; });
+}
+function gmDayWeek(k){ return "일월화수목금토".charAt(new Date(k + "T00:00:00Z").getUTCDay()); }
+function gmDayBody(i){
+  var d = gmDays[i], p = d.key.split("-");
+  return "<div class='gm-dy-h'><b aria-live='polite'>" + Number(p[1]) + "월 " + Number(p[2]) + "일 " + gmDayWeek(d.key) + "요일 <span>" + d.items.length + "개</span></b>" +
+    "<span class='gm-dy-nv'><button type='button' class='chip' data-gm-day='" + (i + 1) + "'" + (i + 1 < gmDays.length ? "" : " disabled") + ">이전 날</button>" +
+    "<button type='button' class='chip' data-gm-day='" + (i - 1) + "'" + (i ? "" : " disabled") + ">다음 날</button></span></div>" +
+    "<div class='rows'>" + d.items.map(function(x){
+      return row({ dd:gmNewsDate(x.date), title:x.title, url:x.url, meta:[esc(x.source)] });
+    }).join("") + "</div>";
+}
+function gmDayShow(i, focus){
+  var box = C.querySelector("[data-gm-days]"), strip = C.querySelector(".gm-dy-s");
+  if (!box || !strip || !gmDays[i]) return;
+  box.innerHTML = gmDayBody(i);
+  [].forEach.call(strip.children, function(b, n){
+    b.classList.toggle("on", n === i); b.setAttribute("aria-pressed", String(n === i));
+    if (n === i) strip.scrollLeft = b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2;
+  });
+  /* 이전·다음 단추는 새로 그려지므로 누르던 쪽에 초점을 돌려준다 */
+  if (focus != null){
+    var nv = box.querySelectorAll(".gm-dy-nv button"), t = nv[focus].disabled ? nv[1 - focus] : nv[focus];
+    if (t) t.focus({ preventScroll:true });
+  }
+}
+function gmDayClick(e){
+  var b = e.target.closest ? e.target.closest("[data-gm-day]") : null;
+  if (!b || b.disabled) return;
+  var nv = b.parentNode.className === "gm-dy-nv";
+  gmDayShow(Number(b.getAttribute("data-gm-day")), nv ? [].indexOf.call(b.parentNode.children, b) : null);
+}
+function gmNews(items, past){
   /* 카드는 최신 12건 안에서 그림 있는 기사를 먼저 고르고, 화면 순서는 최신순 그대로 둔다 */
   var head = items.slice(0, 12);
   var pick = head.filter(function(x){ return x.image; }).concat(head.filter(function(x){ return !x.image; })).slice(0, 6);
   var cards = items.filter(function(x){ return pick.indexOf(x) >= 0; });
-  var rest = items.filter(function(x){ return pick.indexOf(x) < 0; });
+  gmDays = gmDayGroup(past.length ? past : items);
+  var total = gmDays.reduce(function(n, d){ return n + d.items.length; }, 0);
   return sectionHead("", "AI 게임 뉴스", "AI로 만드는 게임과 인디 개발 소식을 매일 모읍니다.", "") +
     "<div class='gm-news'>" + cards.map(gmNewsCard).join("") + "</div>" +
-    (rest.length ? gmFold("기사 더 보기", rest.length + "개", "<div class='rows'>" + rest.map(function(x){
-      return row({ dd:gmNewsDate(x.date), title:x.title, url:x.url, meta:[esc(x.source)] });
-    }).join("") + "</div>", false) : "");
+    (gmDays.length ? gmFold("날짜별 지난 기사", total + "개", "<div class='gm-dy'><div class='gm-dy-s'>" + gmDays.map(function(d, i){
+      return "<button type='button' class='chip" + (i ? "" : " on") + "' data-gm-day='" + i + "' aria-pressed='" + !i + "'>" +
+        esc(Number(d.key.slice(5, 7)) + "." + Number(d.key.slice(8))) + " <i>" + gmDayWeek(d.key) + "</i></button>";
+    }).join("") + "</div><div data-gm-days>" + gmDayBody(0) + "</div></div>", true) : "");
 }
 /* AI 게임 랭킹 (data/rankings.json 의 게임 보드 셋). 항목이 없는 탭은 숨긴다 */
 var GM_RK = [["steamindie","스팀 인디","steam"],["steamall","스팀 전체","steam"],["game","itch.io","itch"]];
@@ -4838,7 +4892,7 @@ function renderGame(){
   setFacts([["—","가이드"],["—","깃허브 저장소"]]);
   C.innerHTML = gmSection("paper", emptyNote("불러오는 중입니다."));
   var wrap = C.firstChild;
-  Promise.all([tlFetch(BASE + "data/game-guide.json"), tlFetch(BASE + "data/game-repos.json"), tlFetch(BASE + "data/game-stories.json"), tlFetch(BASE + "data/game-news.json"), tlFetch(RANK_SNAP)]).then(function(r){
+  Promise.all([tlFetch(BASE + "data/game-guide.json"), tlFetch(BASE + "data/game-repos.json"), tlFetch(BASE + "data/game-stories.json"), tlFetch(BASE + "data/game-news.json"), tlFetch(RANK_SNAP), tlFetch(BASE + "data/game-news-archive.json")]).then(function(r){
     if (curRoute() !== "game" || !C.contains(wrap)) return;
     var st = r[2], stories = (st && st.items) || [];
     var g = r[0], guides = (g && g.guides) || [], groups = (r[1] && r[1].groups) || [];
@@ -4860,7 +4914,7 @@ function renderGame(){
     var news = ((r[3] && r[3].items) || []).filter(function(x){ return x && ctSafeUrl(x.url); });
     var ranks = gmRankBoards(r[4]);
     if (ranks.length) html += gmSection(cls(), gmRank(ranks), "rank");
-    if (news.length) html += gmSection(cls(), gmNews(news), "news");
+    if (news.length) html += gmSection(cls(), gmNews(news, (r[5] && r[5].items) || []), "news");
     if (stories.length) html +=gmSection(cls(), sectionHead("", esc(st.title), esc(st.summary || ""), "") +
       "<div class='gm-sts'>" + stories.map(gmStory).join("") + "</div>" +
       (st.note ? "<p class='gm-chk'>" + esc(st.note) + (ctSafeUrl(st.noteUrl) ? " <a href='" + esc(ctSafeUrl(st.noteUrl)) + "' target='_blank' rel='noopener noreferrer'>기사 보기 ↗</a>" : "") + "</p>" : ""), "stories");
@@ -4884,6 +4938,8 @@ function renderGame(){
         if (t) t.scrollIntoView({ behavior:"smooth", block:"start" });
       };
     });
+    var dy = C.querySelector(".gm-dy");
+    if (dy) dy.onclick = gmDayClick;
     [].forEach.call(C.querySelectorAll("[data-gm-rk]"), function(b){
       b.onclick = function(){
         var k = b.getAttribute("data-gm-rk");

@@ -56,6 +56,8 @@ async function search(q) {
     let title = tag(b, "title"), source = tag(b, "source");
     const tail = " - " + source;
     if (source && title.endsWith(tail)) title = title.slice(0, -tail.length).trim();
+    /* 매체가 깨진 채로 보낸 제목(「hellip; … br / : 게임」) 정리 */
+    title = title.replace(/&?hellip;/g, "…").replace(/\s*<?br \/>?( : .*)?/g, " ").trim();
     const d = new Date(tag(b, "pubDate"));
     return { title, url: tag(b, "link"), source, date: isNaN(d) ? "" : d.toISOString() };
   });
@@ -112,6 +114,42 @@ function sameStory(a, b) {
 }
 const keyOf = (x) => x.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
+/* 날짜별 보관함. 화면 목록(24건)에서 밀려난 기사도 남긴다. 한 번 담은 기사는 기간이 지날 때까지 빼지 않는다 */
+const ARCHIVE = join(dirname(OUT), "game-news-archive.json");
+const ARCHIVE_DAYS = 180, DAY_MAX = 10, DAY_PER_SOURCE = 2, RESOLVE_MAX = 80;
+const kstDay = (iso) => new Date(Date.parse(iso) + 324e5).toISOString().slice(0, 10);
+
+async function updateArchive(items, sorted) {
+  let old = [];
+  try { old = JSON.parse(readFileSync(ARCHIVE, "utf8")).items || []; } catch { /* 첫 실행 */ }
+  const since = Date.now() - ARCHIVE_DAYS * 864e5;
+  const list = old.filter((x) => Date.parse(x.date) >= since);
+  const keys = new Set(list.map(keyOf));
+  const add = (x, always) => {
+    if (keys.has(keyOf(x))) return;
+    const day = list.filter((y) => kstDay(y.date) === kstDay(x.date));
+    if (!always && (day.length >= DAY_MAX || day.filter((y) => y.source === x.source).length >= DAY_PER_SOURCE ||
+      list.some((y) => Math.abs(Date.parse(y.date) - Date.parse(x.date)) < 3 * 864e5 && sameStory(x.title, y.title)))) return;
+    keys.add(keyOf(x));
+    list.push({ title: x.title, url: x.url, source: x.source, date: x.date });
+  };
+  items.forEach((x) => add(x, true));
+  sorted.forEach((x) => add(x, false));
+  list.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+
+  const todo = list.filter((x) => new URL(x.url).hostname === "news.google.com").slice(0, RESOLVE_MAX);
+  let next = 0;
+  await Promise.all(Array.from({ length: PARALLEL }, async () => {
+    while (next < todo.length) {
+      const it = todo[next++];
+      try { it.url = await resolveGoogleNewsUrl(it.url); } catch { /* 구글 뉴스 주소 유지 */ }
+    }
+  }));
+  console.log(`  보관함 ${list.length}건 · ${new Set(list.map((x) => kstDay(x.date))).size}일치`);
+  if (JSON.stringify(list) === JSON.stringify(old)) return;
+  writeFileSync(ARCHIVE, '{"items":[\n' + list.map((x) => JSON.stringify(x)).join(",\n") + "\n]}\n");
+}
+
 async function main() {
   let prev = [];
   try { prev = JSON.parse(readFileSync(OUT, "utf8")).items || []; } catch { /* 첫 실행 */ }
@@ -158,6 +196,7 @@ async function main() {
 
   const solved = items.filter((x) => new URL(x.url).hostname !== "news.google.com").length;
   console.log(`  게임 뉴스 ${items.length}건 · 원문 주소 ${solved}건 · 이미지 ${items.filter((x) => x.image).length}건`);
+  await updateArchive(items, sorted);
   if (JSON.stringify(items) === JSON.stringify(prev)) return console.log("  변화 없음 — 다시 쓰지 않음");
   writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString(), items }, null, 2) + "\n");
 }
