@@ -1,6 +1,6 @@
 # AI 레이더 전체 텍스트판
 
-> https://ai-radar.kr/ — 생성일 2026-12-31. 도구 확인일은 표의 확인일 열을 따릅니다. 확인되지 않은 값은 「확인 필요」입니다. 인용 시 「AI 레이더(ai-radar.kr)」와 해당 페이지 주소를 밝혀 주세요.
+> https://ai-radar.kr/ — 생성일 2027-01-01. 도구 확인일은 표의 확인일 열을 따릅니다. 확인되지 않은 값은 「확인 필요」입니다. 인용 시 「AI 레이더(ai-radar.kr)」와 해당 페이지 주소를 밝혀 주세요.
 
 ## AI 도구 130개
 
@@ -150,16 +150,16 @@
 7. Claude Fable 5.2 (Max) (Anthropic) — 1503.8점
 8. Claude Opus 5.5 (High) (Anthropic) — 1503.1점
 
-### 이미지 (기준일 2026-12-16, 출처 LMArena (CC BY 4.0))
+### 이미지 (기준일 2026-12-29, 출처 LMArena (CC BY 4.0))
 기준: 텍스트→이미지 블라인드 선호 투표 종합 점수
-1. GPT-Image-2.5 Sunburst (OpenAI) — 1428.5점
-2. GPT-Image-2.6 Sunburst (Medium) (OpenAI) — 1415.4점
-3. GPT-Image-2.5 Flare (OpenAI) — 1399.2점
+1. GPT-Image-2.5 Sunburst (OpenAI) — 1429점
+2. GPT-Image-2.6 Sunburst (Medium) (OpenAI) — 1416.3점
+3. GPT-Image-2.5 Flare (OpenAI) — 1399.1점
 4. GPT-Image-2 (Medium) (OpenAI) — 1380.3점
-5. MAI-Image-2.7 (Microsoft AI) — 1377.5점
-6. GPT-Image-2.6 Flare (Medium) (OpenAI) — 1375.8점
-7. Muse Image 2 (Meta) — 1367.5점
-8. Gemini Nano Banana 3 (Google) — 1340.9점
+5. GPT-Image-2.6 Flare (Medium) (OpenAI) — 1376.2점
+6. MAI-Image-2.7 (Microsoft AI) — 1373.6점
+7. Muse Image 2 (Meta) — 1364.7점
+8. Qwen-Image-3.5 (alibaba) — 1338.2점
 
 ### 영상 (기준일 2026-12-22, 출처 LMArena (CC BY 4.0))
 기준: 텍스트→영상 블라인드 선호 투표 종합 점수
@@ -172,31 +172,31 @@
 7. Grok Imagine Video 1.5 (xAI) — 1487.4점
 8. Dreamina Seedance 2.5 (720p) (ByteDance) — 1486.8점
 
-### 오픈소스 (기준일 2026-12-31, 출처 GitHub)
+### 오픈소스 (기준일 2027-01-01, 출처 GitHub)
 기준: AI 관련 토픽 저장소의 GitHub 스타 수 순위
-1. morluto/rea (morluto) — 517396 스타
-2. openclaw/openclaw (openclaw) — 397157 스타
-3. obra/superpowers (obra) — 346219 스타
-4. affaan-m/ECC (affaan-m) — 332317 스타
-5. deepseek-ai/deepseek-harness (DeepSeek) — 303062 스타
-6. NousResearch/hermes-agent (NousResearch) — 278321 스타
-7. firecrawl/firecrawl (firecrawl) — 226551 스타
-8. stablyai/orca (stablyai) — 226488 스타
+1. morluto/rea (morluto) — 518496 스타
+2. openclaw/openclaw (openclaw) — 397220 스타
+3. obra/superpowers (obra) — 346609 스타
+4. affaan-m/ECC (affaan-m) — 332758 스타
+5. deepseek-ai/deepseek-harness (DeepSeek) — 303442 스타
+6. NousResearch/hermes-agent (NousResearch) — 278604 스타
+7. stablyai/orca (stablyai) — 228505 스타
+8. firecrawl/firecrawl (firecrawl) — 227475 스타
 
-### AI 게임 (기준일 2026-12-31, 출처 itch.io)
+### AI 게임 (기준일 2027-01-01, 출처 itch.io)
 기준: itch.io 「AI Assisted」 태그(제작에 AI 사용) 게임의 인기순
 1. Interact With Me! (tomyself)
 2. Serenitrove (alfredncy)
 3. A Million Skeletons (amillionskeletons)
-4. How to Date an Entity (and stay alive) (sfour-s4)
-5. Balloon Pump Simulator (moshimoru)
+4. Balloon Pump Simulator (moshimoru)
+5. How to Date an Entity (and stay alive) (sfour-s4)
 6. Altruist DEMO (triple-dev)
-7. The miracle week(Demo) (teacuppo)
-8. Havoc Helix for Sega Genesis / Mega Drive (haroldo-ok)
-9. Musume (darksummer0953)
-10. Flink AGA Enhanced: HUD fix, music and experimental 50 fps (mrdig)
+7. Havoc Helix for Sega Genesis / Mega Drive (haroldo-ok)
+8. Flink AGA Enhanced: HUD fix, music and experimental 50 fps (mrdig)
+9. The miracle week(Demo) (teacuppo)
+10. Musume (darksummer0953)
 
-### 쿠키뮤직 (기준일 2026-12-31, 출처 쿠키뮤직(운영사 서비스))
+### 쿠키뮤직 (기준일 2027-01-01, 출처 쿠키뮤직(운영사 서비스))
 기준: 쿠키뮤직 일간 차트 순위(표시 수치는 재생수) · 서비스 준비 중
 1. 우리이야기 (v2) (xen) — 47회
 2. 루프 속의 사랑 (xen) — 40회
@@ -209,31 +209,31 @@
 9. 우리이야기 (xen) — 30회
 10. 지금이순간 (v2) (xen) — 26회
 
-### 스팀 인디 (기준일 2026-12-31, 출처 Steam)
+### 스팀 인디 (기준일 2027-01-01, 출처 Steam)
 기준: 스팀 한국 상점 인기 판매 순서에서 AI 사용을 공개한 인디게임만 추린 순위
 1. Dub Night Live (Dubster Games)
 2. 데이브 더 다이버 (MINTROCKET)
 3. 세피리아 (TEAM HORAY)
 4. Defilade (RBGames)
 5. Moon Sweepers (DragDrop Games)
-6. 슬롯바운드 - Slotbound (Optima Arch)
-7. ForgeTax (GraveYardDev)
-8. Lost Bitcoin (Velto Games)
-9. Starlit Archive: Idle Collector (Prismaiden)
-10. Bow Before the Horde (Digital Karbs)
+6. 플레이투게더 (HAEGIN Co.,Ltd.)
+7. Lost Bitcoin (Velto Games)
+8. 슬롯바운드 - Slotbound (Optima Arch)
+9. Cinderwake (Leifyy)
+10. 방치왕좌 (Ascending Games)
 
-### 스팀 전체 (기준일 2026-12-31, 출처 Steam)
+### 스팀 전체 (기준일 2027-01-01, 출처 Steam)
 기준: 스팀 한국 상점 인기 판매 순서에서 AI 사용을 공개한 게임만 추린 순위
 1. PUBG: BATTLEGROUNDS (PUBG Corporation)
-2. Call of Duty®: Modern Warfare® 4 (Infinity Ward, Beenox)
-3. 택티컬 커맨더스 R (Choga soft Co.,Ltd)
-4. Dub Night Live (Dubster Games)
-5. 연운 (Everstone Studio)
-6. 일곱 개의 대죄: Origin (Netmarble F&C)
-7. 붉은사막 Enhanced (Pearl Abyss)
+2. 택티컬 커맨더스 R (Choga soft Co.,Ltd)
+3. Call of Duty®: Modern Warfare® 4 (Infinity Ward, Beenox)
+4. eFootball™ (KONAMI)
+5. 붉은사막 Enhanced (Pearl Abyss)
+6. 연운 (Everstone Studio)
+7. Dub Night Live (Dubster Games)
 8. 콜 오브 듀티®: 워존 (Infinity Ward, Raven Software)
 9. 드래곤소드 : 어웨이크닝 (Hound13 Inc.)
-10. 프리스타일 풋볼 2 (WOORE)
+10. EA SPORTS FC™ 27 (EA CANADA, EA Romania)
 
 ## 조합 레시피
 
@@ -275,129 +275,123 @@ https://ai-radar.kr/recipes/meeting-todo/
 3. Lovable: 구성과 문구를 설명해 페이지를 만들고 공개한다
 https://ai-radar.kr/recipes/landing-page/
 
-## 마감 14일 이내 공모전·지원사업 (124건)
+## 마감 14일 이내 공모전·지원사업 (118건)
 
-- [공모전] Dobogó AI Series Awards 2027 (도보고 AI 웹드라마 어워즈 2027) — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/Dobogó-AI-Series-Awards-2027-도보고-AI-웹드라마-어워즈-2027-7da9c2.html
-- [공모전] 아르콘의 AI디어 어워즈 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/아르콘의-AI디어-어워즈-9b24c5.html
-- [공모전] 2026 SCENE AI·실사 숏드라마 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026-SCENE-AI실사-숏드라마-공모전-0400fa.html
-- [공모전] 봄날엔 Ai런 맛 어때? AI 영상·이미지 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/봄날엔-Ai런-맛-어때-AI-영상이미지-공모전-f72c4b.html
-- [공모전] 2026년 중앙대 K-MOOC AI 플레이 콘텐츠 제작 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026년-중앙대-K-MOOC-AI-플레이-콘텐츠-제작-공모전-f08d06.html
-- [공모전] 워홀메이트 홍보영상 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/워홀메이트-홍보영상-공모전-16a638.html
-- [공모전] 일상을 바꿀 생성형 AI·AI 에이전트 활용 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/일상을-바꿀-생성형-AIAI-에이전트-활용-공모전-46e812.html
-- [공모전] AI 온이음 DREAM 챌린지 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/AI-온이음-DREAM-챌린지-c02f3a.html
-- [공모전] 2026 여성정책 숏폼 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026-여성정책-숏폼-공모전-aee2e9.html
-- [공모전] [남서울대학교] AI로 그리는 ODA 홍보 포스터 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/남서울대학교-AI로-그리는-ODA-홍보-포스터-공모전-e637e1.html
-- [공모전] nAIver Best AI Video · December (12월 nAIver 베스트 AI 영상 공모전) — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/nAIver-Best-AI-Video-December-12월-nAIver-베스트-AI-영상-공모전-fd8ecf.html
-- [공모전] Kstory.ai AI 동화책 만들기 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/Kstoryai-AI-동화책-만들기-공모전-cf430e.html
-- [공모전] AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러) — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/AI-영상-공모전-도보고-드라마-어워즈-2027-총상금-3만-달러-7ca617.html
-- [공모전] [한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/한국원자력협력재단-2027-원자력-AI-부트캠프-참가자-모집-7adb40.html
-- [공모전] BAGELJAM : CAMPUS - 서울대학교 AI 게임잼 (기간연장) — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/BAGELJAM-CAMPUS-서울대학교-AI-게임잼-기간연장-d9a962.html
-- [공모전] AI융합전시 (감각의 문법) 대학생 에디터 모집 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/AI융합전시-감각의-문법-대학생-에디터-모집-86d181.html
-- [공모전] [대전] NEXT GEUMSAN 중부대학교 AI 해커톤 창업 디자인 경진대회 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/대전-NEXT-GEUMSAN-중부대학교-AI-해커톤-창업-디자인-경진대회-8da554.html
-- [공모전] [매일경제] 매경 AladdinX AI 창업경진대회 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/매일경제-매경-AladdinX-AI-창업경진대회-dbb996.html
-- [공모전] 제1회 선봄 AI 박람회 - AI로 만든 서비스 부업 상품 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/제1회-선봄-AI-박람회-AI로-만든-서비스-부업-상품-공모전-5681de.html
-- [공모전] 2026 삼색이수 브랜드 홍보 AI 숏폼 영상 공모전 (내용 수정) — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026-삼색이수-브랜드-홍보-AI-숏폼-영상-공모전-내용-수정-b3dbe5.html
-- [공모전] AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/AI공공데이터정보공개-대국민-혁신-아이디어-공모전-43ffa2.html
-- [공모전] 2026 제5회 대국민 K-water AI 경진대회 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026-제5회-대국민-K-water-AI-경진대회-664768.html
-- [공모전] 2026년 제2회 충청권 SW중심대학 인공지능 활용 아이디어 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026년-제2회-충청권-SW중심대학-인공지능-활용-아이디어-공모전-264e02.html
-- [공모전] 대구광역시 남구 AI 행정혁신 경진대회 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/대구광역시-남구-AI-행정혁신-경진대회-d20773.html
-- [공모전] 제1회 AI 영상 공모전 (AI가 상상하는 중국) (내용변경) — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/제1회-AI-영상-공모전-AI가-상상하는-중국-내용변경-da2b6e.html
-- [공모전] 한전KPS AI 활용 전력설비 정비 및 안전지원 서비스 아이디어 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/한전KPS-AI-활용-전력설비-정비-및-안전지원-서비스-아이디어-공모전-5179bc.html
-- [공모전] AI x Seoul 혁신 콘텐츠 공모전 작품 공모 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/AI-x-Seoul-혁신-콘텐츠-공모전-작품-공모-843d64.html
-- [공모전] 2026 AI·데이터 기반 융복합 기업가정신 아이디어 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026-AI데이터-기반-융복합-기업가정신-아이디어-공모전-b4f30e.html
-- [공모전] 일상 속 아이디어를 AI로 웹·앱 서비스로! INNO-CODER AI HACKATHON 참가팀 모집 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/일상-속-아이디어를-AI로-웹앱-서비스로-INNO-CODER-AI-HACKATHON-참가팀-모집-d571d5.html
-- [공모전] 밀양아리랑대축제 AI 포스터 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/밀양아리랑대축제-AI-포스터-공모전-4c12af.html
-- [공모전] 2026년 서울교육 AI 활용 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026년-서울교육-AI-활용-공모전-b53f2e.html
-- [공모전] 2027 지역 창업 솔버톤 - AI가 깨우는 지역의 불씨 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2027-지역-창업-솔버톤-AI가-깨우는-지역의-불씨-fac3a4.html
-- [공모전] VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전 IDEA — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/VIVID-REPLAY-6개-IP로-만드는-AI영상-공모전-IDEA-5fa201.html
-- [공모전] 포항시 지역사회 문제 해결을 위한 AI 솔루션 아이디어 경진대회 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/포항시-지역사회-문제-해결을-위한-AI-솔루션-아이디어-경진대회-53ef22.html
-- [공모전] 2026 귀뚜라미 AI 숏폼 영상 챌린지 (내용 수정) — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026-귀뚜라미-AI-숏폼-영상-챌린지-내용-수정-ca281b.html
-- [공모전] 2026 국가시범도시 AI 아이디어 · 기술 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026-국가시범도시-AI-아이디어-기술-공모전-93f521.html
-- [공모전] [부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/부산과학기술대학교KNN-2026-부산-미래-직업평생교육-AI-영상-공모전-482368.html
-- [공모전] 광명역 미래비전 AI 영상 공모전 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/광명역-미래비전-AI-영상-공모전-9d5f90.html
-- [공모전] 2026 대구 로컬AI그라운드 - 지역문제 해결형 AI활용 경진대회 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/2026-대구-로컬AI그라운드-지역문제-해결형-AI활용-경진대회-b98a26.html
-- [공모전] Kling 4.5 Preview Animation Challenge — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/Kling-45-Preview-Animation-Challenge-15f138.html
-- [공모전] MetaMorph × TapNow AI Film Competition Winter Edition — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/MetaMorph-TapNow-AI-Film-Competition-Winter-Edition-0a6a61.html
-- [공모전] Holiday Sparks #11: Glamorous Christmas — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/Holiday-Sparks-11-Glamorous-Christmas-6b7378.html
-- [공모전] DPIFF 2027 – Best AI Short Film — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/DPIFF-2027-Best-AI-Short-Film-4828a8.html
-- [공모전] AI FUSION PRESENT × PixVerse V7 (クリスマス編) — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/AI-FUSION-PRESENT-PixVerse-V7-クリスマス編-373ee8.html
-- [공모전] PixAI Christmas MV Special Release Contest: Clouded Window — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/PixAI-Christmas-MV-Special-Release-Contest-Clouded-Window-d41fb3.html
-- [공모전] Dobogó AI Series Awards 2027 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/Dobogó-AI-Series-Awards-2027-7db9f6.html
-- [공모전] PixAI Christmas Special Contest: A Gift Instead of Words — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/PixAI-Christmas-Special-Contest-A-Gift-Instead-of-Words-4da8ef.html
-- [공모전] MRG AI VIDEO CONTEST — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/MRG-AI-VIDEO-CONTEST-b6bace.html
-- [공모전] Pentera Big Game Ad Challenge — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/contests/Pentera-Big-Game-Ad-Challenge-b0955a.html
-- [지원사업] [스파크랩] 에이전틱 AI 시대, 1인·소규모 팀 창업가를 위한 프로그램 SparkClaw 2기 모집 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/funding/스파크랩-에이전틱-AI-시대-1인소규모-팀-창업가를-위한-프로그램-SparkClaw-2기-모집-a8ef24.html
-- [지원사업] 2026 대덕특구 딥테크 혁신성장 플랫폼(전략기술 발굴 및 매칭) (11/1 ~ 12/31) — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/funding/2026-대덕특구-딥테크-혁신성장-플랫폼전략기술-발굴-및-매칭-111-1231-1d4820.html
-- [지원사업] [정부지원] 2026년 중소기업 AI 역량 강화 및 실무 자동화 교육생 모집 (인재키움 프리미엄) — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/funding/정부지원-2026년-중소기업-AI-역량-강화-및-실무-자동화-교육생-모집-인재키움-프리미엄-e7e119.html
-- [지원사업] 2026년 보건의료빅데이터 창업 인큐베이팅 랩 모집 공고 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/funding/2026년-보건의료빅데이터-창업-인큐베이팅-랩-모집-공고-76caee.html
-- [지원사업] 2026년 부산AI실증지원센터 고성능 컴퓨터 이용 지원사업 모집 공고 — 마감 2026-12-31 (오늘 마감) https://ai-radar.kr/funding/2026년-부산AI실증지원센터-고성능-컴퓨터-이용-지원사업-모집-공고-61d2a8.html
-- [공모전] 2027년 AI 직무 실무 과제 경진대회 — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/2027년-AI-직무-실무-과제-경진대회-16129a.html
-- [공모전] 2026 천안시 AI 기본사회를 위한 아이디어 경진대회 — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/2026-천안시-AI-기본사회를-위한-아이디어-경진대회-a233f8.html
-- [공모전] ZENprep Global AI Marketing Challenge — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/ZENprep-Global-AI-Marketing-Challenge-c0485b.html
-- [공모전] CSFCCA International AI Film Festival – Winter 2026 — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/CSFCCA-International-AI-Film-Festival-Winter-2026-f0f18e.html
-- [공모전] Migoo Video Challenge — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/Migoo-Video-Challenge-d58458.html
-- [공모전] OMNI TOKYO 2027 (国際AI映画祭) — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/OMNI-TOKYO-2027-国際AI映画祭-02fda9.html
-- [공모전] AI International Micro-Drama Festival — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/AI-International-Micro-Drama-Festival-2cee23.html
-- [공모전] AdaL Weekly Challenge #1: Holiday AI — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/AdaL-Weekly-Challenge-1-Holiday-AI-c992c8.html
-- [공모전] NEXT SOUND Awards 2026 — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/NEXT-SOUND-Awards-2026-91a01b.html
-- [공모전] SongUp AI Monthly Song Contest – December 2026 'Home for the holidays' — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/SongUp-AI-Monthly-Song-Contest-December-2026-Home-for-the-ho-e4a021.html
-- [공모전] Der Whimsy Christmas AI Video Contest — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/Der-Whimsy-Christmas-AI-Video-Contest-31230a.html
-- [공모전] HappyWan Video Challenge (SandBase) — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/HappyWan-Video-Challenge-SandBase-ec26ce.html
-- [공모전] Roll Credits on 2026 – Akool Holiday AI Video Hackathon — 마감 2027-01-01 (D-1) https://ai-radar.kr/contests/Roll-Credits-on-2026-Akool-Holiday-AI-Video-Hackathon-91bbb1.html
-- [공모전] ZENprep Global AI & Marketing Challenge 2027 — 마감 2027-01-02 (D-2) https://ai-radar.kr/contests/ZENprep-Global-AI-Marketing-Challenge-2027-0ff2b3.html
-- [공모전] 2027년 인문사회·예체능 AI 아이디어 경진대회 신규 — 마감 2027-01-02 (D-2) https://ai-radar.kr/contests/2027년-인문사회예체능-AI-아이디어-경진대회-신규-c3ee28.html
-- [공모전] 세종한두리캠퍼스 브랜드 디자인 공모전 — 마감 2027-01-03 (D-3) https://ai-radar.kr/contests/세종한두리캠퍼스-브랜드-디자인-공모전-eecbd1.html
-- [공모전] 2026 AI X Solution 로컬창업 IR경진대회 — 마감 2027-01-03 (D-3) https://ai-radar.kr/contests/2026-AI-X-Solution-로컬창업-IR경진대회-e9f65d.html
-- [공모전] CapCut AI 紅白合戦 2026 — 마감 2027-01-03 (D-3) https://ai-radar.kr/contests/CapCut-AI-紅白合戦-2026-110e45.html
-- [공모전] 한중일 사진 공모전 「일상 속 한중일, 함께 찾아볼까요?」 — 마감 2027-01-04 (D-4) https://ai-radar.kr/contests/한중일-사진-공모전-일상-속-한중일-함께-찾아볼까요-e52ac1.html
-- [공모전] 뉴테이크 AI 영상 공모전 - NEW TAKE ON AI SPECIAL IDEA — 마감 2027-01-04 (D-4) https://ai-radar.kr/contests/뉴테이크-AI-영상-공모전-NEW-TAKE-ON-AI-SPECIAL-IDEA-91f3a6.html
-- [공모전] OMNI: ERRATA 2027 — 마감 2027-01-04 (D-4) https://ai-radar.kr/contests/OMNI-ERRATA-2027-ffd6ab.html
-- [공모전] 뉴테이크 AI 영상 공모전 (Newtake X AI-Kive) — 마감 2027-01-05 (D-5) https://ai-radar.kr/contests/뉴테이크-AI-영상-공모전-Newtake-X-AI-Kive-19a300.html
-- [공모전] [방송미디어통신위원회] 제12회 한국문화AI영상대전 — 마감 2027-01-05 (D-5) https://ai-radar.kr/contests/방송미디어통신위원회-제12회-한국문화AI영상대전-435bd7.html
-- [공모전] CartesianForms: Architecture Reimagined — 마감 2027-01-05 (D-5) https://ai-radar.kr/contests/CartesianForms-Architecture-Reimagined-3c50ba.html
-- [공모전] Montreal AI Indie Festival — 마감 2027-01-05 (D-5) https://ai-radar.kr/contests/Montreal-AI-Indie-Festival-b336fe.html
-- [공모전] Holiday Hero Meets Wizard — 마감 2027-01-05 (D-5) https://ai-radar.kr/contests/Holiday-Hero-Meets-Wizard-d5f45d.html
-- [공모전] Prompt Challenge with PixVerse V7 — 마감 2027-01-05 (D-5) https://ai-radar.kr/contests/Prompt-Challenge-with-PixVerse-V7-636a98.html
-- [공모전] Picsart Seedance 2.6: My Best Creation — 마감 2027-01-05 (D-5) https://ai-radar.kr/contests/Picsart-Seedance-26-My-Best-Creation-919fb7.html
-- [공모전] MVLAND × HappyShrimp 「音画无界」 AIMV 创作大赛 — 마감 2027-01-05 (D-5) https://ai-radar.kr/contests/MVLAND-HappyShrimp-音画无界-AIMV-创作大赛-356ff5.html
-- [공모전] SeaArt 초보 창작 대회 – 따뜻한 순간 (New Creator Challenge) — 마감 2027-01-05 (D-5) https://ai-radar.kr/contests/SeaArt-초보-창작-대회-따뜻한-순간-New-Creator-Challenge-4560a5.html
-- [공모전] Graphis AI Creative Awards 2026 — 마감 2027-01-05 (D-5) https://ai-radar.kr/contests/Graphis-AI-Creative-Awards-2026-051213.html
-- [지원사업] 국민대학교 AX-Startup 부트캠프 3기 참가자 모집(AI 실무교육) — 마감 2027-01-05 (D-5) https://ai-radar.kr/funding/국민대학교-AX-Startup-부트캠프-3기-참가자-모집AI-실무교육-54e96c.html
-- [지원사업] 2026 우송대학교 AI 활용 LOCAL 창업교육 — 마감 2027-01-05 (D-5) https://ai-radar.kr/funding/2026-우송대학교-AI-활용-LOCAL-창업교육-52d803.html
-- [공모전] 제1회 서울국제AI광고영상제 (SIADAFF) — 마감 2027-01-06 (D-6) https://ai-radar.kr/contests/제1회-서울국제AI광고영상제-SIADAFF-04d9c6.html
-- [공모전] AIU Kuwait International Film Festival 2027 - AI in Film (Shorts) — 마감 2027-01-06 (D-6) https://ai-radar.kr/contests/AIU-Kuwait-International-Film-Festival-2027-AI-in-Film-Short-c34120.html
-- [공모전] World AI Music Festival (2027년 1월 월간 회차) — 마감 2027-01-06 (D-6) https://ai-radar.kr/contests/World-AI-Music-Festival-2027년-1월-월간-회차-03c75a.html
-- [공모전] KimHit AI Short Drama Awards (金魚AI短劇大獎賽) — 마감 2027-01-06 (D-6) https://ai-radar.kr/contests/KimHit-AI-Short-Drama-Awards-金魚AI短劇大獎賽-f6a750.html
-- [공모전] Higgsfield WCC#9: Stroke of Midnight — 마감 2027-01-06 (D-6) https://ai-radar.kr/contests/Higgsfield-WCC9-Stroke-of-Midnight-47f2a3.html
-- [공모전] 서울국제AI광고영상제 SIADAFF — 마감 2027-01-07 (D-7) https://ai-radar.kr/contests/서울국제AI광고영상제-SIADAFF-6be441.html
-- [공모전] DEEPX NPU Physical AI Challenge 2027 (Make it Real) — 마감 2027-01-07 (D-7) https://ai-radar.kr/contests/DEEPX-NPU-Physical-AI-Challenge-2027-Make-it-Real-55be9f.html
-- [공모전] 2026 창조산업인재양성 AI 콘텐츠 공모전 (국민대학교) — 마감 2027-01-08 (D-8) https://ai-radar.kr/contests/2026-창조산업인재양성-AI-콘텐츠-공모전-국민대학교-06310a.html
-- [공모전] Chroma Awards Season 2 — 마감 2027-01-08 (D-8) https://ai-radar.kr/contests/Chroma-Awards-Season-2-9f69df.html
-- [공모전] Richard Rawlings X Emergent AI Video Fest — 마감 2027-01-08 (D-8) https://ai-radar.kr/contests/Richard-Rawlings-X-Emergent-AI-Video-Fest-94352e.html
-- [공모전] MADE WITH FIREGOAT 1.0 CHALLENGE (Picsart) — 마감 2027-01-08 (D-8) https://ai-radar.kr/contests/MADE-WITH-FIREGOAT-10-CHALLENGE-Picsart-6b2e07.html
-- [공모전] AI Hustle Challenge (AISTLabs) — 마감 2027-01-08 (D-8) https://ai-radar.kr/contests/AI-Hustle-Challenge-AISTLabs-ad6acc.html
-- [공모전] 제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전 — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/제1회-착한전국꽃배달-AI-CM송-SNS-홍보-공모전-298f3c.html
-- [공모전] 2027 Beyond Your Imagination AI 숏폼 콘테스트 — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/2027-Beyond-Your-Imagination-AI-숏폼-콘테스트-201551.html
-- [공모전] AI 역사 콘텐츠 공모전 — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/AI-역사-콘텐츠-공모전-311d89.html
-- [공모전] 제1회 멜로이 대학생 AI 채팅 콘텐츠 공모전 — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/제1회-멜로이-대학생-AI-채팅-콘텐츠-공모전-2370b7.html
-- [공모전] 제1회 에임무비 AI 영화 공모전 — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/제1회-에임무비-AI-영화-공모전-515501.html
-- [공모전] 제2회 BUSAN CONTENTS 경진대회 (AI 영상 콘텐츠 부문) — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/제2회-BUSAN-CONTENTS-경진대회-AI-영상-콘텐츠-부문-0d16fe.html
-- [공모전] 2027 괴산축제 상징물 디자인 공모전 — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/2027-괴산축제-상징물-디자인-공모전-d87f7f.html
-- [공모전] 왕건카레 AI 숏폼 공모전 — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/왕건카레-AI-숏폼-공모전-fb83aa.html
-- [공모전] PixAI × Redbean OC Creation Contest 2026 — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/PixAI-Redbean-OC-Creation-Contest-2026-8f6ce2.html
-- [공모전] YAI Singapore 26/27 – AI Art Quest — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/YAI-Singapore-2627-AI-Art-Quest-f4162c.html
-- [공모전] AI in Finance: Investing & Financial Decisions — 마감 2027-01-10 (D-10) https://ai-radar.kr/contests/AI-in-Finance-Investing-Financial-Decisions-9c8e92.html
-- [공모전] GenRank.com 개발·영상 공모전 2027 — 마감 2027-01-11 (D-11) https://ai-radar.kr/contests/GenRankcom-개발영상-공모전-2027-94c378.html
-- [공모전] VIVID RE:PLAY 2.5 AI 영상 창작 공모전 — 마감 2027-01-11 (D-11) https://ai-radar.kr/contests/VIVID-REPLAY-25-AI-영상-창작-공모전-c11040.html
-- [공모전] [왕건카레] 전국 AI 숏폼 공모전 — 마감 2027-01-11 (D-11) https://ai-radar.kr/contests/왕건카레-전국-AI-숏폼-공모전-ef7f67.html
-- [공모전] 제44회 부산국제단편영화제 인공지능(AI) 경쟁 부문 출품 공모 — 마감 2027-01-11 (D-11) https://ai-radar.kr/contests/제44회-부산국제단편영화제-인공지능AI-경쟁-부문-출품-공모-f2cfe2.html
-- [공모전] Napoli AI Film Festival — 마감 2027-01-11 (D-11) https://ai-radar.kr/contests/Napoli-AI-Film-Festival-6a294e.html
-- [공모전] “城田優”AIクリエイターコンペ2027 — 마감 2027-01-11 (D-11) https://ai-radar.kr/contests/城田優AIクリエイターコンペ2027-76e572.html
-- [공모전] Year End · Cheer with Miora — 마감 2027-01-11 (D-11) https://ai-radar.kr/contests/Year-End-Cheer-with-Miora-5c2803.html
-- [공모전] Open Agentic Web Challenge — 마감 2027-01-11 (D-11) https://ai-radar.kr/contests/Open-Agentic-Web-Challenge-a29a94.html
-- [공모전] 누수몬스터 누수 이야기 공모전 — 마감 2027-01-12 (D-12) https://ai-radar.kr/contests/누수몬스터-누수-이야기-공모전-d4a370.html
-- [공모전] Hollywood AI Short Film Awards 2027 (HASFA) — 마감 2027-01-12 (D-12) https://ai-radar.kr/contests/Hollywood-AI-Short-Film-Awards-2027-HASFA-af4461.html
-- [공모전] PixAI Tsubaki 3.5 Creation Contest: Illustration × Manga — 마감 2027-01-12 (D-12) https://ai-radar.kr/contests/PixAI-Tsubaki-35-Creation-Contest-Illustration-Manga-053973.html
-- [공모전] Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — 마감 2027-01-12 (D-12) https://ai-radar.kr/contests/Cloud9-x-JetBrains-Skys-The-Limit-Hackathon-2026-7ea7d6.html
-- [공모전] SeaArt 2026 연말 창작 축제 — 마감 2027-01-13 (D-13) https://ai-radar.kr/contests/SeaArt-2026-연말-창작-축제-0f16c2.html
-- [공모전] 12 days of AI — 마감 2027-01-14 (D-14) https://ai-radar.kr/contests/12-days-of-AI-3c5ca9.html
+- [공모전] 2027년 AI 직무 실무 과제 경진대회 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2027년-AI-직무-실무-과제-경진대회-16129a.html
+- [공모전] 2026 천안시 AI 기본사회를 위한 아이디어 경진대회 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026-천안시-AI-기본사회를-위한-아이디어-경진대회-a233f8.html
+- [공모전] ZENprep Global AI Marketing Challenge — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/ZENprep-Global-AI-Marketing-Challenge-c0485b.html
+- [공모전] [국립경국대학교 글로컬대학추진단] 2027 AI 활용 융합인문 연구캠프 참가자 모집 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/국립경국대학교-글로컬대학추진단-2027-AI-활용-융합인문-연구캠프-참가자-모집-efe2f6.html
+- [공모전] 2026 한국여성건축가협회 학생공모전 (IMAGINING NEW ARCHITECTURE + AI) — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026-한국여성건축가협회-학생공모전-IMAGINING-NEW-ARCHITECTURE-AI-14f269.html
+- [공모전] AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러) — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/AI-영상-공모전-도보고-드라마-어워즈-2027-총상금-3만-달러-7ca617.html
+- [공모전] AI 온이음 DREAM 챌린지 - AI 경진대회 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/AI-온이음-DREAM-챌린지-AI-경진대회-6e8ae8.html
+- [공모전] [한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/한국원자력협력재단-2027-원자력-AI-부트캠프-참가자-모집-7adb40.html
+- [공모전] BAGELJAM : CAMPUS - 서울대학교 AI 게임잼 (기간연장) — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/BAGELJAM-CAMPUS-서울대학교-AI-게임잼-기간연장-d9a962.html
+- [공모전] 봄날엔 Ai런 맛 어때 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/봄날엔-Ai런-맛-어때-공모전-b81357.html
+- [공모전] AI융합전시 (감각의 문법) 대학생 에디터 모집 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/AI융합전시-감각의-문법-대학생-에디터-모집-86d181.html
+- [공모전] [대전] NEXT GEUMSAN 중부대학교 AI 해커톤 창업 디자인 경진대회 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/대전-NEXT-GEUMSAN-중부대학교-AI-해커톤-창업-디자인-경진대회-8da554.html
+- [공모전] CUBE 2027(CUrieus Biosimulation Exercise) AI 신약 설계 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/CUBE-2027CUrieus-Biosimulation-Exercise-AI-신약-설계-공모전-15488a.html
+- [공모전] [매일경제] 매경 AladdinX AI 창업경진대회 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/매일경제-매경-AladdinX-AI-창업경진대회-dbb996.html
+- [공모전] 제1회 선봄 AI 박람회 - AI로 만든 서비스 부업 상품 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/제1회-선봄-AI-박람회-AI로-만든-서비스-부업-상품-공모전-5681de.html
+- [공모전] 2026 삼색이수 브랜드 홍보 AI 숏폼 영상 공모전 (내용 수정) — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026-삼색이수-브랜드-홍보-AI-숏폼-영상-공모전-내용-수정-b3dbe5.html
+- [공모전] AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/AI공공데이터정보공개-대국민-혁신-아이디어-공모전-43ffa2.html
+- [공모전] 2026 제5회 대국민 K-water AI 경진대회 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026-제5회-대국민-K-water-AI-경진대회-664768.html
+- [공모전] 2026년 제2회 충청권 SW중심대학 인공지능 활용 아이디어 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026년-제2회-충청권-SW중심대학-인공지능-활용-아이디어-공모전-264e02.html
+- [공모전] 대구광역시 남구 AI 행정혁신 경진대회 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/대구광역시-남구-AI-행정혁신-경진대회-d20773.html
+- [공모전] 제1회 AI 영상 공모전 (AI가 상상하는 중국) (내용변경) — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/제1회-AI-영상-공모전-AI가-상상하는-중국-내용변경-da2b6e.html
+- [공모전] 한전KPS AI 활용 전력설비 정비 및 안전지원 서비스 아이디어 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/한전KPS-AI-활용-전력설비-정비-및-안전지원-서비스-아이디어-공모전-5179bc.html
+- [공모전] AI x Seoul 혁신 콘텐츠 공모전 작품 공모 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/AI-x-Seoul-혁신-콘텐츠-공모전-작품-공모-843d64.html
+- [공모전] 2026 AI·데이터 기반 융복합 기업가정신 아이디어 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026-AI데이터-기반-융복합-기업가정신-아이디어-공모전-b4f30e.html
+- [공모전] 일상 속 아이디어를 AI로 웹·앱 서비스로! INNO-CODER AI HACKATHON 참가팀 모집 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/일상-속-아이디어를-AI로-웹앱-서비스로-INNO-CODER-AI-HACKATHON-참가팀-모집-d571d5.html
+- [공모전] 밀양아리랑대축제 AI 포스터 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/밀양아리랑대축제-AI-포스터-공모전-4c12af.html
+- [공모전] 2026년 서울교육 AI 활용 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026년-서울교육-AI-활용-공모전-b53f2e.html
+- [공모전] 2027 지역 창업 솔버톤 - AI가 깨우는 지역의 불씨 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2027-지역-창업-솔버톤-AI가-깨우는-지역의-불씨-fac3a4.html
+- [공모전] VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전 IDEA — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/VIVID-REPLAY-6개-IP로-만드는-AI영상-공모전-IDEA-5fa201.html
+- [공모전] 2026 SCENE AI·실사 숏드라마 공모전 (내용 수정) — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026-SCENE-AI실사-숏드라마-공모전-내용-수정-fe45c8.html
+- [공모전] 포항시 지역사회 문제 해결을 위한 AI 솔루션 아이디어 경진대회 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/포항시-지역사회-문제-해결을-위한-AI-솔루션-아이디어-경진대회-53ef22.html
+- [공모전] 2026 귀뚜라미 AI 숏폼 영상 챌린지 (내용 수정) — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026-귀뚜라미-AI-숏폼-영상-챌린지-내용-수정-ca281b.html
+- [공모전] 2026 국가시범도시 AI 아이디어 · 기술 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026-국가시범도시-AI-아이디어-기술-공모전-93f521.html
+- [공모전] [부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/부산과학기술대학교KNN-2026-부산-미래-직업평생교육-AI-영상-공모전-482368.html
+- [공모전] 광명역 미래비전 AI 영상 공모전 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/광명역-미래비전-AI-영상-공모전-9d5f90.html
+- [공모전] 2026 대구 로컬AI그라운드 - 지역문제 해결형 AI활용 경진대회 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/2026-대구-로컬AI그라운드-지역문제-해결형-AI활용-경진대회-b98a26.html
+- [공모전] 제1회 Daum AI 숏드라마 시나리오 공모전 (내용 수정) — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/제1회-Daum-AI-숏드라마-시나리오-공모전-내용-수정-fbb0e9.html
+- [공모전] CSFCCA International AI Film Festival – Winter 2026 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/CSFCCA-International-AI-Film-Festival-Winter-2026-f0f18e.html
+- [공모전] Migoo Video Challenge — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/Migoo-Video-Challenge-d58458.html
+- [공모전] OMNI TOKYO 2027 (国際AI映画祭) — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/OMNI-TOKYO-2027-国際AI映画祭-02fda9.html
+- [공모전] AI International Micro-Drama Festival — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/AI-International-Micro-Drama-Festival-2cee23.html
+- [공모전] AdaL Weekly Challenge #1: Holiday AI — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/AdaL-Weekly-Challenge-1-Holiday-AI-c992c8.html
+- [공모전] NEXT SOUND Awards 2026 — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/NEXT-SOUND-Awards-2026-91a01b.html
+- [공모전] SongUp AI Monthly Song Contest – December 2026 'Home for the holidays' — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/SongUp-AI-Monthly-Song-Contest-December-2026-Home-for-the-ho-e4a021.html
+- [공모전] Der Whimsy Christmas AI Video Contest — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/Der-Whimsy-Christmas-AI-Video-Contest-31230a.html
+- [공모전] HappyWan Video Challenge (SandBase) — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/HappyWan-Video-Challenge-SandBase-ec26ce.html
+- [공모전] Roll Credits on 2026 – Akool Holiday AI Video Hackathon — 마감 2027-01-01 (오늘 마감) https://ai-radar.kr/contests/Roll-Credits-on-2026-Akool-Holiday-AI-Video-Hackathon-91bbb1.html
+- [공모전] ZENprep Global AI & Marketing Challenge 2027 — 마감 2027-01-02 (D-1) https://ai-radar.kr/contests/ZENprep-Global-AI-Marketing-Challenge-2027-0ff2b3.html
+- [공모전] 2027년 인문사회·예체능 AI 아이디어 경진대회 — 마감 2027-01-02 (D-1) https://ai-radar.kr/contests/2027년-인문사회예체능-AI-아이디어-경진대회-576556.html
+- [공모전] 2026 AI X Solution 로컬창업 IR경진대회 — 마감 2027-01-03 (D-2) https://ai-radar.kr/contests/2026-AI-X-Solution-로컬창업-IR경진대회-e9f65d.html
+- [공모전] CapCut AI 紅白合戦 2026 — 마감 2027-01-03 (D-2) https://ai-radar.kr/contests/CapCut-AI-紅白合戦-2026-110e45.html
+- [공모전] Dobogó AI Series Awards 2027 (도보고 AI 웹드라마 어워즈 2027) — 마감 2027-01-04 (D-3) https://ai-radar.kr/contests/Dobogó-AI-Series-Awards-2027-도보고-AI-웹드라마-어워즈-2027-7da9c2.html
+- [공모전] 한중일 사진 공모전 「일상 속 한중일, 함께 찾아볼까요?」 — 마감 2027-01-04 (D-3) https://ai-radar.kr/contests/한중일-사진-공모전-일상-속-한중일-함께-찾아볼까요-e52ac1.html
+- [공모전] 뉴테이크 AI 영상 공모전 - NEW TAKE ON AI SPECIAL IDEA — 마감 2027-01-04 (D-3) https://ai-radar.kr/contests/뉴테이크-AI-영상-공모전-NEW-TAKE-ON-AI-SPECIAL-IDEA-91f3a6.html
+- [공모전] Dobogó AI Series Awards 2027 — 마감 2027-01-04 (D-3) https://ai-radar.kr/contests/Dobogó-AI-Series-Awards-2027-7db9f6.html
+- [공모전] OMNI: ERRATA 2027 — 마감 2027-01-04 (D-3) https://ai-radar.kr/contests/OMNI-ERRATA-2027-ffd6ab.html
+- [공모전] 세종한두리캠퍼스 브랜드 디자인 공모전 — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/세종한두리캠퍼스-브랜드-디자인-공모전-eecbd1.html
+- [공모전] 뉴테이크 AI 영상 공모전 (Newtake X AI-Kive) — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/뉴테이크-AI-영상-공모전-Newtake-X-AI-Kive-19a300.html
+- [공모전] [방송미디어통신위원회] 제12회 한국문화AI영상대전 — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/방송미디어통신위원회-제12회-한국문화AI영상대전-435bd7.html
+- [공모전] CartesianForms: Architecture Reimagined — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/CartesianForms-Architecture-Reimagined-3c50ba.html
+- [공모전] Montreal AI Indie Festival — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/Montreal-AI-Indie-Festival-b336fe.html
+- [공모전] Holiday Hero Meets Wizard — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/Holiday-Hero-Meets-Wizard-d5f45d.html
+- [공모전] Prompt Challenge with PixVerse V7 — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/Prompt-Challenge-with-PixVerse-V7-636a98.html
+- [공모전] Picsart Seedance 2.6: My Best Creation — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/Picsart-Seedance-26-My-Best-Creation-919fb7.html
+- [공모전] MVLAND × HappyShrimp 「音画无界」 AIMV 创作大赛 — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/MVLAND-HappyShrimp-音画无界-AIMV-创作大赛-356ff5.html
+- [공모전] SeaArt 초보 창작 대회 – 따뜻한 순간 (New Creator Challenge) — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/SeaArt-초보-창작-대회-따뜻한-순간-New-Creator-Challenge-4560a5.html
+- [공모전] Graphis AI Creative Awards 2026 — 마감 2027-01-05 (D-4) https://ai-radar.kr/contests/Graphis-AI-Creative-Awards-2026-051213.html
+- [지원사업] 국민대학교 AX-Startup 부트캠프 3기 참가자 모집(AI 실무교육) — 마감 2027-01-05 (D-4) https://ai-radar.kr/funding/국민대학교-AX-Startup-부트캠프-3기-참가자-모집AI-실무교육-54e96c.html
+- [지원사업] 2026 우송대학교 AI 활용 LOCAL 창업교육 — 마감 2027-01-05 (D-4) https://ai-radar.kr/funding/2026-우송대학교-AI-활용-LOCAL-창업교육-52d803.html
+- [공모전] 제1회 서울국제AI광고영상제 (SIADAFF) — 마감 2027-01-06 (D-5) https://ai-radar.kr/contests/제1회-서울국제AI광고영상제-SIADAFF-04d9c6.html
+- [공모전] AIU Kuwait International Film Festival 2027 - AI in Film (Shorts) — 마감 2027-01-06 (D-5) https://ai-radar.kr/contests/AIU-Kuwait-International-Film-Festival-2027-AI-in-Film-Short-c34120.html
+- [공모전] World AI Music Festival (2027년 1월 월간 회차) — 마감 2027-01-06 (D-5) https://ai-radar.kr/contests/World-AI-Music-Festival-2027년-1월-월간-회차-03c75a.html
+- [공모전] KimHit AI Short Drama Awards (金魚AI短劇大獎賽) — 마감 2027-01-06 (D-5) https://ai-radar.kr/contests/KimHit-AI-Short-Drama-Awards-金魚AI短劇大獎賽-f6a750.html
+- [공모전] Higgsfield WCC#9: Stroke of Midnight — 마감 2027-01-06 (D-5) https://ai-radar.kr/contests/Higgsfield-WCC9-Stroke-of-Midnight-47f2a3.html
+- [공모전] 서울국제AI광고영상제 SIADAFF — 마감 2027-01-07 (D-6) https://ai-radar.kr/contests/서울국제AI광고영상제-SIADAFF-6be441.html
+- [공모전] DEEPX NPU Physical AI Challenge 2027 (Make it Real) — 마감 2027-01-07 (D-6) https://ai-radar.kr/contests/DEEPX-NPU-Physical-AI-Challenge-2027-Make-it-Real-55be9f.html
+- [공모전] Higgsfield Arena Zero — 마감 2027-01-07 (D-6) https://ai-radar.kr/contests/Higgsfield-Arena-Zero-8c72b8.html
+- [공모전] 2026 창조산업인재양성 AI 콘텐츠 공모전 (국민대학교) — 마감 2027-01-08 (D-7) https://ai-radar.kr/contests/2026-창조산업인재양성-AI-콘텐츠-공모전-국민대학교-06310a.html
+- [공모전] Chroma Awards Season 2 — 마감 2027-01-08 (D-7) https://ai-radar.kr/contests/Chroma-Awards-Season-2-9f69df.html
+- [공모전] Richard Rawlings X Emergent AI Video Fest — 마감 2027-01-08 (D-7) https://ai-radar.kr/contests/Richard-Rawlings-X-Emergent-AI-Video-Fest-94352e.html
+- [공모전] MADE WITH FIREGOAT 1.0 CHALLENGE (Picsart) — 마감 2027-01-08 (D-7) https://ai-radar.kr/contests/MADE-WITH-FIREGOAT-10-CHALLENGE-Picsart-6b2e07.html
+- [공모전] AI Hustle Challenge (AISTLabs) — 마감 2027-01-08 (D-7) https://ai-radar.kr/contests/AI-Hustle-Challenge-AISTLabs-ad6acc.html
+- [공모전] 제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전 — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/제1회-착한전국꽃배달-AI-CM송-SNS-홍보-공모전-298f3c.html
+- [공모전] 2027 Beyond Your Imagination AI 숏폼 콘테스트 — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/2027-Beyond-Your-Imagination-AI-숏폼-콘테스트-201551.html
+- [공모전] AI 역사 콘텐츠 공모전 — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/AI-역사-콘텐츠-공모전-311d89.html
+- [공모전] 제1회 멜로이 대학생 AI 채팅 콘텐츠 공모전 — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/제1회-멜로이-대학생-AI-채팅-콘텐츠-공모전-2370b7.html
+- [공모전] 제1회 에임무비 AI 영화 공모전 — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/제1회-에임무비-AI-영화-공모전-515501.html
+- [공모전] 제2회 BUSAN CONTENTS 경진대회 (AI 영상 콘텐츠 부문) — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/제2회-BUSAN-CONTENTS-경진대회-AI-영상-콘텐츠-부문-0d16fe.html
+- [공모전] 2027 괴산축제 상징물 디자인 공모전 — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/2027-괴산축제-상징물-디자인-공모전-d87f7f.html
+- [공모전] 왕건카레 AI 숏폼 공모전 — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/왕건카레-AI-숏폼-공모전-fb83aa.html
+- [공모전] PixAI × Redbean OC Creation Contest 2026 — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/PixAI-Redbean-OC-Creation-Contest-2026-8f6ce2.html
+- [공모전] YAI Singapore 26/27 – AI Art Quest — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/YAI-Singapore-2627-AI-Art-Quest-f4162c.html
+- [공모전] AI in Finance: Investing & Financial Decisions — 마감 2027-01-10 (D-9) https://ai-radar.kr/contests/AI-in-Finance-Investing-Financial-Decisions-9c8e92.html
+- [공모전] GenRank.com 개발·영상 공모전 2027 — 마감 2027-01-11 (D-10) https://ai-radar.kr/contests/GenRankcom-개발영상-공모전-2027-94c378.html
+- [공모전] VIVID RE:PLAY 2.5 AI 영상 창작 공모전 — 마감 2027-01-11 (D-10) https://ai-radar.kr/contests/VIVID-REPLAY-25-AI-영상-창작-공모전-c11040.html
+- [공모전] [왕건카레] 전국 AI 숏폼 공모전 — 마감 2027-01-11 (D-10) https://ai-radar.kr/contests/왕건카레-전국-AI-숏폼-공모전-ef7f67.html
+- [공모전] 제44회 부산국제단편영화제 인공지능(AI) 경쟁 부문 출품 공모 — 마감 2027-01-11 (D-10) https://ai-radar.kr/contests/제44회-부산국제단편영화제-인공지능AI-경쟁-부문-출품-공모-f2cfe2.html
+- [공모전] Napoli AI Film Festival — 마감 2027-01-11 (D-10) https://ai-radar.kr/contests/Napoli-AI-Film-Festival-6a294e.html
+- [공모전] “城田優”AIクリエイターコンペ2027 — 마감 2027-01-11 (D-10) https://ai-radar.kr/contests/城田優AIクリエイターコンペ2027-76e572.html
+- [공모전] Year End · Cheer with Miora — 마감 2027-01-11 (D-10) https://ai-radar.kr/contests/Year-End-Cheer-with-Miora-5c2803.html
+- [공모전] Open Agentic Web Challenge — 마감 2027-01-11 (D-10) https://ai-radar.kr/contests/Open-Agentic-Web-Challenge-a29a94.html
+- [공모전] 누수몬스터 누수 이야기 공모전 — 마감 2027-01-12 (D-11) https://ai-radar.kr/contests/누수몬스터-누수-이야기-공모전-d4a370.html
+- [공모전] Hollywood AI Short Film Awards 2027 (HASFA) — 마감 2027-01-12 (D-11) https://ai-radar.kr/contests/Hollywood-AI-Short-Film-Awards-2027-HASFA-af4461.html
+- [공모전] PixAI Tsubaki 3.5 Creation Contest: Illustration × Manga — 마감 2027-01-12 (D-11) https://ai-radar.kr/contests/PixAI-Tsubaki-35-Creation-Contest-Illustration-Manga-053973.html
+- [공모전] Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — 마감 2027-01-12 (D-11) https://ai-radar.kr/contests/Cloud9-x-JetBrains-Skys-The-Limit-Hackathon-2026-7ea7d6.html
+- [공모전] Topview HappyWan Challenge (AI Action – Alibaba Cloud AI Film Awards) — 마감 2027-01-13 (D-12) https://ai-radar.kr/contests/Topview-HappyWan-Challenge-AI-Action-Alibaba-Cloud-AI-Film-A-adcd00.html
+- [공모전] SeaArt 2026 연말 창작 축제 — 마감 2027-01-13 (D-12) https://ai-radar.kr/contests/SeaArt-2026-연말-창작-축제-0f16c2.html
+- [공모전] 12 days of AI — 마감 2027-01-14 (D-13) https://ai-radar.kr/contests/12-days-of-AI-3c5ca9.html
+- [공모전] 2026 부산형 앵커 대학생 AI 홍보 콘텐츠 공모전 — 마감 2027-01-15 (D-14) https://ai-radar.kr/contests/2026-부산형-앵커-대학생-AI-홍보-콘텐츠-공모전-be364b.html
+- [공모전] 제1회 제주AI국제시네마어워즈 2027 (The 1st Jeju AI International Cinema Awards) — 마감 2027-01-15 (D-14) https://ai-radar.kr/contests/제1회-제주AI국제시네마어워즈-2027-The-1st-Jeju-AI-International-Cinema-A-90ef9d.html
+- [공모전] 장보고 섬바다영화제 AI 영화·영상·음악 공모 — 마감 2027-01-15 (D-14) https://ai-radar.kr/contests/장보고-섬바다영화제-AI-영화영상음악-공모-b796fa.html
+- [공모전] 주한이스라엘대사관 마스코트 캐릭터 공모전 — 마감 2027-01-15 (D-14) https://ai-radar.kr/contests/주한이스라엘대사관-마스코트-캐릭터-공모전-776c74.html
+- [공모전] FlovaAI × HappyWan × Alibaba Cloud AI Video Contest — 마감 2027-01-15 (D-14) https://ai-radar.kr/contests/FlovaAI-HappyWan-Alibaba-Cloud-AI-Video-Contest-e703b5.html
+- [공모전] 5-Minute AI Shorts — 마감 2027-01-15 (D-14) https://ai-radar.kr/contests/5-Minute-AI-Shorts-221358.html
+- [공모전] AI Action | Alibaba Cloud AI Film Competition — 마감 2027-01-15 (D-14) https://ai-radar.kr/contests/AI-Action-Alibaba-Cloud-AI-Film-Competition-a1235b.html
+- [공모전] PicLumen x HappyWan AI Video Contest — 마감 2027-01-15 (D-14) https://ai-radar.kr/contests/PicLumen-x-HappyWan-AI-Video-Contest-7e24f2.html
+- [공모전] KlingAI x OpenArt Global Original Animation Challenge — 마감 2027-01-15 (D-14) https://ai-radar.kr/contests/KlingAI-x-OpenArt-Global-Original-Animation-Challenge-b91ee0.html
+- [공모전] Code for Humanity — 마감 2027-01-15 (D-14) https://ai-radar.kr/contests/Code-for-Humanity-db12d0.html
