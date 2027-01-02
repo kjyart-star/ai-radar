@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 업계 브리핑 2027-01-02</title>
+<meta name="description" content="2027-01-02 생성형 AI·바이브코딩·AI VFX 업계 소식 정리. River-1-Base now available on AI Gateway - Vercel / 중국, AI 기본법 초안 공개...위험 AI 가동 중단·파기 권한 - AI타임스 / 앤트로픽, 잇단 개인정보 수집 사고…">
+<link rel="canonical" href="https://ai-radar.kr/briefing/2027-01-02.html">
+<meta property="og:title" content="AI 업계 브리핑 2027-01-02">
+<meta property="og:description" content="2027-01-02 생성형 AI·바이브코딩·AI VFX 업계 소식 정리. River-1-Base now available on AI Gateway - Vercel / 중국, AI 기본법 초안 공개...위험 AI 가동 중단·파기 권한 - AI타임스 / 앤트로픽, 잇단 개인정보 수집 사고…">
+<meta property="og:url" content="https://ai-radar.kr/briefing/2027-01-02.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI 레이더">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ai-radar.kr/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-radar.kr/assets/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="AI 레이더 — 주간 브리핑" href="https://ai-radar.kr/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="AI 레이더 — 마감 임박" href="https://ai-radar.kr/feed-deadlines.xml">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9FBZV3FKFK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9FBZV3FKFK')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{color-scheme:dark;--bg:#1a1a1a;--fg:#fff;--muted:#979797;--line:rgba(255,255,255,.08);--link:#fff;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);--radar:#b6ff3f;--warn-bg:rgba(255,143,120,.1);--warn-fg:#ff8f78;--warn-line:rgba(255,143,120,.35)}
+*{box-sizing:border-box}
+body{margin:0;padding:0 1.25rem 4rem;background:var(--bg);color:var(--fg);line-height:1.7;
+font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:16px;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+main,.sh-in,.sf-in{max-width:52rem;margin:0 auto}
+main{padding-top:1.6rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .5rem;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:2.2rem 0 .6rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+h3{font-size:1rem;margin:1.4rem 0 .3rem}
+p{margin:.7rem 0}
+a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--radar)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lede{color:var(--muted);margin:0 0 1.6rem}
+.sh{padding:1rem 0;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.sh-in{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+.sh .brand{font-weight:800;font-size:1.05rem;text-decoration:none;margin-right:.4rem;letter-spacing:-.01em}
+.sh .brand i{font-style:normal;color:var(--radar)}
+.sh nav{display:flex;flex-wrap:wrap;gap:.35rem}
+.sh nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 .85rem;border-radius:999px;background:var(--card);
+color:#d8d8d8;text-decoration:none;font-size:.88rem}
+.sh nav a:hover{background:var(--card2);color:#fff}
+.sh nav a.on{color:var(--radar)}
+.sf{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+.sf a{color:var(--muted);margin-right:1rem}
+.sf p{margin:.5rem 0}
+dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.45rem 1rem;margin:1.4rem 0;padding:1rem 1.1rem;
+background:var(--card);border:1px solid var(--line);border-radius:16px}
+dt{color:var(--muted);font-size:.9rem}
+dd{margin:0}
+ul,ol{margin:.6rem 0;padding-left:1.2rem}
+li{margin:.5rem 0}
+.src{color:var(--muted);font-size:.88rem}
+.closed{margin:0 0 1.2rem;padding:.85rem 1rem;border:1px solid var(--warn-line);border-radius:14px;
+background:var(--warn-bg);color:var(--warn-fg);line-height:1.6}
+.closed a{color:var(--warn-fg);font-weight:600}
+.go{display:inline-flex;align-items:center;max-width:100%;min-height:44px;margin:.4rem .5rem .4rem 0;padding:.55rem 1.3rem;
+border:1px solid #fff;border-radius:999px;background:#fff;color:#1a1a1a;text-decoration:none;font-weight:700}
+.go:hover{background:#e9e9e9}
+.go.sec{background:transparent;border-color:rgba(255,255,255,.28);color:#fff;font-weight:600}
+.go.sec:hover{background:var(--card2)}
+.nx-top h2{margin-top:1.2rem}
+.nx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.9rem 0}
+.nx-card{display:block;min-width:0;max-width:100%;padding:.8rem .9rem;border:1px solid var(--line);
+border-radius:16px;background:var(--card);text-decoration:none}
+.nx-card b{display:block;font-size:.92rem;line-height:1.45}
+.nx-card .dd{display:inline-block;margin-top:.45rem;padding:0 .5rem;border-radius:999px;
+background:rgba(182,255,63,.14);color:var(--radar);font-size:.8rem;font-weight:700}
+.nx-card .mt{display:block;margin-top:.25rem;color:var(--muted);font-size:.8rem}
+nav.back{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
+nav.back a{margin-right:1rem}
+.crumb{font-size:.84rem;color:var(--muted);margin:0 0 1rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:#fff}
+.th{display:flex;align-items:center;gap:1rem;margin:0 0 .6rem}
+.th h1{margin:0}
+.lg{width:56px;height:56px;border-radius:14px;background:#fff;object-fit:contain;flex:none}
+.lg.sm{width:36px;height:36px;border-radius:10px}
+.lg.ph{display:inline-flex;align-items:center;justify-content:center;background:var(--card2);color:#fff;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 1rem;padding:0;list-style:none}
+.chips li{margin:0;padding:.1rem .7rem;border-radius:999px;background:var(--card2);font-size:.82rem;color:#e6e6e6}
+.chips li.own{background:rgba(182,255,63,.16);color:var(--radar)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0;padding:0;list-style:none}
+.cards li{margin:0}
+.card{display:flex;gap:.8rem;height:100%;min-width:0;padding:.85rem .95rem;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none}
+.card:hover{background:var(--card2)}
+.card b{display:block;line-height:1.4}
+.card .ds{display:block;color:#cfcfcf;font-size:.88rem;line-height:1.5;margin-top:.15rem}
+.card .mt{display:block;color:var(--muted);font-size:.8rem;margin-top:.3rem;line-height:1.5}
+.tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.9rem}
+th,td{padding:.6rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:.82rem;background:var(--card);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap}
+td:first-child{min-width:9rem}
+.tn{display:inline-flex;align-items:center;gap:.5rem}
+.note{padding:.8rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:#cfcfcf;font-size:.9rem}
+.ways{list-style:none;padding:0}
+.ways li{padding:.7rem .95rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+@media (max-width:640px){.nx-grid,.cards{grid-template-columns:1fr}h1{font-size:1.45rem}}
+@media (max-width:420px){dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:.5rem}.lg{width:44px;height:44px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"AI 업계 브리핑 2027-01-02","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Organization","name":"AI 레이더"},"publisher":{"@type":"Organization","name":"AI 레이더"},"url":"https://ai-radar.kr/briefing/2027-01-02.html","description":"2027-01-02 생성형 AI·바이브코딩·AI VFX 업계 소식 정리. River-1-Base now available on AI Gateway - Vercel / 중국, AI 기본법 초안 공개...위험 AI 가동 중단·파기 권한 - AI타임스 / 앤트로픽, 잇단 개인정보 수집 사고…"}</script>
+</head>
+<body>
+<header class="sh"><div class="sh-in"><a class="brand" href="https://ai-radar.kr/">AI <i>레이더</i></a><nav aria-label="주요 메뉴"><a href="https://ai-radar.kr/contests/">공모전</a><a href="https://ai-radar.kr/festivals/">영화제</a><a href="https://ai-radar.kr/funding/">지원사업</a><a href="https://ai-radar.kr/tools/">AI 도구</a><a href="https://ai-radar.kr/ranking/">순위</a><a href="https://ai-radar.kr/recipes/">레시피</a><a href="https://ai-radar.kr/subscriptions/">구독료 계산기</a><a href="https://ai-radar.kr/briefing/" class="on">브리핑</a><a href="https://ai-radar.kr/#board">커뮤니티</a></nav></div></header>
+<main>
+<h1>AI 업계 브리핑 2027-01-02</h1>
+<p class="lede">생성형 AI·바이브코딩·AI VFX 업계에서 그날 나온 소식을 한 자리에 모았습니다.</p>
+<h2>AI 공식 발표</h2>
+<ul>
+<li><strong>River-1-Base now available on AI Gateway - Vercel</strong><br><a class="src" href="https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>개발자·국내 소식</h2>
+<ul>
+<li><strong>중국, AI 기본법 초안 공개...위험 AI 가동 중단·파기 권한 - AI타임스</strong><br><a class="src" href="https://www.aitimes.com/news/articleView.html?idxno=219106" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>앤트로픽, 잇단 개인정보 수집 사고 사과...전면 감사 착수 - AI타임스</strong><br><a class="src" href="https://www.aitimes.com/news/articleView.html?idxno=219114" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>미 민주당 차기 하원의장 &quot;첨단 AI 개발 일시 중단해야&quot; - AI타임스</strong><br><a class="src" href="https://www.aitimes.com/news/articleView.html?idxno=219105" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>[AI카툰] Bob, Senior IT guy · 밥, 역사는 반복되나? - AI타임스</strong><br><a class="src" href="https://www.aitimes.com/news/articleView.html?idxno=219094" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>통제 불능인 건 AI가 아니라 AI 기업의 CEO들이다 - GeekNews</strong><br><a class="src" href="https://news.hada.io/topic?id=40173" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>Ask HN: 특정 AI 업체에 종속되지 않기 위해 어떤 도구를 쓰시나요? - GeekNews</strong><br><a class="src" href="https://news.hada.io/topic?id=40171" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI 에이전트는 환각을 일으키지 않는다 - GeekNews</strong><br><a class="src" href="https://news.hada.io/topic?id=40165" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>아무래도 AI가 내 학위논문 문제를 이미 푼 것 같다 - GeekNews</strong><br><a class="src" href="https://news.hada.io/topic?id=40163" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 영상·VFX</h2>
+<ul>
+<li><strong>내 기억 먹고 스타 된 AI 분신…원본 인간은 골방에 갇혔다 - 미주중앙일보</strong><br><a class="src" href="https://www.koreadaily.com/article/20270101180036194" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>&#39;AI 네이티브&#39; 아쿨 &quot;1명이 하루만에 117개 웹페이지 제작&quot; - 머니투데이</strong><br><a class="src" href="https://www.mt.co.kr/world/2027/01/02/2026121811230126363" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>[AI 활용팁] 3D 단면 해설 쇼츠를 AI로 만드는 법과 도구 비교 - AI 매터스</strong><br><a class="src" href="https://aimatters.co.kr/ai-tool/70394/" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>에피소드컴퍼니·휴먼에이, AI 제작 플랫폼 공개…콘텐츠 AX 추진 - 블로터</strong><br><a class="src" href="https://www.bloter.net/news/articleView.html?idxno=683022" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>한림대, 외국인 유학생 대상 AI 콘텐츠 마케팅 워크숍 운영…지역 문화 홍보 콘텐츠 기획 - 한국대학신문</strong><br><a class="src" href="https://news.unn.net/news/articleView.html?idxno=603703" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>영주시립도서관, AI로 앱·영상 만드는 ‘미디어 크리에이터 강좌’ 수강생 모집 - 경북뉴스</strong><br><a class="src" href="https://www.kbnews.kr/news/230562/%EC%98%81%EC%A3%BC%EC%8B%9C%EB%A6%BD%EB%8F%84%EC%84%9C%EA%B4%80-AI%EB%A1%9C-%EC%95%B1-%EC%98%81%EC%83%81-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%AF%B8%EB%94%94%EC%96%B4-%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0-%EA%B0%95%EC%A2%8C" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 게임 제작</h2>
+<ul>
+<li><strong>앵커노드·업스테이지, 벤치마크 이어 게임 제작 AI 협력 - 데이터넷</strong><br><a class="src" href="https://www.datanet.co.kr/news/articleView.html?idxno=301816" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>CodeWisp – AI 웹 게임 제작 도구, 프롬프트 기반 편집 및 게임 출시 - quasa.io</strong><br><a class="src" href="https://quasa.io/ko/video/codewisp-ai-web-geim-jejag-dogu-peurompeuteu-giban-pyeonjib-mic-geim-culsi" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>크래프톤, AI·게임 개발 인재 양성···정글 교육생 모집 - 이뉴스투데이</strong><br><a class="src" href="http://www.enewstoday.co.kr/news/articleView.html?idxno=2509759" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>개발자 아니어도 AI로 앱·게임 만든다…승부는 &#39;어떻게 파느냐&#39; - 데이터넷</strong><br><a class="src" href="https://www.datanet.co.kr/news/articleView.html?idxno=301750" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI·게임 개발 실전 교육…크래프톤, 미래 인재 육성 - 파이낸셜뉴스</strong><br><a class="src" href="https://www.fnnews.com/news/202612291437553918" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>글로벌바이블게임학회 공식 출범…AI 접목한 ‘K-바이블게임’ 개발 나선다 - www.christianwr.com</strong><br><a class="src" href="https://www.christianwr.com/news/articleView.html?idxno=204156" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>생성형 AI·모델</h2>
+<ul>
+<li><strong>일반 구독형 LLM에 의료데이터 입력 불가…서버는 국내에, 저장·학습은 금지 - MEDI:GATE NEWS</strong><br><a class="src" href="https://www.medigatenews.com/news/614158621" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>자율형 인공지능 개발을 위한 연구를 촉진하고 관련 자원을 연결합니다. - Vietnam.vn</strong><br><a class="src" href="https://www.vietnam.vn/ko/thuc-day-nghien-cuu-ket-noi-nguon-luc-phat-trien-ai-tu-chu" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>머스크·르쿤, 대형 모델의 로봇 실시간 제어 한계 공감 - 토큰포스트</strong><br><a class="src" href="https://www.tokenpost.kr/news/ai/463815" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>Young Koreans Ask ChatGPT, Not Fortune Tellers, for New Year Readings - Seoul Economic Daily</strong><br><a class="src" href="https://en.sedaily.com/society/2027/01/02/young-koreans-ask-chatgpt-not-fortune-tellers-for-new-year" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>농축임수산업 6차산업인, 생성형AI·AI에이전트로 판로 연다 - 파이낸스투데이</strong><br><a class="src" href="https://www.fntoday.co.kr/news/articleView.html?idxno=414025" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>말 못 할 고민까지 털어놨는데…AI는 법적 비밀 보장해줄까 - 뉴시스</strong><br><a class="src" href="https://www.newsis.com/view/NISX20261231_0003931116" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 스타트업·투자</h2>
+<ul>
+<li><strong>AICA 지원 AI 스타트업, 실리콘밸리서 해외 실증·투자 성과 - 한국공공정책신문</strong><br><a class="src" href="https://www.knpp.co.kr/news/644255" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>지난해 암호화폐 벤처투자 40% 감소...투자사들, AI로 눈 돌려 - 디지털투데이</strong><br><a class="src" href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=726876" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>美 스타트업, 6185억달러 조달…AI에 80% 집중 - 토큰포스트</strong><br><a class="src" href="https://www.tokenpost.kr/news/ai/463802" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>[VC&#39;s Pick]연말에도 계속된 투자 행렬…2026 마지막 주인공은 - 이데일리</strong><br><a class="src" href="https://www.edaily.co.kr/News/Read?newsId=01223446648593784&amp;mediaCodeNo=257" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>美 리버 AI, 4명·60일 학습…2.66조 매개변수 AI 무료 공개 - 위런치</strong><br><a class="src" href="https://welaunch.kr/post/welaunch/h2XIuu0Qtvgb3hvLUuUQ" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>브레인크루, 25억 원 시리즈A 유치…폐쇄망 AI로 금융사 3곳 확보 - 위런치</strong><br><a class="src" href="https://welaunch.kr/post/welaunch/UEGJOjqwaFMCP9a7ntZa" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 정책·규제</h2>
+<ul>
+<li><strong>AI 규제 경쟁, 디지털 권리가 승부처다 - 얼리어답터뉴스</strong><br><a class="src" href="https://www.eanews.kr/news/1104024" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>결제·계약 전 ‘사람 승인’…카카오 AI에 멈춤선 - 코인리더스</strong><br><a class="src" href="https://www.coinreaders.com/282589" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>미국 AI 안전규제 본격 시행…오픈AI·구글 등 중대 사고 72시간 내 신고 의무 - 제민일보</strong><br><a class="src" href="https://www.jemin.com/news/articleView.html?idxno=856863" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>AI 두뇌 경쟁만큼 중요한 규제의 기술 - 포춘코리아</strong><br><a class="src" href="https://www.fortunekorea.co.kr/news/articleView.html?idxno=55351" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>[2027 it피플] AI 비서 키우는 저커버그… 본업 SNS엔 각국 규제 압박 - IT조선</strong><br><a class="src" href="https://it.chosun.com/news/articleView.html?idxno=3000000004264" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>美 뉴욕주, AI 규제 강화…중대 안전사고 발생 시 72시간 내 신고 의무화 - 블루밍비트</strong><br><a class="src" href="https://bloomingbit.io/feed/news/127841" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<h2>AI 도구·서비스</h2>
+<ul>
+<li><strong>AI 가수만 모은 음악 서비스 ‘보틀뮤직’ 출시 - 와우테일</strong><br><a class="src" href="https://wowtale.net/2027/01/01/270557/" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>[오늘의 AI] 머스크 &#39;그록 5&#39;, 일부 이용자에 먼저 열렸다...앱 주소만 넣으면 설계도 그려주는 &#39;리빌드&#39; 출시 - 빅데이터뉴스</strong><br><a class="src" href="https://www.thebigdata.co.kr/view.php?ud=202701010658433009d0a8833aad_23" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>비고스, 지자체·공공기관용 생성형 AI 서비스 참AI 내년 출시 - 데일리바이트</strong><br><a class="src" href="https://www.mydailybyte.com/littlebit/news/b2078261-d861-44d8-89f3-eab185b79008" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>제논, &#39;제나&#39; 연계 퍼스널 에이전트 AI 비서 베타 서비스⋯내년 2월 정식 출시 - 아이뉴스24</strong><br><a class="src" href="http://www.inews24.com/view/9993539" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>‘피클’ 열풍에 AI 비서 앱 한 달 새 10종 넘게 출시 - 서울경제</strong><br><a class="src" href="https://www.sedaily.com/article/20132566" target="_blank" rel="noopener">출처 보기</a></li>
+<li><strong>산돌, 이미지 속 글꼴 찾아주는 AI…‘산돌구름’ 모바일 앱 출시 - 인공지능신문</strong><br><a class="src" href="https://www.aitimes.kr/news/articleView.html?idxno=43485" target="_blank" rel="noopener">출처 보기</a></li>
+</ul>
+<section class="nx">
+<h2>최근 브리핑</h2>
+<div class="nx-grid">
+<a class="nx-card" href="https://ai-radar.kr/briefing/2027-01-01.html"><b>AI 업계 브리핑 2027-01-01</b><span class="mt">2027-01-01</span></a>
+<a class="nx-card" href="https://ai-radar.kr/briefing/2026-12-31.html"><b>AI 업계 브리핑 2026-12-31</b><span class="mt">2026-12-31</span></a>
+<a class="nx-card" href="https://ai-radar.kr/briefing/2026-12-30.html"><b>AI 업계 브리핑 2026-12-30</b><span class="mt">2026-12-30</span></a>
+</div>
+<h2>마감 챙기기</h2>
+<p>관심 공고를 담아 두면 '내 계획'에서 마감이 가까운 순으로 봅니다.</p>
+<p><a class="go" href="https://ai-radar.kr/?to=sub">담아서 마감 챙기기 →</a></p>
+<p><a class="go sec" href="https://ai-radar.kr/briefing/">AI 업계 브리핑 30일치 보기 →</a></p>
+<p><a href="https://ai-radar.kr/#board">AI 소식 나누는 커뮤니티 →</a></p>
+</section>
+<nav class="back">
+<a href="https://ai-radar.kr/briefing/">브리핑 전체 보기</a>
+<a href="https://ai-radar.kr/#newsrep">AI 레이더에서 보기</a>
+<a href="https://ai-radar.kr/">AI 레이더 홈</a>
+</nav>
+<p class="src">자료 수집일 2027-01-02 · 출처: 본문의 원문 링크</p>
+</main>
+<footer class="sf"><div class="sf-in"><p><a href="https://ai-radar.kr/">AI 레이더 홈</a><a href="https://ai-radar.kr/#board">커뮤니티</a><a href="https://ai-radar.kr/about/">소개</a><a href="https://ai-radar.kr/calendar/">마감 캘린더</a><a href="https://ai-radar.kr/weekly/">주간 정리</a><a href="https://ai-radar.kr/feed.xml">RSS</a><a href="https://ai-radar.kr/privacy/">개인정보처리방침</a><a href="https://ai-radar.kr/terms/">이용약관</a></p><p>AI 레이더는 공개된 정보를 모아 보여 주는 서비스입니다. 마감·요금은 바뀔 수 있으니 신청 전에 원문에서 다시 확인하세요.</p></div></footer>
+</body>
+</html>

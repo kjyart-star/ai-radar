@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "boards": [
     {
       "key": "chat",
@@ -183,7 +183,7 @@
       "label": "오픈소스",
       "source": "GitHub",
       "sourceUrl": "https://github.com/search?q=topic%3Allm&s=stars&type=repositories",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "basis": "AI 관련 토픽 저장소의 GitHub 스타 수 순위",
       "unit": "스타",
       "items": [
@@ -191,56 +191,56 @@
           "rank": 1,
           "name": "morluto/rea",
           "org": "morluto",
-          "score": 518496,
+          "score": 519648,
           "url": "https://github.com/morluto/rea"
         },
         {
           "rank": 2,
           "name": "openclaw/openclaw",
           "org": "openclaw",
-          "score": 397220,
+          "score": 397274,
           "url": "https://github.com/openclaw/openclaw"
         },
         {
           "rank": 3,
           "name": "obra/superpowers",
           "org": "obra",
-          "score": 346609,
+          "score": 347038,
           "url": "https://github.com/obra/superpowers"
         },
         {
           "rank": 4,
           "name": "affaan-m/ECC",
           "org": "affaan-m",
-          "score": 332758,
+          "score": 333210,
           "url": "https://github.com/affaan-m/ECC"
         },
         {
           "rank": 5,
           "name": "deepseek-ai/deepseek-harness",
           "org": "deepseek-ai",
-          "score": 303442,
+          "score": 303810,
           "url": "https://github.com/deepseek-ai/deepseek-harness"
         },
         {
           "rank": 6,
           "name": "NousResearch/hermes-agent",
           "org": "NousResearch",
-          "score": 278604,
+          "score": 278836,
           "url": "https://github.com/NousResearch/hermes-agent"
         },
         {
           "rank": 7,
           "name": "stablyai/orca",
           "org": "stablyai",
-          "score": 228505,
+          "score": 230096,
           "url": "https://github.com/stablyai/orca"
         },
         {
           "rank": 8,
           "name": "firecrawl/firecrawl",
           "org": "firecrawl",
-          "score": 227475,
+          "score": 228454,
           "url": "https://github.com/firecrawl/firecrawl"
         }
       ]
@@ -252,7 +252,7 @@
       "sourceUrl": "https://itch.io/games/tag-ai-generated",
       "basis": "itch.io 「AI Assisted」 태그(제작에 AI 사용) 게임의 인기순",
       "unit": "",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "items": [
         {
           "rank": 1,
@@ -291,38 +291,38 @@
         },
         {
           "rank": 6,
+          "name": "DEKAGAKI Survival",
+          "org": "kerochanlab",
+          "url": "https://kerochanlab.itch.io/dekagaki-survival",
+          "image": "https://img.itch.zone/aW1nLzM1NjQ5OTQzLnBuZw==/315x250%23c/Ogi4sI.png"
+        },
+        {
+          "rank": 7,
           "name": "Altruist DEMO",
           "org": "triple-dev",
           "url": "https://triple-dev.itch.io/altruist-demo",
           "image": "https://img.itch.zone/aW1nLzIwNjUzMjMwLnBuZw==/315x250%23c/n8vUZE.png"
         },
         {
-          "rank": 7,
-          "name": "Havoc Helix for Sega Genesis / Mega Drive",
-          "org": "haroldo-ok",
-          "url": "https://haroldo-ok.itch.io/havoc-helix-md",
-          "image": "https://img.itch.zone/aW1nLzM1MzU4NTk1LnBuZw==/315x250%23c/fe65lH.png"
-        },
-        {
           "rank": 8,
-          "name": "Flink AGA Enhanced: HUD fix, music and experimental 50 fps",
-          "org": "mrdig",
-          "url": "https://mrdig.itch.io/flink-enhanced-hud-fix-amiga",
-          "image": "https://img.itch.zone/aW1nLzMzOTE5NDY5LnBuZw==/315x250%23c/xMEiAt.png"
-        },
-        {
-          "rank": 9,
-          "name": "The miracle week(Demo)",
-          "org": "teacuppo",
-          "url": "https://teacuppo.itch.io/the-miracle-week",
-          "image": "https://img.itch.zone/aW1nLzI4OTUzNTg0LnBuZw==/315x250%23c/TgsxBO.png"
-        },
-        {
-          "rank": 10,
           "name": "Musume",
           "org": "darksummer0953",
           "url": "https://darksummer0953.itch.io/musume",
           "image": "https://img.itch.zone/aW1nLzE5MTgzNjEzLnBuZw==/315x250%23c/Xx0pzf.png"
+        },
+        {
+          "rank": 9,
+          "name": "Fresh Start",
+          "org": "zigggzagz",
+          "url": "https://zigggzagz.itch.io/fresh-start",
+          "image": "https://img.itch.zone/aW1nLzM1NTAyODcxLmpwZWc=/315x250%23c/WozAdl.jpeg"
+        },
+        {
+          "rank": 10,
+          "name": "The miracle week(Demo)",
+          "org": "teacuppo",
+          "url": "https://teacuppo.itch.io/the-miracle-week",
+          "image": "https://img.itch.zone/aW1nLzI4OTUzNTg0LnBuZw==/315x250%23c/TgsxBO.png"
         }
       ]
     },
@@ -332,7 +332,7 @@
       "source": "쿠키뮤직(운영사 서비스)",
       "basis": "쿠키뮤직 일간 차트 순위(표시 수치는 재생수) · 서비스 준비 중",
       "unit": "회",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "items": [
         {
           "rank": 1,
@@ -413,7 +413,7 @@
       "sourceUrl": "https://store.steampowered.com/search/?filter=topsellers&category1=998&cc=kr&l=korean&tags=492",
       "basis": "스팀 한국 상점 인기 판매 순서에서 AI 사용을 공개한 인디게임만 추린 순위",
       "unit": "",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "items": [
         {
           "rank": 1,
@@ -449,19 +449,19 @@
         },
         {
           "rank": 5,
+          "name": "방치왕좌",
+          "org": "Ascending Games",
+          "url": "https://store.steampowered.com/app/5588000/",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5588000/e39a93b4691cf579b3bf814f92b21a924d19b310/capsule_231x87_koreana.jpg?t=1798676053",
+          "appid": 5588000
+        },
+        {
+          "rank": 6,
           "name": "Moon Sweepers",
           "org": "DragDrop Games",
           "url": "https://store.steampowered.com/app/5335510/",
           "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5335510/86fae70046ddca14dc1d44312c5eeb310081eb81/capsule_231x87.jpg?t=1797545746",
           "appid": 5335510
-        },
-        {
-          "rank": 6,
-          "name": "플레이투게더",
-          "org": "HAEGIN Co.,Ltd.",
-          "url": "https://store.steampowered.com/app/3198850/",
-          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3198850/091393a76196ea2f97c4e3a2e11a46647018a10f/capsule_231x87.jpg?t=1798414651",
-          "appid": 3198850
         },
         {
           "rank": 7,
@@ -481,19 +481,19 @@
         },
         {
           "rank": 9,
-          "name": "Cinderwake",
-          "org": "Leifyy",
-          "url": "https://store.steampowered.com/app/5404010/",
-          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5404010/4710b3073c1cd0e0a86bf0d63f285338f07bd72a/capsule_231x87.jpg?t=1798632694",
-          "appid": 5404010
+          "name": "포도 밟기",
+          "org": "9ION Games",
+          "url": "https://store.steampowered.com/app/4634150/",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4634150/05367092cd4c75edb47a47f4c704fb522aeabad7/capsule_231x87_koreana.jpg?t=1797890831",
+          "appid": 4634150
         },
         {
           "rank": 10,
-          "name": "방치왕좌",
-          "org": "Ascending Games",
-          "url": "https://store.steampowered.com/app/5588000/",
-          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5588000/e39a93b4691cf579b3bf814f92b21a924d19b310/capsule_231x87_koreana.jpg?t=1798676053",
-          "appid": 5588000
+          "name": "갈바테인 : 모험가 길드 사무소",
+          "org": "BLANBEE",
+          "url": "https://store.steampowered.com/app/3208930/",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3208930/5fc6de42ce3425f1dceb4e31423f30fb7084270d/capsule_231x87_koreana.jpg?t=1794287601",
+          "appid": 3208930
         }
       ]
     },
@@ -504,7 +504,7 @@
       "sourceUrl": "https://store.steampowered.com/search/?filter=topsellers&category1=998&cc=kr&l=korean",
       "basis": "스팀 한국 상점 인기 판매 순서에서 AI 사용을 공개한 게임만 추린 순위",
       "unit": "",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "items": [
         {
           "rank": 1,
@@ -516,14 +516,6 @@
         },
         {
           "rank": 2,
-          "name": "택티컬 커맨더스 R",
-          "org": "Choga soft Co.,Ltd",
-          "url": "https://store.steampowered.com/app/4595270/",
-          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4595270/6c657291cab2bc2c77dac0fffd6d1852275b04b6/capsule_231x87.jpg?t=1798694649",
-          "appid": 4595270
-        },
-        {
-          "rank": 3,
           "name": "Call of Duty®: Modern Warfare® 4",
           "org": "Infinity Ward, Beenox",
           "url": "https://store.steampowered.com/app/4435490/",
@@ -531,12 +523,20 @@
           "appid": 4435490
         },
         {
+          "rank": 3,
+          "name": "택티컬 커맨더스 R",
+          "org": "Choga soft Co.,Ltd",
+          "url": "https://store.steampowered.com/app/4595270/",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4595270/6c657291cab2bc2c77dac0fffd6d1852275b04b6/capsule_231x87.jpg?t=1798694649",
+          "appid": 4595270
+        },
+        {
           "rank": 4,
-          "name": "eFootball™",
-          "org": "KONAMI",
-          "url": "https://store.steampowered.com/app/1665460/",
-          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1665460/7c1ef2670889241a42df4405da83ec99e4d6d442/capsule_231x87.jpg?t=1796263208",
-          "appid": 1665460
+          "name": "Dub Night Live",
+          "org": "Dubster Games",
+          "url": "https://store.steampowered.com/app/5099290/",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5099290/56b5680b71a30d8255389ee13316daee9844b44e/capsule_231x87.jpg?t=1798771291",
+          "appid": 5099290
         },
         {
           "rank": 5,
@@ -556,19 +556,19 @@
         },
         {
           "rank": 7,
-          "name": "Dub Night Live",
-          "org": "Dubster Games",
-          "url": "https://store.steampowered.com/app/5099290/",
-          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5099290/56b5680b71a30d8255389ee13316daee9844b44e/capsule_231x87.jpg?t=1798771291",
-          "appid": 5099290
+          "name": "eFootball™",
+          "org": "KONAMI",
+          "url": "https://store.steampowered.com/app/1665460/",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1665460/7c1ef2670889241a42df4405da83ec99e4d6d442/capsule_231x87.jpg?t=1796263208",
+          "appid": 1665460
         },
         {
           "rank": 8,
-          "name": "콜 오브 듀티®: 워존",
-          "org": "Infinity Ward, Raven Software",
-          "url": "https://store.steampowered.com/app/1962663/",
-          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1962663/f7453f06da0b6c13d866f70b72f258bac9628855/capsule_231x87.jpg?t=1797361118",
-          "appid": 1962663
+          "name": "두근두근타운",
+          "org": "XD",
+          "url": "https://store.steampowered.com/app/4025700/",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4025700/24bfe0f928ad6eeb8118ae2516e29169fabde438/capsule_231x87_alt_assets_1_koreana.jpg?t=1798632841",
+          "appid": 4025700
         },
         {
           "rank": 9,
@@ -580,11 +580,11 @@
         },
         {
           "rank": 10,
-          "name": "EA SPORTS FC™ 27",
-          "org": "EA CANADA, EA Romania",
-          "url": "https://store.steampowered.com/app/4080220/",
-          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4080220/b2e806003c348d3348774cddb10e5b31cd787ecf/capsule_231x87.jpg?t=1797596813",
-          "appid": 4080220
+          "name": "콜 오브 듀티®: 워존",
+          "org": "Infinity Ward, Raven Software",
+          "url": "https://store.steampowered.com/app/1962663/",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1962663/f7453f06da0b6c13d866f70b72f258bac9628855/capsule_231x87.jpg?t=1797361118",
+          "appid": 1962663
         }
       ]
     }
